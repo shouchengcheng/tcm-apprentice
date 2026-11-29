@@ -288,7 +288,7 @@ export function DailyShareModal({ open, onClose }: DailyShareModalProps) {
             </div>
             <h3 style={{ fontSize: '1.05rem' }}>青青中医 · 针药并用</h3>
             <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', margin: 0 }}>
-              欢迎中医同道、院校师生扫码添加微信，共同探讨中医理法方药与针药并用经验，或反馈教材勘误与游戏改进建议。
+              欢迎中医同道、院校师生扫码添加微信，共同探讨中医理法方药与针药并用经验，或提出游戏改进建议。
             </p>
             <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0 }}>
               提示：微信内打开可直接长按二维码识别；手机浏览器可截图后在微信「扫一扫」相册中识别。

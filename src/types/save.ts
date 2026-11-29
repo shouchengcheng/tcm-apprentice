@@ -20,6 +20,7 @@ export type FacilityId = (typeof ALL_FACILITY_IDS)[number];
 
 export interface SaveMeta {
   lastActiveTimestamp: number;
+  lastNtpSyncTimestamp?: number;
 }
 
 export interface PlayerState {

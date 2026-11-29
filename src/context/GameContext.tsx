@@ -38,8 +38,12 @@ import {
   hasCheckedInToday,
   recordMasteryAttempt,
 } from '../engine/srs';
+import {
+  advanceMonotonicTimestamp,
+  evaluateTimeIntegrity,
+  type TrustedTimeSnapshot,
+} from '../engine/timeGuard';
 import { parseImportedSave } from '../storage/archiveCodec';
-import { getTodayDateStr } from '../storage/dateUtils';
 import {
   loadSaveFromStorage,
   loadThemeFromStorage,
@@ -48,6 +52,7 @@ import {
   resetSaveInStorage,
   type ThemeMode,
 } from '../storage/saveManager';
+import { getTrustedTimeSnapshot, syncTrustedTime } from '../storage/timeService';
 import type {
   ConsultationEvaluation,
   ConsultationSessionState,
@@ -64,13 +69,10 @@ import {
 } from './useGame';
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [save, setSave] = useState<SaveDataV3>(() => {
-    const loaded = loadSaveFromStorage();
-    const today = getTodayDateStr();
-    const { nextSave: accrued } = accrueIdleClinicGold(loaded, Date.now(), today);
-    const { nextSave: evaluated } = evaluateAcademicNeglectDemotion(accrued, today);
-    return evaluated;
-  });
+  const [save, setSave] = useState<SaveDataV3>(() => loadSaveFromStorage());
+  const [timeSnapshot, setTimeSnapshot] = useState<TrustedTimeSnapshot>(() =>
+    getTrustedTimeSnapshot()
+  );
   const [theme, setTheme] = useState<ThemeMode>(() => loadThemeFromStorage());
   const [activeTab, setActiveTab] = useState<NavTabKey>('home');
   const [archiveSubTab, setArchiveSubTab] = useState<ArchiveSubTab>('compendium');
@@ -80,7 +82,68 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<string | null>(null);
   const [shareModalOpen, setShareModalOpen] = useState(false);
 
-  const todayStr = getTodayDateStr();
+  const todayStr = timeSnapshot.todayStr;
+  const timeIntegrity = useMemo(
+    () => evaluateTimeIntegrity(save, timeSnapshot),
+    [save, timeSnapshot]
+  );
+
+  const notify = useCallback((msg: string) => {
+    setToast(msg);
+  }, []);
+
+  const performNtpSync = useCallback(
+    async (silent: boolean) => {
+      const snap = await syncTrustedTime();
+      setTimeSnapshot(snap);
+
+      let neglectNotice: string | undefined;
+      setSave((prev) => {
+        const integrity = evaluateTimeIntegrity(prev, snap);
+        if (!integrity.canSettleTimeRewards) return prev;
+
+        const { nextSave: accrued } = accrueIdleClinicGold(prev, snap.nowMs, snap.todayStr);
+        const { nextSave: evaluated, notice } = evaluateAcademicNeglectDemotion(
+          accrued,
+          snap.todayStr
+        );
+        neglectNotice = notice;
+        return {
+          ...evaluated,
+          meta: {
+            lastActiveTimestamp: advanceMonotonicTimestamp(
+              evaluated.meta.lastActiveTimestamp,
+              snap.nowMs
+            ),
+            lastNtpSyncTimestamp: advanceMonotonicTimestamp(
+              evaluated.meta.lastNtpSyncTimestamp ?? 0,
+              snap.nowMs
+            ),
+          },
+        };
+      });
+
+      if (neglectNotice) {
+        notify(neglectNotice);
+      } else if (!silent) {
+        if (snap.status === 'synced') {
+          const skewSec = Math.round(Math.abs(snap.skewMs) / 1000);
+          notify(
+            skewSec >= 60
+              ? `公共授时已校准（来源：${snap.source}，本地偏差约 ${Math.round(skewSec / 60)} 分钟，已采用网络时间）`
+              : `公共授时已校准（来源：${snap.source}，时间正常）`
+          );
+        } else {
+          notify('暂无法连接公共 NTP 服务器，已保持离线学习模式（联网后自动校时）。');
+        }
+      }
+    },
+    [notify]
+  );
+
+  const resyncTime = useCallback(async () => {
+    await performNtpSync(false);
+  }, [performNtpSync]);
 
   useEffect(() => {
     persistThemeToStorage(theme);
@@ -90,23 +153,57 @@ export function GameProvider({ children }: { children: ReactNode }) {
     persistSaveToStorage(save);
   }, [save]);
 
-  // Periodic 60s check for idle clinic gold accrual while page stays open
+  // Initial NTP sync + 10-min periodic re-sync + visibility/online re-sync
+  useEffect(() => {
+    let cancelled = false;
+    const initTimer = window.setTimeout(() => {
+      if (!cancelled) {
+        void performNtpSync(true);
+      }
+    }, 0);
+
+    const ntpTimer = window.setInterval(() => {
+      void performNtpSync(true);
+    }, 10 * 60_000);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void performNtpSync(true);
+      }
+    };
+    const handleOnline = () => {
+      void performNtpSync(true);
+    };
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    window.addEventListener('online', handleOnline);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(initTimer);
+      window.clearInterval(ntpTimer);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('online', handleOnline);
+    };
+  }, [performNtpSync]);
+
+  // Periodic 60s check for idle clinic gold accrual using monotonic NTP-anchored clock
   useEffect(() => {
     const timer = window.setInterval(() => {
+      const liveSnap = getTrustedTimeSnapshot();
+      setTimeSnapshot(liveSnap);
       setSave((prev) => {
+        const integrity = evaluateTimeIntegrity(prev, liveSnap);
+        if (!integrity.canSettleTimeRewards) return prev;
         const { nextSave, newlyAccrued } = accrueIdleClinicGold(
           prev,
-          Date.now(),
-          getTodayDateStr()
+          liveSnap.nowMs,
+          liveSnap.todayStr
         );
         return newlyAccrued > 0 ? nextSave : prev;
       });
     }, 60_000);
     return () => window.clearInterval(timer);
-  }, []);
-
-  const notify = useCallback((msg: string) => {
-    setToast(msg);
   }, []);
 
   const openShareModal = useCallback(() => {
@@ -170,14 +267,37 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setActivePractice(null);
   }, []);
 
+  const stampTrustedMeta = useCallback(
+    (target: SaveDataV3, snap: TrustedTimeSnapshot): SaveDataV3 => {
+      if (snap.status !== 'synced') return target;
+      return {
+        ...target,
+        meta: {
+          lastActiveTimestamp: advanceMonotonicTimestamp(
+            target.meta.lastActiveTimestamp,
+            snap.nowMs
+          ),
+          lastNtpSyncTimestamp: advanceMonotonicTimestamp(
+            target.meta.lastNtpSyncTimestamp ?? 0,
+            snap.nowMs
+          ),
+        },
+      };
+    },
+    []
+  );
+
   const recordSingleAttempt = useCallback(
     (knowledgeIds: string[], track: TrackId, isCorrect: boolean) => {
-      setSave((prev) => ({
-        ...recordMasteryAttempt(prev, knowledgeIds, track, isCorrect, todayStr),
-        meta: { ...prev.meta, lastActiveTimestamp: Date.now() },
-      }));
+      const liveSnap = getTrustedTimeSnapshot();
+      setSave((prev) =>
+        stampTrustedMeta(
+          recordMasteryAttempt(prev, knowledgeIds, track, isCorrect, liveSnap.todayStr),
+          liveSnap
+        )
+      );
     },
-    [todayStr]
+    [stampTrustedMeta]
   );
 
   const completePracticeSession = useCallback(
@@ -190,20 +310,23 @@ export function GameProvider({ children }: { children: ReactNode }) {
     }): RewardSummary => {
       const { session, correctCount, totalCount, maxCombo, tracksTouched } = params;
       const accuracy = totalCount > 0 ? correctCount / totalCount : 0;
+      const liveSnap = getTrustedTimeSnapshot();
+      const integrity = evaluateTimeIntegrity(save, liveSnap);
 
-      let workingSave: SaveDataV3 = {
-        ...save,
-        meta: { ...save.meta, lastActiveTimestamp: Date.now() },
-      };
+      let workingSave: SaveDataV3 = stampTrustedMeta(save, liveSnap);
       let checkInBonusGold = 0;
       let checkInBonusExp = 0;
 
       if (session.sessionType === 'morning_checkin') {
-        const stamped = applyCheckInStamp(workingSave, todayStr);
-        workingSave = stamped.nextSave;
-        if (stamped.isNewToday) {
-          checkInBonusGold = 25 + Math.min(35, workingSave.player.streakDays * 5);
-          checkInBonusExp = 25;
+        if (integrity.canSettleTimeRewards) {
+          const stamped = applyCheckInStamp(workingSave, liveSnap.todayStr);
+          workingSave = stamped.nextSave;
+          if (stamped.isNewToday) {
+            checkInBonusGold = 25 + Math.min(35, workingSave.player.streakDays * 5);
+            checkInBonusExp = 25;
+          }
+        } else {
+          notify('离线/未校时状态已记录练习收益；联网完成公共 NTP 校时后可正式计入晨课打卡。');
         }
       }
 
@@ -229,7 +352,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setSave(settled.nextSave);
       return settled.summary;
     },
-    [save, todayStr]
+    [save, stampTrustedMeta, notify]
   );
 
   const unlockTrack = useCallback(
@@ -270,13 +393,19 @@ export function GameProvider({ children }: { children: ReactNode }) {
   );
 
   const claimIdleGold = useCallback(() => {
-    const synced = accrueIdleClinicGold(save, Date.now(), todayStr).nextSave;
-    const res = claimClinicPendingGold(synced, Date.now());
+    const liveSnap = getTrustedTimeSnapshot();
+    const integrity = evaluateTimeIntegrity(save, liveSnap);
+    if (!integrity.canSettleTimeRewards) {
+      notify(integrity.reason ?? '请先完成公共 NTP 网络授时再领取离线诊金。');
+      return;
+    }
+    const synced = accrueIdleClinicGold(save, liveSnap.nowMs, liveSnap.todayStr).nextSave;
+    const res = claimClinicPendingGold(synced, liveSnap.nowMs);
     notify(res.message);
     if (res.ok) {
-      setSave(res.nextSave);
+      setSave(stampTrustedMeta(res.nextSave, liveSnap));
     }
-  }, [save, todayStr, notify]);
+  }, [save, notify, stampTrustedMeta]);
 
   const upgradeFacility = useCallback(
     (facilityId: FacilityId): boolean => {
@@ -304,57 +433,69 @@ export function GameProvider({ children }: { children: ReactNode }) {
       records: { ticket: AuditTicketDef; isCorrect: boolean }[],
       maxCombo: number
     ): AuditSettlementResult => {
-      const { nextSave, result } = settlePrescriptionAuditRun(save, records, maxCombo, todayStr);
-      setSave({
-        ...nextSave,
-        meta: { ...nextSave.meta, lastActiveTimestamp: Date.now() },
-      });
+      const liveSnap = getTrustedTimeSnapshot();
+      const { nextSave, result } = settlePrescriptionAuditRun(
+        save,
+        records,
+        maxCombo,
+        liveSnap.todayStr
+      );
+      setSave(stampTrustedMeta(nextSave, liveSnap));
       return result;
     },
-    [save, todayStr]
+    [save, stampTrustedMeta]
   );
 
   const commitRogueSettlement = useCallback(
     (expedition: RogueExpeditionState): RewardSummary => {
-      const { nextSave, summary } = settleRoguelikeExpedition(save, expedition, todayStr);
-      setSave({
-        ...nextSave,
-        meta: { ...nextSave.meta, lastActiveTimestamp: Date.now() },
-      });
+      const liveSnap = getTrustedTimeSnapshot();
+      const { nextSave, summary } = settleRoguelikeExpedition(
+        save,
+        expedition,
+        liveSnap.todayStr
+      );
+      setSave(stampTrustedMeta(nextSave, liveSnap));
       return summary;
     },
-    [save, todayStr]
+    [save, stampTrustedMeta]
   );
 
   const submitConsultation = useCallback(
     (session: ConsultationSessionState): ConsultationEvaluation => {
-      const { nextSave, evaluation } = evaluateConsultationSession(save, session, todayStr);
-      setSave({
-        ...nextSave,
-        meta: { ...nextSave.meta, lastActiveTimestamp: Date.now() },
-      });
+      const liveSnap = getTrustedTimeSnapshot();
+      const { nextSave, evaluation } = evaluateConsultationSession(
+        save,
+        session,
+        liveSnap.todayStr
+      );
+      setSave(stampTrustedMeta(nextSave, liveSnap));
       return evaluation;
     },
-    [save, todayStr]
+    [save, stampTrustedMeta]
   );
 
   const importSaveText = useCallback(
     (rawText: string) => {
-      const validated = parseImportedSave(rawText, Date.now());
-      const { nextSave } = accrueIdleClinicGold(validated, Date.now(), todayStr);
+      const liveSnap = getTrustedTimeSnapshot();
+      const validated = parseImportedSave(rawText, liveSnap.nowMs);
+      const integrity = evaluateTimeIntegrity(validated, liveSnap);
+      const nextSave = integrity.canSettleTimeRewards
+        ? accrueIdleClinicGold(validated, liveSnap.nowMs, liveSnap.todayStr).nextSave
+        : validated;
       setSave(nextSave);
       notify('度牒存档核验与版本迁移完成，已成功恢复修习与医馆进度！');
     },
-    [notify, todayStr]
+    [notify]
   );
 
   const resetAllProgress = useCallback(() => {
-    const fresh = resetSaveInStorage(Date.now());
-    setSave(fresh);
+    const liveSnap = getTrustedTimeSnapshot();
+    const fresh = resetSaveInStorage(liveSnap.nowMs);
+    setSave(stampTrustedMeta(fresh, liveSnap));
     setSelectedTrackTab('foundation');
     setActiveTab('home');
     notify('已重置本地度牒，回归初入杏林药童之身。');
-  }, [notify]);
+  }, [notify, stampTrustedMeta]);
 
   const performCharity = useCallback(
     (tier: 'standard' | 'grand'): boolean => {
@@ -408,6 +549,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
     () => ({
       save,
       todayStr,
+      timeSnapshot,
+      timeIntegrity,
+      resyncTime,
       theme,
       toggleTheme,
       activeTab,
@@ -450,6 +594,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [
       save,
       todayStr,
+      timeSnapshot,
+      timeIntegrity,
+      resyncTime,
       theme,
       toggleTheme,
       activeTab,

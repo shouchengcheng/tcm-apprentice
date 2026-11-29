@@ -12,7 +12,8 @@
 {
   "version": "3.0.0",
   "meta": {
-    "lastActiveTimestamp": 1764412800000
+    "lastActiveTimestamp": 1764412800000,
+    "lastNtpSyncTimestamp": 1764412800000
   },
   "player": {
     "globalRank": 1,

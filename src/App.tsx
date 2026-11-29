@@ -28,6 +28,9 @@ function AppShell() {
     shareModalOpen,
     openShareModal,
     closeShareModal,
+    timeSnapshot,
+    timeIntegrity,
+    resyncTime,
   } = useGame();
 
   const [saveModalOpen, setSaveModalOpen] = useState(false);
@@ -136,6 +139,37 @@ function AppShell() {
                 <span>连签</span>
                 <strong>{save.player.streakDays}日</strong>
               </span>
+              <button
+                type="button"
+                className="stat-chip"
+                onClick={() => void resyncTime()}
+                title={
+                  timeSnapshot.status === 'synced'
+                    ? `公共 NTP 授时已同步（来源：${timeSnapshot.source}），点击手动重新校时`
+                    : timeIntegrity.reason ?? '点击重新连接公共 NTP 服务器校时'
+                }
+                style={{
+                  cursor: 'pointer',
+                  color:
+                    timeSnapshot.status === 'offline' || timeIntegrity.rollbackDetected
+                      ? 'var(--danger)'
+                      : timeIntegrity.localClockSkewDetected || timeSnapshot.status === 'syncing'
+                        ? 'var(--amber-gold)'
+                        : 'var(--jade-green)',
+                }}
+              >
+                <span>
+                  {timeSnapshot.status === 'synced'
+                    ? timeIntegrity.rollbackDetected
+                      ? '时序异常'
+                      : timeIntegrity.localClockSkewDetected
+                        ? 'NTP已纠偏'
+                        : 'NTP授时'
+                    : timeSnapshot.status === 'syncing'
+                      ? '校时中'
+                      : '离线待校时'}
+                </span>
+              </button>
             </div>
 
             {/* Desktop Action Buttons */}

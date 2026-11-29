@@ -54,6 +54,7 @@ export function createInitialSaveData(nowMs: number = Date.now()): SaveDataV3 {
     version: CURRENT_SAVE_VERSION,
     meta: {
       lastActiveTimestamp: nowMs,
+      lastNtpSyncTimestamp: 0,
     },
     player: {
       globalRank: 1,
@@ -123,6 +124,7 @@ export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now())
     rawMeta.lastActiveTimestamp > 0
       ? Math.floor(rawMeta.lastActiveTimestamp)
       : nowMs;
+  const lastNtpSyncTimestamp = clampNonNegInt(rawMeta.lastNtpSyncTimestamp, 0);
 
   // 2. Player (compatible with v1, v2, v3)
   const rawPlayer = (obj.player && typeof obj.player === 'object'
@@ -256,6 +258,7 @@ export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now())
     version: CURRENT_SAVE_VERSION,
     meta: {
       lastActiveTimestamp,
+      lastNtpSyncTimestamp,
     },
     player: {
       globalRank,

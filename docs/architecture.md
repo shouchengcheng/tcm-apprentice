@@ -89,6 +89,7 @@ tcm-apprentice/
     │   ├── migration.ts             # v1.x / v2.0.0 -> v3.0.0 无损迁移与字段容错校验器
     │   ├── archiveCodec.ts          # tcm-apprentice-save-YYYYMMDD.json 与 Base64 编解码器
     │   ├── saveManager.ts           # tcm_apprentice_save_v3 读写及旧版键自动迁移
+    │   ├── timeService.ts           # 多源公共 NTP 授时客户端（RTT/2 补偿 + performance.now() 单调锚定）
     │   └── libraryLoader.ts         # public/data/library/ 全量古籍分片懒加载与内存缓存器
     ├── engine/                      # 【第2层：纯函数核心引擎层】
     │   ├── skills.ts                # 分科门槛、辅助技能判定与医经全局增益计算
@@ -101,6 +102,7 @@ tcm-apprentice/
     │   ├── consultation.ts          # 坐堂问诊 AP 采集、定证与多科复合施治协同评分
     │   ├── dailyShare.ts            # 每日随机《伤寒论》经文抽取与公开游戏分享链接解析器
     │   ├── governance.ts            # 反通胀金币回收、医馆声誉封馆整顿（Game Over）与两段缓冲降级引擎
+    │   ├── timeGuard.ts             # 纯函数防篡改时钟完整性校验（回拨拦截、离线保护、单调推进）
     │   └── libraryService.ts        # 全量古籍库（本草纲目 1690 / 经方 282 / 伤寒论 398）分页与检索纯函数
     ├── assets/
     │   └── wechat-exchange-qr.jpg   # 同行学术交流与问题建议微信二维码静态资源

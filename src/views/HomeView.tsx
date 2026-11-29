@@ -38,6 +38,9 @@ export function HomeView() {
     upgradeMainClinicHall,
     openShareModal,
     performCharity,
+    timeSnapshot,
+    timeIntegrity,
+    resyncTime,
   } = useGame();
 
   const rankMeta = getGlobalRankMeta(save.player.globalRank);
@@ -72,6 +75,38 @@ export function HomeView() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+      {(!timeIntegrity.canSettleTimeRewards || timeIntegrity.localClockSkewDetected) &&
+        timeSnapshot.status !== 'syncing' && (
+          <div
+            className="alert-banner"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.65rem',
+            }}
+          >
+            <span style={{ fontSize: '0.86rem' }}>
+              <strong>
+                {timeSnapshot.status === 'offline'
+                  ? '离线未校时：'
+                  : timeIntegrity.rollbackDetected
+                    ? '时间防篡改保护：'
+                    : '公共授时已自动纠偏：'}
+              </strong>
+              {timeIntegrity.reason}
+            </span>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => void resyncTime()}
+            >
+              重新校时
+            </button>
+          </div>
+        )}
+
       {/* Hero Courtyard Banner */}
       <section className="folio-panel folio-panel-classic" aria-labelledby="home-hero-heading">
         <div

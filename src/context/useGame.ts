@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { AuditSettlementResult } from '../engine/prescriptionAudit';
 import type { RogueExpeditionState } from '../engine/roguelikeDeck';
+import type { TimeIntegrityReport, TrustedTimeSnapshot } from '../engine/timeGuard';
 import type { ThemeMode } from '../storage/saveManager';
 import type {
   ConsultationEvaluation,
@@ -24,6 +25,9 @@ export type ArchiveSubTab = 'compendium' | 'shop';
 export interface GameContextValue {
   save: SaveDataV3;
   todayStr: string;
+  timeSnapshot: TrustedTimeSnapshot;
+  timeIntegrity: TimeIntegrityReport;
+  resyncTime: () => Promise<void>;
   theme: ThemeMode;
   toggleTheme: () => void;
   activeTab: NavTabKey;

@@ -189,12 +189,12 @@ const tmpOutDir = path.join(rootDir, 'node_modules', '.tmp', 'verify-storage');
 fs.rmSync(tmpOutDir, { recursive: true, force: true });
 
 execSync(
-  `npx tsc --ignoreConfig src/storage/archiveCodec.ts src/storage/migration.ts src/storage/dateUtils.ts src/types/save.ts --target es2022 --module esnext --moduleResolution bundler --outDir "${tmpOutDir}" --skipLibCheck`,
+  `npx tsc --ignoreConfig src/storage/archiveCodec.ts src/storage/migration.ts src/storage/dateUtils.ts src/types/save.ts src/engine/timeGuard.ts --target es2022 --module esnext --moduleResolution bundler --outDir "${tmpOutDir}" --skipLibCheck`,
   { cwd: rootDir, stdio: 'inherit' }
 );
 
 // Rewrite extensionless relative imports in emitted JS for direct Node ESM execution
-for (const subdir of ['storage', 'types']) {
+for (const subdir of ['storage', 'types', 'engine']) {
   const dirPath = path.join(tmpOutDir, subdir);
   if (!fs.existsSync(dirPath)) continue;
   for (const file of fs.readdirSync(dirPath)) {
@@ -212,6 +212,9 @@ const codecMod = await import(
 );
 const migMod = await import(
   pathToFileURL(path.join(tmpOutDir, 'storage', 'migration.js')).href
+);
+const timeGuardMod = await import(
+  pathToFileURL(path.join(tmpOutDir, 'engine', 'timeGuard.js')).href
 );
 
 // Test A: Legacy v2.0.0 JSON Save -> v3.0.0 SaveDataV3 lossless migration
@@ -247,6 +250,7 @@ const migratedFromV2Json = codecMod.parseImportedSave(JSON.stringify(legacyV2Sav
 
 assert.equal(migratedFromV2Json.version, '3.0.0');
 assert.equal(migratedFromV2Json.meta.lastActiveTimestamp, fixedNow);
+assert.equal(migratedFromV2Json.meta.lastNtpSyncTimestamp, 0);
 assert.equal(migratedFromV2Json.player.gold, 275);
 assert.equal(migratedFromV2Json.player.globalRank, 3);
 assert.equal(migratedFromV2Json.tracks.herbal.unlocked, true);
@@ -280,6 +284,53 @@ assert.deepEqual(v3Decoded, v3Fresh);
 
 const fname = codecMod.getDefaultSaveFilename(new Date(2026, 10, 29));
 assert.equal(fname, 'tcm-apprentice-save-20261129.json');
+
+// Test D: Anti-tamper NTP timeGuard assertions
+const syncedOk = timeGuardMod.evaluateTimeIntegrity(v3Fresh, {
+  status: 'synced',
+  nowMs: fixedNow + 120_000,
+  todayStr: '2026-11-29',
+  source: 'TimeAPI (公共 NTP)',
+  skewMs: 1200,
+  syncedAtMs: fixedNow + 120_000,
+});
+assert.equal(syncedOk.canSettleTimeRewards, true);
+assert.equal(syncedOk.rollbackDetected, false);
+assert.equal(syncedOk.localClockSkewDetected, false);
+
+const offlineBlocked = timeGuardMod.evaluateTimeIntegrity(v3Fresh, {
+  status: 'offline',
+  nowMs: fixedNow + 86_400_000,
+  todayStr: '2026-11-30',
+  source: 'local-unverified',
+  skewMs: 0,
+  syncedAtMs: 0,
+});
+assert.equal(offlineBlocked.canSettleTimeRewards, false, 'offline clock must block time-sensitive rewards');
+
+const rollbackBlocked = timeGuardMod.evaluateTimeIntegrity(v3Fresh, {
+  status: 'synced',
+  nowMs: fixedNow - 300_000,
+  todayStr: '2026-11-29',
+  source: 'TimeAPI (公共 NTP)',
+  skewMs: 0,
+  syncedAtMs: fixedNow - 300_000,
+});
+assert.equal(rollbackBlocked.rollbackDetected, true);
+assert.equal(rollbackBlocked.canSettleTimeRewards, false, 'clock rollback must block settlement');
+
+const skewWarn = timeGuardMod.evaluateTimeIntegrity(v3Fresh, {
+  status: 'synced',
+  nowMs: fixedNow + 60_000,
+  todayStr: '2026-11-29',
+  source: 'TimeAPI (公共 NTP)',
+  skewMs: 12 * 60_000,
+  syncedAtMs: fixedNow + 60_000,
+});
+assert.equal(skewWarn.canSettleTimeRewards, true);
+assert.equal(skewWarn.localClockSkewDetected, true);
+assert.equal(timeGuardMod.advanceMonotonicTimestamp(fixedNow, fixedNow - 5000), fixedNow);
+assert.equal(timeGuardMod.advanceMonotonicTimestamp(fixedNow, fixedNow + 5000), fixedNow + 5000);
 
 // 3. Verify Daily Share Shanghan Lun Quotes & WeChat QR Asset
 assert(

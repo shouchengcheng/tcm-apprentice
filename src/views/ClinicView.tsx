@@ -312,18 +312,26 @@ export function ClinicView() {
         </div>
 
         {!session.syndromeConfirmed && (
-          <div style={{ marginTop: '0.85rem' }}>
+          <div
+            style={{
+              marginTop: '0.85rem',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: '0.6rem',
+            }}
+          >
             <button
               id="btn-confirm-syndrome"
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary btn-mobile-full"
               disabled={!session.selectedSyndromeId || session.revealedExams.length === 0}
               onClick={handleConfirmSyndrome}
             >
               落锤定证，展开施治处方笺
             </button>
             {session.revealedExams.length === 0 && (
-              <span style={{ marginLeft: '0.75rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                 请至少采集 1 项四诊实据后再行定证
               </span>
             )}
@@ -407,7 +415,7 @@ export function ClinicView() {
               <button
                 id="btn-submit-consultation"
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-mobile-full"
                 disabled={unlockedModalityDefs.length > 0 && selectedModalityCount === 0}
                 onClick={handleSubmitRx}
               >
@@ -428,7 +436,7 @@ export function ClinicView() {
             style={{ marginBottom: '1rem' }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-              <h2 id="case-eval-heading" style={{ fontSize: '1.3rem' }}>
+              <h2 id="case-eval-heading" style={{ fontSize: '1.22rem' }}>
                 医案评级：【{evaluation.grade} 级】{evaluation.gradeTitle}
               </h2>
               <span className="tag tag-cinnabar">综合疗效分：{evaluation.totalScore}</span>
@@ -483,7 +491,7 @@ export function ClinicView() {
               gap: '0.75rem',
             }}
           >
-            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
               <span className="stat-chip stat-chip-rank">
                 总医阶 <strong>+{evaluation.rewards.globalExpGained} EXP</strong>
               </span>
@@ -500,7 +508,7 @@ export function ClinicView() {
             <button
               id="btn-back-to-clinic-list"
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary btn-mobile-full"
               onClick={() => {
                 setSession(null);
                 setEvaluation(null);

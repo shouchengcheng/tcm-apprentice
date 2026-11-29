@@ -50,66 +50,62 @@ export function CompendiumView() {
         </div>
 
         {/* Filter Controls */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.55rem',
-            alignItems: 'center',
-            marginBottom: '1rem',
-          }}
-        >
-          <button
-            type="button"
-            className={`btn btn-sm ${filterTrack === 'all' ? 'btn-primary' : ''}`}
-            onClick={() => setFilterTrack('all')}
-          >
-            全部科目
-          </button>
-          {ALL_TRACK_IDS.map((tid) => (
+        <div className="compendium-toolbar">
+          <div className="scroll-strip" style={{ flex: '1 1 auto' }}>
             <button
-              key={tid}
               type="button"
-              className={`btn btn-sm ${filterTrack === tid ? 'btn-primary' : ''}`}
-              onClick={() => setFilterTrack(tid)}
+              className={`btn btn-sm ${filterTrack === 'all' ? 'btn-primary' : ''}`}
+              onClick={() => setFilterTrack('all')}
             >
-              {tracksById[tid].name}
+              全部科目
             </button>
-          ))}
+            {ALL_TRACK_IDS.map((tid) => (
+              <button
+                key={tid}
+                type="button"
+                className={`btn btn-sm ${filterTrack === tid ? 'btn-primary' : ''}`}
+                onClick={() => setFilterTrack(tid)}
+              >
+                {tracksById[tid].name}
+              </button>
+            ))}
+          </div>
 
-          <label
+          <div
             style={{
-              marginLeft: 'auto',
-              display: 'inline-flex',
+              display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
-              gap: '0.35rem',
-              fontSize: '0.85rem',
-              cursor: 'pointer',
+              justifyContent: 'space-between',
+              gap: '0.6rem',
             }}
           >
-            <input
-              type="checkbox"
-              checked={onlyLit}
-              onChange={(e) => setOnlyLit(e.target.checked)}
-            />
-            仅看已点亮词条
-          </label>
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                fontSize: '0.86rem',
+                cursor: 'pointer',
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={onlyLit}
+                onChange={(e) => setOnlyLit(e.target.checked)}
+              />
+              仅看已点亮词条
+            </label>
 
-          <input
-            id="compendium-search-input"
-            type="search"
-            placeholder="检索中药、方剂、穴位、条文…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            style={{
-              padding: '0.36rem 0.7rem',
-              borderRadius: 'var(--radius-sm)',
-              border: '1px solid var(--border-strong)',
-              background: 'var(--bg-surface-elevated)',
-              minWidth: '210px',
-              fontSize: '0.86rem',
-            }}
-          />
+            <input
+              id="compendium-search-input"
+              type="search"
+              placeholder="检索中药、方剂、穴位、条文…"
+              className="search-input"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
         </div>
 
         {/* Entries Grid */}

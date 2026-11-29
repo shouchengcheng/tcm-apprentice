@@ -60,7 +60,7 @@ export function TracksView() {
         </div>
 
         {/* Six Track Selector Strip */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+        <div className="scroll-strip">
           {ALL_TRACK_IDS.map((tid) => {
             const meta = tracksById[tid];
             const st = save.tracks[tid];
@@ -70,7 +70,7 @@ export function TracksView() {
                 key={tid}
                 id={`track-selector-${tid}`}
                 type="button"
-                className={`btn ${isSelected ? 'btn-primary' : ''}`}
+                className={`btn btn-sm ${isSelected ? 'btn-primary' : ''}`}
                 onClick={() => setSelectedTrackTab(tid)}
               >
                 <span>【{meta.sealChar}】{meta.name}</span>
@@ -101,11 +101,11 @@ export function TracksView() {
             borderBottom: '1px solid var(--border-hairline)',
           }}
         >
-          <div style={{ display: 'flex', gap: '0.85rem', alignItems: 'flex-start', maxWidth: '680px' }}>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start', maxWidth: '680px', minWidth: 0 }}>
             <div className="seal-stamp">{currentMeta.sealChar}</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-                <h2 id="selected-track-heading" style={{ fontSize: '1.3rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                <h2 id="selected-track-heading" style={{ fontSize: '1.22rem' }}>
                   {currentMeta.name}
                 </h2>
                 <span className="tag tag-indigo">{currentMeta.subtitle}</span>
@@ -118,7 +118,7 @@ export function TracksView() {
                   <span className="tag tag-amber">尚未开脉</span>
                 )}
               </div>
-              <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+              <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                 {currentMeta.description}
               </p>
               <p style={{ fontSize: '0.84rem', color: 'var(--cinnabar)', fontWeight: 500 }}>
@@ -130,16 +130,17 @@ export function TracksView() {
           {!currentState.unlocked && (
             <div
               style={{
+                flex: '1 1 min(100%, 240px)',
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: 'flex-end',
-                gap: '0.45rem',
+                alignItems: 'stretch',
+                gap: '0.4rem',
               }}
             >
               <button
                 id={`btn-unlock-track-${selectedTrackTab}`}
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-mobile-full"
                 disabled={!divisionOpen || save.player.gold < unlockCost}
                 onClick={() => unlockTrack(selectedTrackTab)}
               >
@@ -160,7 +161,7 @@ export function TracksView() {
         </div>
 
         {/* Chapters List */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', marginTop: '1.1rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', marginTop: '1rem' }}>
           {currentChapters.map((ch) => {
             const isUnlocked = save.abilities.unlockedChapters.includes(ch.id);
             const eligibility = checkChapterUnlockEligibility(save, ch.id);
@@ -171,9 +172,9 @@ export function TracksView() {
 
             return (
               <div key={ch.id} className="chapter-row">
-                <div style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    <h3 style={{ fontSize: '1.06rem' }}>{ch.title}</h3>
+                <div style={{ flex: '1 1 min(100%, 320px)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    <h3 style={{ fontSize: '1.04rem' }}>{ch.title}</h3>
                     <span className="tag">{ch.subtitle}</span>
                     {isUnlocked ? (
                       <span className="tag tag-sage">
@@ -188,7 +189,7 @@ export function TracksView() {
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                <div className="chapter-actions">
                   {isUnlocked ? (
                     <>
                       <button

@@ -60,8 +60,8 @@ export function HomeView() {
             gap: '1.25rem',
           }}
         >
-          <div style={{ flex: '1 1 360px', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <div style={{ flex: '1 1 min(100%, 340px)', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
               <span className="tag tag-cinnabar">医阶 Lv.{rankMeta.rank} · {rankMeta.title}</span>
               <span className="tag tag-amber">连续晨课 {save.player.streakDays} 日</span>
               {classicsBonus > 0 && (
@@ -70,10 +70,10 @@ export function HomeView() {
                 </span>
               )}
             </div>
-            <h1 id="home-hero-heading" style={{ fontSize: '1.6rem' }}>
+            <h1 id="home-hero-heading" style={{ fontSize: 'clamp(1.3rem, 4.5vw, 1.6rem)' }}>
               勤求古训，博采众方
             </h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem' }}>
               {rankMeta.perkDesc}
             </p>
 
@@ -81,17 +81,19 @@ export function HomeView() {
               <div
                 style={{
                   display: 'flex',
+                  flexWrap: 'wrap',
                   justifyContent: 'space-between',
-                  fontSize: '0.82rem',
+                  gap: '0.25rem',
+                  fontSize: '0.8rem',
                   color: 'var(--text-secondary)',
                   marginBottom: '0.3rem',
                 }}
               >
-                <span>总医阶历练：{save.player.globalExp} EXP</span>
+                <span>总历练：{save.player.globalExp} EXP</span>
                 <span>
                   {nextRank
-                    ? `距晋升「${nextRank.title}」尚需 ${nextRank.minExp - save.player.globalExp} EXP`
-                    : '已臻杏林最高医阶'}
+                    ? `距「${nextRank.title}」差 ${nextRank.minExp - save.player.globalExp} EXP`
+                    : '已臻最高医阶'}
                 </span>
               </div>
               <div className="exp-bar-track" role="progressbar" aria-valuenow={expProgressPct}>
@@ -103,34 +105,35 @@ export function HomeView() {
           {/* Daily Check-in & SRS Action Box */}
           <div
             style={{
-              flex: '0 1 340px',
-              padding: '1rem 1.1rem',
+              flex: '1 1 min(100%, 300px)',
+              padding: '0.95rem 1rem',
               borderRadius: 'var(--radius-sm)',
               background: 'var(--bg-canvas-subtle)',
               border: '1px solid var(--border-hairline)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '0.7rem',
+              gap: '0.68rem',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+              <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.02rem' }}>
                 今日晨课木牌
               </strong>
               <span className={checkedInToday ? 'tag tag-sage' : 'tag tag-cinnabar'}>
                 {checkedInToday ? '今日已点卯' : '今日待打卡'}
               </span>
             </div>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+            <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
               {checkedInToday
                 ? '今日晨课已完成，仍可随时加练巩固记忆或清扫到期错题。'
                 : '每日抽取 5 道错题与已学新知主动回忆，完成即获晨课铜钱与连签奖励！'}
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
               <button
                 id="btn-morning-checkin"
                 type="button"
                 className="btn btn-primary"
+                style={{ flex: '1 1 auto' }}
                 onClick={startMorningCheckIn}
               >
                 {checkedInToday ? '再习一轮晨课' : '开启今日晨课打卡'}
@@ -139,6 +142,7 @@ export function HomeView() {
                 id="btn-srs-review"
                 type="button"
                 className="btn"
+                style={{ flex: '1 1 auto' }}
                 disabled={dueReviewCount === 0}
                 onClick={startSrsReview}
               >

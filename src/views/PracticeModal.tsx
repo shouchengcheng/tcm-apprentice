@@ -392,7 +392,7 @@ function ChallengeStepView({
             <div>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-mobile-full"
                 disabled={ROLES.some((r) => !roleSlots[r])}
                 onClick={() => submitResult(evaluateHerbPrescription(challenge, roleSlots))}
               >
@@ -475,7 +475,7 @@ function ChallengeStepView({
             <div>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-mobile-full"
                 disabled={selectedAcuPoints.length === 0}
                 onClick={() =>
                   submitResult(
@@ -496,32 +496,24 @@ function ChallengeStepView({
           <p style={{ fontWeight: 600 }}>{challenge.prompt}</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {sequenceItems.map((stepText, idx) => (
-              <div
-                key={stepText}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '0.75rem',
-                  padding: '0.72rem 0.9rem',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'var(--bg-surface-elevated)',
-                  border: '1px solid var(--border-hairline)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                  <span className="tag tag-indigo">第 {idx + 1} 步</span>
-                  <span style={{ fontSize: '0.92rem' }}>{stepText.replace(/^\d+\.\s*/, '')}</span>
+              <div key={stepText} className="sequence-step-row">
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem' }}>
+                  <span className="tag tag-indigo" style={{ flexShrink: 0, marginTop: '0.15rem' }}>
+                    第 {idx + 1} 步
+                  </span>
+                  <span style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
+                    {stepText.replace(/^\d+\.\s*/, '')}
+                  </span>
                 </div>
                 {!attemptResult && (
-                  <div style={{ display: 'flex', gap: '0.35rem', flexShrink: 0 }}>
+                  <div className="sequence-step-controls">
                     <button
                       type="button"
                       className="btn btn-sm"
                       disabled={idx === 0}
                       onClick={() => moveSequenceItem(idx, -1)}
                     >
-                      上移
+                      ↑ 上移
                     </button>
                     <button
                       type="button"
@@ -529,7 +521,7 @@ function ChallengeStepView({
                       disabled={idx === sequenceItems.length - 1}
                       onClick={() => moveSequenceItem(idx, 1)}
                     >
-                      下移
+                      ↓ 下移
                     </button>
                   </div>
                 )}
@@ -541,7 +533,7 @@ function ChallengeStepView({
             <div>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-mobile-full"
                 onClick={() => submitResult(evaluateSequenceOrder(challenge, sequenceItems))}
               >
                 确认临床操作次序
@@ -569,7 +561,7 @@ function ChallengeStepView({
             <button
               id="btn-next-challenge"
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary btn-mobile-full"
               onClick={onNext}
             >
               {stepIdx + 1 < totalSteps ? '下一题 →' : '查看本轮结算 →'}
@@ -732,7 +724,7 @@ function PracticeSessionRunner({ session }: { session: PracticeSessionConfig }) 
               <button
                 id="btn-finish-sandbox"
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-primary btn-mobile-full"
                 onClick={closePractice}
               >
                 收卷归堂

@@ -49,8 +49,12 @@ export function loadThemeFromStorage(): ThemeMode {
 
 export function persistThemeToStorage(theme: ThemeMode): void {
   try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
     document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'night' ? '#161b22' : '#f7f3eb');
+    }
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
     // ignore storage errors in restricted privacy modes
   }

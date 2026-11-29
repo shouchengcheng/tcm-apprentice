@@ -6,6 +6,7 @@ import curriculumJson from './curriculum.json';
 import formulasJson from './formulas.json';
 import foundationJson from './foundation.json';
 import herbsJson from './herbs.json';
+import synergiesJson from './synergies.json';
 import tuinaJson from './tuina.json';
 import yangshengJson from './yangsheng.json';
 
@@ -14,6 +15,7 @@ import type {
   AcuPrescriptionsData,
   AcupointItem,
   AcupointsData,
+  AuditTicketDef,
   CasesData,
   ChapterMeta,
   ClassicsData,
@@ -26,7 +28,10 @@ import type {
   FoundationItem,
   HerbItem,
   HerbsData,
+  RogueCardDef,
+  RogueEnemyDef,
   SkillShopItem,
+  SynergiesData,
   TrackMeta,
   TuinaData,
   TuinaManipulationItem,
@@ -46,6 +51,19 @@ export const tuinaData = tuinaJson as TuinaData;
 export const yangshengData = yangshengJson as YangshengData;
 export const classicsData = classicsJson as ClassicsData;
 export const casesData = casesJson as CasesData;
+export const synergiesData = synergiesJson as SynergiesData;
+
+export const rogueCardsById: Record<string, RogueCardDef> = Object.fromEntries(
+  synergiesData.cards.map((c) => [c.id, c])
+);
+
+export const rogueEnemiesById: Record<string, RogueEnemyDef> = Object.fromEntries(
+  synergiesData.enemies.map((e) => [e.id, e])
+);
+
+export const auditTicketsById: Record<string, AuditTicketDef> = Object.fromEntries(
+  synergiesData.auditTickets.map((t) => [t.id, t])
+);
 
 export const tracksById: Record<TrackId, TrackMeta> = Object.fromEntries(
   curriculumData.tracksMeta.map((t) => [t.id, t])

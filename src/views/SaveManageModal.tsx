@@ -1,6 +1,10 @@
 import { useState, type ChangeEvent } from 'react';
 import { useGame } from '../context/useGame';
-import { exportSaveToBase64, exportSaveToJson } from '../storage/archiveCodec';
+import {
+  exportSaveToBase64,
+  exportSaveToJson,
+  getDefaultSaveFilename,
+} from '../storage/archiveCodec';
 
 interface SaveManageModalProps {
   open: boolean;
@@ -18,14 +22,15 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
 
   const exportedText =
     exportFormat === 'base64' ? exportSaveToBase64(save) : exportSaveToJson(save);
+  const defaultFilename = getDefaultSaveFilename();
 
   const handleCopyExport = async () => {
     try {
       await navigator.clipboard.writeText(exportedText);
       notify(
         exportFormat === 'base64'
-          ? '已复制 Base64 度牒口令至剪贴板！'
-          : '已复制 v2.0.0 标准 JSON 存档至剪贴板！'
+          ? '已复制 Base64 度牒口令（TCM_SAVE_V3）至剪贴板！'
+          : '已复制 v3.0.0 标准 JSON 存档至剪贴板！'
       );
     } catch {
       notify('浏览器剪贴板受限，请手动全选文本框复制。');
@@ -38,10 +43,10 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tcm-apprentice-save-v${save.version}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = defaultFilename;
     a.click();
     URL.revokeObjectURL(url);
-    notify('已导出本地 JSON 度牒文件！');
+    notify(`已导出本地存档文件 ${defaultFilename}！`);
   };
 
   const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -78,14 +83,15 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
             alignItems: 'center',
             borderBottom: '1px solid var(--border-hairline)',
             paddingBottom: '0.75rem',
+            gap: '0.5rem',
           }}
         >
           <div>
-            <h2 id="save-modal-title" style={{ fontSize: '1.25rem' }}>
-              杏林度牒 · 本地存档导入与导出 (Schema v{save.version})
+            <h2 id="save-modal-title" style={{ fontSize: '1.2rem' }}>
+              杏林度牒 · 存档导入导出 (Schema v{save.version})
             </h2>
-            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-              所有进度均存于本地浏览器，定期导出 JSON 或 Base64 口令可跨设备迁移并防清缓存丢失
+            <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+              本地存储键名 <code>tcm_apprentice_save_v3</code>；完美向下兼容旧版 v2.0 存档自动迁移
             </p>
           </div>
           <button type="button" className="btn btn-sm btn-ghost" onClick={onClose}>
@@ -110,7 +116,7 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
                 className={`btn btn-sm ${exportFormat === 'json' ? 'btn-indigo' : ''}`}
                 onClick={() => setExportFormat('json')}
               >
-                v2.0 标准 JSON
+                v3.0 标准 JSON
               </button>
             </div>
           </div>
@@ -138,7 +144,7 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
               className="btn btn-sm"
               onClick={handleDownloadJsonFile}
             >
-              下载 .json 存档文件
+              下载 {defaultFilename}
             </button>
           </div>
         </div>
@@ -155,7 +161,7 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
             <strong style={{ fontFamily: 'var(--font-serif)' }}>
-              二、导入恢复存档（支持粘贴 Base64 口令或 JSON，或上传文件）
+              二、导入恢复存档（兼容 v3.0 / v2.0 JSON 及 Base64 口令）
             </strong>
             <label className="btn btn-sm" style={{ cursor: 'pointer' }}>
               读取本地 .json 文件
@@ -170,7 +176,7 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
 
           <textarea
             id="textarea-import-save"
-            placeholder="在此粘贴 TCM_SAVE_V2:... 口令字符串或完整 v2.0.0 JSON 内容"
+            placeholder="在此粘贴 TCM_SAVE_V3:... / TCM_SAVE_V2:... 口令或完整 JSON 内容"
             className="code-textarea"
             value={importInput}
             onChange={(e) => setImportInput(e.target.value)}
@@ -186,7 +192,7 @@ export function SaveManageModal({ open, onClose }: SaveManageModalProps) {
               disabled={!importInput.trim()}
               onClick={handleConfirmImport}
             >
-              校验并覆盖导入存档
+              校验并迁移导入存档
             </button>
 
             {!confirmReset ? (

@@ -7,6 +7,8 @@ export const SKILL_IDS = {
   SONG_MNEMONIC: 'skill_song_mnemonic',
   FREE_PULSE: 'skill_free_pulse',
   COMBO_SHIELD: 'skill_combo_shield',
+  AUDIT_HOURGLASS: 'skill_audit_hourglass',
+  ROGUE_MULLIGAN: 'skill_rogue_mulligan',
   RECHECKIN_CHARM: 'skill_recheckin_charm',
 } as const;
 

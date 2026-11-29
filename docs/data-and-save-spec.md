@@ -1,0 +1,105 @@
+# 静态知识库与本地存档规范文档 (`data-and-save-spec.md`)
+
+## 1. 本地存档数据结构规范 (`v3.0.0`)
+
+- **LocalStorage 主键名**：`tcm_apprentice_save_v3`
+- **导出 JSON 默认文件名**：`tcm-apprentice-save-YYYYMMDD.json`
+- **导出 Base64 口令前缀**：`TCM_SAVE_V3:`（导入解析器同时兼容 `TCM_SAVE_V2:`、裸 Base64 与纯 JSON）
+
+### 1.1 标准 `SaveDataV3` JSON 示例
+
+```json
+{
+  "version": "3.0.0",
+  "meta": {
+    "lastActiveTimestamp": 1764412800000
+  },
+  "player": {
+    "globalRank": 1,
+    "globalExp": 0,
+    "gold": 80,
+    "streakDays": 0,
+    "lastCheckIn": "2026-11-29"
+  },
+  "tracks": {
+    "foundation": { "unlocked": true, "level": 1, "exp": 0 },
+    "herbal": { "unlocked": false, "level": 0, "exp": 0 },
+    "acupuncture": { "unlocked": false, "level": 0, "exp": 0 },
+    "tuina": { "unlocked": false, "level": 0, "exp": 0 },
+    "yangsheng": { "unlocked": false, "level": 0, "exp": 0 },
+    "classics": { "unlocked": false, "level": 0, "exp": 0 }
+  },
+  "clinic": {
+    "level": 1,
+    "facilities": {
+      "pharmacy": { "level": 1, "linkedTrack": "herbal" },
+      "acuRoom": { "level": 0, "linkedTrack": "acupuncture" },
+      "herbGarden": { "level": 1, "linkedTrack": "foundation" },
+      "apprentice": { "level": 0, "linkedTrack": "yangsheng" }
+    },
+    "pendingGold": 0
+  },
+  "abilities": {
+    "unlockedSkills": [],
+    "unlockedChapters": ["foundation_basic_1"]
+  },
+  "mastery": {
+    "herb_guizhi": {
+      "track": "herbal",
+      "correct": 3,
+      "wrong": 0,
+      "score": 84,
+      "nextReview": "2026-12-03"
+    },
+    "acu_st36": {
+      "track": "acupuncture",
+      "correct": 2,
+      "wrong": 1,
+      "score": 54,
+      "nextReview": "2026-11-30"
+    }
+  }
+}
+```
+
+---
+
+## 2. 跨版本存档向下兼容迁移映射表
+
+`src/storage/saveManager.ts` 与 `src/storage/migration.ts` 保证任何历史版本玩家升级后零数据丢失：
+
+| 存档来源版本 | LocalStorage 键 / 口令头 | 迁移至 `v3.0.0` 时的自动补全与推导策略 |
+| :--- | :--- | :--- |
+| **v1.x 早期原型** | `tcm_apprentice_save_v1` | 将旧字段 `exp` / `coins` 映射至 `player.globalExp` / `player.gold`，初始化六脉、医馆与默认首章 `foundation_basic_1` |
+| **v2.0.0 正式版** | `tcm_apprentice_save_v2` / `TCM_SAVE_V2:` | 1. 完整保留 `player`、`tracks`、`abilities`；<br>2. 自动补全 `meta.lastActiveTimestamp = Date.now()`；<br>3. 自动补全 `clinic` 设施（若原存档已解锁 `acupuncture` 脉，自动赠送 `acuRoom.level = 1`）；<br>4. 遍历旧 `mastery` 中无 `score` 的记录，通过 `deriveMasteryScoreFromCounts(correct, wrong)` 精确折算 `0~100` 初始熟练分并保留原 `nextReview` 日期 |
+| **未来 v3.x / v4.x** | 新增键名或字段 | 必须遵循根目录 [`AGENTS.md`](../AGENTS.md) 第 2 节规范，将 `tcm_apprentice_save_v3` 与 `TCM_SAVE_V3:` 纳入向下兼容回退链 |
+
+---
+
+## 3. 静态 JSON 知识库模块契约（`CC BY-NC-SA 4.0`）
+
+所有静态题库位于 `src/data/`，无需改动任何 TypeScript 逻辑即可按 Schema 增补内容：
+
+1. **`curriculum.json`**：配置 `globalRanks`（5 阶医衔）、`trackLevelExpThresholds`、`divisionGate`（分科门槛）、`tracksMeta`（六脉描述）、`chapters`（章节树及包含的 `itemIds` 数组）与 `skills`（百宝阁辅助秘技）。
+2. **`foundation.json`**：通识概念词条（含 `term`, `definition`, `clinicalPearl`, `pairLeft`, `pairRight`, `quiz`）。
+3. **`herbs.json`**：中药词条（含 `nature`, `flavors`, `meridians`, `efficacy`, `dosage`, `incompatibilities` 十八反/十九畏目标药 ID 列表与 `quiz`）。
+4. **`formulas.json`**：方剂词条（含 `songMnemonic` 方歌、`composition` 君臣佐使四槽角色绑定 `herbId`、`distractorHerbIds` 干扰药 ID）。
+5. **`acupoints.json`**：腧穴词条（含 `code`, `meridian`, `location`, `specialTags` 特定穴标签、`contraindication` 禁针/禁深刺/孕妇禁刺原因与 `quiz`）。
+6. **`acu_prescriptions.json`**：针灸处方词条（含 `isPregnantCase`, `mainPointIds`, `auxPointIds`, `distractorPointIds`, `recommendedTechnique`, `songMnemonic`）。
+7. **`tuina.json`**：包含 `manipulations`（推拿基本手法要领禁忌）与 `sequences`（伤科理筋整复标准步骤数组）。
+8. **`yangsheng.json`**：九种体质、药食同源与二十四节气调摄词条。
+9. **`classics.json`**：《内经》《伤寒》《金匮》《温病》原典条文及 `sequenceChallenge` 卫气营血顺传排序。
+10. **`synergies.json`**：
+    - `cards`：游方行医单味中药/单穴卡牌属性；
+    - `synergies`：药对、配穴及跨科「针药并用」羁绊加成规则；
+    - `tabooCombos`：同回合触发十八反自损反噬规则；
+    - `enemies`：具象化寒/热/气郁/寒热错杂病机敌人与寒热误治属性；
+    - `auditTickets`：极速审方官处方核验单（关联 `relatedKnowledgeIds`）。
+11. **`cases.json`**：多模态临床问诊医案（四诊 `fourExams` 线索、候选证型 `syndromeOptions`、四大专科 `modalities` 施治选项与跨学科 `synergyRules`）。
+
+### 新增词条校验流程
+向任意 JSON 添加新条目并将其 `id` 挂入 `curriculum.json` 对应章节或 `synergies.json` 后，运行：
+```bash
+npm run verify
+```
+脚本将自动核验所有跨文件 ID 外键引用是否存在断链。

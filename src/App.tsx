@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { GameProvider } from './context/GameContext';
 import { useGame, type NavTabKey } from './context/useGame';
 import { getGlobalRankMeta } from './engine/skills';
+import { AuditGameView } from './views/AuditGameView';
 import { ClinicView } from './views/ClinicView';
 import { CompendiumView } from './views/CompendiumView';
 import { HomeView } from './views/HomeView';
 import { PracticeModal } from './views/PracticeModal';
+import { RoguelikeView } from './views/RoguelikeView';
 import { SaveManageModal } from './views/SaveManageModal';
 import { ShopSkillsView } from './views/ShopSkillsView';
 import { TracksView } from './views/TracksView';
@@ -17,6 +19,8 @@ function AppShell() {
     toggleTheme,
     activeTab,
     setActiveTab,
+    archiveSubTab,
+    setArchiveSubTab,
     dueReviewCount,
     toast,
   } = useGame();
@@ -38,10 +42,11 @@ function AppShell() {
       mobileLabel: '大堂',
       badge: dueReviewCount > 0 ? dueReviewCount : undefined,
     },
-    { key: 'tracks', char: '脉', label: '杏林分科馆', mobileLabel: '分科' },
+    { key: 'tracks', char: '脉', label: '杏林分科', mobileLabel: '分科' },
+    { key: 'audit', char: '审', label: '极速审方', mobileLabel: '审方' },
+    { key: 'roguelike', char: '牌', label: '游方卡牌', mobileLabel: '游方' },
     { key: 'clinic', char: '诊', label: '坐堂问诊', mobileLabel: '问诊' },
-    { key: 'shop', char: '宝', label: '百宝阁', mobileLabel: '百宝' },
-    { key: 'compendium', char: '卷', label: '万卷图鉴', mobileLabel: '图鉴' },
+    { key: 'archive', char: '卷', label: '图鉴百宝', mobileLabel: '典藏' },
   ];
 
   return (
@@ -57,7 +62,7 @@ function AppShell() {
               <div style={{ minWidth: 0 }}>
                 <div className="brand-title">杏林学徒 · TCM Apprentice</div>
                 <div className="brand-subtitle">
-                  明理 · 辨药 · 审穴 · 临证多科合参录
+                  打卡 · 辨药 · 审方 · 卡牌羁绊 · 医馆经营 · 多科问诊
                 </div>
               </div>
             </div>
@@ -124,7 +129,7 @@ function AppShell() {
         </div>
       </header>
 
-      {/* Desktop Bookmark Navigation / Mobile Fixed Bottom Tab Bar */}
+      {/* Desktop Bookmark Navigation / Mobile Fixed 6-Column Bottom Tab Bar */}
       <nav className="nav-tabs" aria-label="医馆主导航">
         {navItems.map((item) => (
           <button
@@ -151,10 +156,51 @@ function AppShell() {
       <main className="main-stage">
         {activeTab === 'home' && <HomeView />}
         {activeTab === 'tracks' && <TracksView />}
+        {activeTab === 'audit' && <AuditGameView />}
+        {activeTab === 'roguelike' && <RoguelikeView />}
         {activeTab === 'clinic' && <ClinicView />}
-        {activeTab === 'shop' && <ShopSkillsView />}
-        {activeTab === 'compendium' && <CompendiumView />}
+        {activeTab === 'archive' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+              <button
+                id="btn-subtab-compendium"
+                type="button"
+                className={`btn btn-sm ${archiveSubTab === 'compendium' ? 'btn-primary' : ''}`}
+                onClick={() => setArchiveSubTab('compendium')}
+              >
+                万卷藏书 · 全科图鉴
+              </button>
+              <button
+                id="btn-subtab-shop"
+                type="button"
+                className={`btn btn-sm ${archiveSubTab === 'shop' ? 'btn-primary' : ''}`}
+                onClick={() => setArchiveSubTab('shop')}
+              >
+                杏林百宝阁 · 秘技与拜师
+              </button>
+            </div>
+            {archiveSubTab === 'compendium' ? <CompendiumView /> : <ShopSkillsView />}
+          </div>
+        )}
       </main>
+
+      {/* Open Source & Knowledge Data License Footer */}
+      <footer
+        style={{
+          marginTop: '2rem',
+          paddingTop: '0.85rem',
+          borderTop: '1px solid var(--border-hairline)',
+          fontSize: '0.76rem',
+          color: 'var(--text-muted)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          gap: '0.4rem',
+        }}
+      >
+        <span>《杏林学徒》(tcm-apprentice) · Schema v{save.version}</span>
+        <span>源码协议：MIT License ｜ 静态教材题库数据：CC BY-NC-SA 4.0</span>
+      </footer>
 
       {/* Active Mini-Game Sandbox Modal */}
       <PracticeModal />

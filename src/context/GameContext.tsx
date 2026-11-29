@@ -1,16 +1,30 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { evaluateConsultationSession } from '../engine/consultation';
 import {
+  accrueIdleClinicGold,
+  claimClinicPendingGold,
+  upgradeClinicHall,
+  upgradeFacilityLevel,
+} from '../engine/idleClinic';
+import {
   buildChapterPracticeSession,
   buildMorningCheckInSession,
   buildSrsReviewSession,
 } from '../engine/miniGames';
+import {
+  settlePrescriptionAuditRun,
+  type AuditSettlementResult,
+} from '../engine/prescriptionAudit';
 import {
   buyShopSkill,
   settleRewards,
   unlockChapterByGold,
   unlockTrackBranch,
 } from '../engine/progression';
+import {
+  settleRoguelikeExpedition,
+  type RogueExpeditionState,
+} from '../engine/roguelikeDeck';
 import {
   applyCheckInStamp,
   getDueReviewEntries,
@@ -33,14 +47,24 @@ import type {
   PracticeSessionConfig,
   RewardSummary,
 } from '../types/engine';
-import type { MiniGameMode } from '../types/knowledge';
-import type { SaveDataV2, TrackId } from '../types/save';
-import { GameContext, type GameContextValue, type NavTabKey } from './useGame';
+import type { AuditTicketDef, MiniGameMode } from '../types/knowledge';
+import type { FacilityId, SaveDataV3, TrackId } from '../types/save';
+import {
+  GameContext,
+  type ArchiveSubTab,
+  type GameContextValue,
+  type NavTabKey,
+} from './useGame';
 
 export function GameProvider({ children }: { children: ReactNode }) {
-  const [save, setSave] = useState<SaveDataV2>(() => loadSaveFromStorage());
+  const [save, setSave] = useState<SaveDataV3>(() => {
+    const loaded = loadSaveFromStorage();
+    const { nextSave } = accrueIdleClinicGold(loaded, Date.now(), getTodayDateStr());
+    return nextSave;
+  });
   const [theme, setTheme] = useState<ThemeMode>(() => loadThemeFromStorage());
   const [activeTab, setActiveTab] = useState<NavTabKey>('home');
+  const [archiveSubTab, setArchiveSubTab] = useState<ArchiveSubTab>('compendium');
   const [selectedTrackTab, setSelectedTrackTab] = useState<TrackId>('foundation');
   const [activePractice, setActivePractice] = useState<PracticeSessionConfig | null>(null);
   const [practiceSessionNonce, setPracticeSessionNonce] = useState(0);
@@ -55,6 +79,21 @@ export function GameProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     persistSaveToStorage(save);
   }, [save]);
+
+  // Periodic 60s check for idle clinic gold accrual while page stays open
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setSave((prev) => {
+        const { nextSave, newlyAccrued } = accrueIdleClinicGold(
+          prev,
+          Date.now(),
+          getTodayDateStr()
+        );
+        return newlyAccrued > 0 ? nextSave : prev;
+      });
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -115,7 +154,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const recordSingleAttempt = useCallback(
     (knowledgeIds: string[], track: TrackId, isCorrect: boolean) => {
-      setSave((prev) => recordMasteryAttempt(prev, knowledgeIds, track, isCorrect, todayStr));
+      setSave((prev) => ({
+        ...recordMasteryAttempt(prev, knowledgeIds, track, isCorrect, todayStr),
+        meta: { ...prev.meta, lastActiveTimestamp: Date.now() },
+      }));
     },
     [todayStr]
   );
@@ -131,7 +173,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       const { session, correctCount, totalCount, maxCombo, tracksTouched } = params;
       const accuracy = totalCount > 0 ? correctCount / totalCount : 0;
 
-      let workingSave = save;
+      let workingSave: SaveDataV3 = {
+        ...save,
+        meta: { ...save.meta, lastActiveTimestamp: Date.now() },
+      };
       let checkInBonusGold = 0;
       let checkInBonusExp = 0;
 
@@ -206,10 +251,70 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [save, notify]
   );
 
+  const claimIdleGold = useCallback(() => {
+    const synced = accrueIdleClinicGold(save, Date.now(), todayStr).nextSave;
+    const res = claimClinicPendingGold(synced, Date.now());
+    notify(res.message);
+    if (res.ok) {
+      setSave(res.nextSave);
+    }
+  }, [save, todayStr, notify]);
+
+  const upgradeFacility = useCallback(
+    (facilityId: FacilityId): boolean => {
+      const res = upgradeFacilityLevel(save, facilityId);
+      notify(res.message);
+      if (res.ok) {
+        setSave(res.nextSave);
+      }
+      return res.ok;
+    },
+    [save, notify]
+  );
+
+  const upgradeMainClinicHall = useCallback((): boolean => {
+    const res = upgradeClinicHall(save);
+    notify(res.message);
+    if (res.ok) {
+      setSave(res.nextSave);
+    }
+    return res.ok;
+  }, [save, notify]);
+
+  const commitAuditSettlement = useCallback(
+    (
+      records: { ticket: AuditTicketDef; isCorrect: boolean }[],
+      maxCombo: number
+    ): AuditSettlementResult => {
+      const { nextSave, result } = settlePrescriptionAuditRun(save, records, maxCombo, todayStr);
+      setSave({
+        ...nextSave,
+        meta: { ...nextSave.meta, lastActiveTimestamp: Date.now() },
+      });
+      return result;
+    },
+    [save, todayStr]
+  );
+
+  const commitRogueSettlement = useCallback(
+    (expedition: RogueExpeditionState): RewardSummary => {
+      const { nextSave, summary } = settleRoguelikeExpedition(save, expedition, todayStr);
+      setSave({
+        ...nextSave,
+        meta: { ...nextSave.meta, lastActiveTimestamp: Date.now() },
+      });
+      return summary;
+    },
+    [save, todayStr]
+  );
+
   const submitConsultation = useCallback(
     (session: ConsultationSessionState): ConsultationEvaluation => {
       const { nextSave, evaluation } = evaluateConsultationSession(save, session, todayStr);
-      setSave(nextSave);
+      setSave({
+        ...nextSave,
+        meta: { ...nextSave.meta, lastActiveTimestamp: Date.now() },
+      });
       return evaluation;
     },
     [save, todayStr]
@@ -217,15 +322,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const importSaveText = useCallback(
     (rawText: string) => {
-      const validated = parseImportedSave(rawText);
-      setSave(validated);
-      notify('度牒存档核验无误，已成功恢复修习进度！');
+      const validated = parseImportedSave(rawText, Date.now());
+      const { nextSave } = accrueIdleClinicGold(validated, Date.now(), todayStr);
+      setSave(nextSave);
+      notify('度牒存档核验与版本迁移完成，已成功恢复修习与医馆进度！');
     },
-    [notify]
+    [notify, todayStr]
   );
 
   const resetAllProgress = useCallback(() => {
-    const fresh = resetSaveInStorage();
+    const fresh = resetSaveInStorage(Date.now());
     setSave(fresh);
     setSelectedTrackTab('foundation');
     setActiveTab('home');
@@ -240,6 +346,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       toggleTheme,
       activeTab,
       setActiveTab,
+      archiveSubTab,
+      setArchiveSubTab,
       selectedTrackTab,
       setSelectedTrackTab,
       dueReviewCount,
@@ -255,6 +363,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
       unlockTrack,
       unlockChapter,
       purchaseSkill,
+      claimIdleGold,
+      upgradeFacility,
+      upgradeMainClinicHall,
+      commitAuditSettlement,
+      commitRogueSettlement,
       submitConsultation,
       importSaveText,
       resetAllProgress,
@@ -267,6 +380,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       theme,
       toggleTheme,
       activeTab,
+      archiveSubTab,
       selectedTrackTab,
       dueReviewCount,
       checkedInToday,
@@ -281,6 +395,11 @@ export function GameProvider({ children }: { children: ReactNode }) {
       unlockTrack,
       unlockChapter,
       purchaseSkill,
+      claimIdleGold,
+      upgradeFacility,
+      upgradeMainClinicHall,
+      commitAuditSettlement,
+      commitRogueSettlement,
       submitConsultation,
       importSaveText,
       resetAllProgress,

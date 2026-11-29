@@ -325,3 +325,74 @@ export interface ClinicalCaseItem {
 export interface CasesData {
   cases: ClinicalCaseItem[];
 }
+
+export type ThermalNature = 'warm' | 'cold' | 'neutral';
+
+export interface RogueCardDef {
+  id: string;
+  knowledgeId: string;
+  track: TrackId;
+  name: string;
+  categoryLabel: string;
+  thermalNature: ThermalNature;
+  apCost: 1 | 2;
+  quxie: number;
+  fuzheng: number;
+  cleanse: boolean;
+  starter: boolean;
+  desc: string;
+}
+
+export interface RogueSynergyRule {
+  id: string;
+  name: string;
+  cardIds: string[];
+  bonusQuxie: number;
+  bonusFuzheng: number;
+  healPlayerHp?: number;
+  cleanseDebuff: boolean;
+  tag: string;
+  description: string;
+}
+
+export interface RogueTabooCombo {
+  id: string;
+  name: string;
+  cardIds: string[];
+  selfDamage: number;
+  warning: string;
+}
+
+export interface RogueEnemyDef {
+  id: string;
+  tier: 1 | 2 | 3;
+  name: string;
+  syndromeType: 'cold' | 'hot' | 'stagnation' | 'mixed';
+  maxHp: number;
+  attack: number;
+  debuffName: string;
+  traitDesc: string;
+  mistreatNature?: 'warm' | 'cold';
+  apDrainEvery?: number;
+}
+
+export interface AuditTicketDef {
+  id: string;
+  patient: string;
+  diagnosis: string;
+  rxType: string;
+  itemsText: string;
+  shouldApprove: boolean;
+  violationCategory?: string;
+  explanation: string;
+  relatedKnowledgeIds: string[];
+}
+
+export interface SynergiesData {
+  _license?: string;
+  cards: RogueCardDef[];
+  synergies: RogueSynergyRule[];
+  tabooCombos: RogueTabooCombo[];
+  enemies: RogueEnemyDef[];
+  auditTickets: AuditTicketDef[];
+}

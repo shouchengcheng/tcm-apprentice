@@ -433,6 +433,24 @@
       "usageHint": "每次进入小游戏沙盒自动充能 1 层"
     },
     {
+      "id": "skill_audit_hourglass",
+      "name": "延刻审方漏",
+      "category": "clinic",
+      "costGold": 110,
+      "requiredRank": 1,
+      "description": "极速审方官模式中，单局审阅时限由 120 秒延长至 145 秒（仅提供审阅容错缓冲，不代判对错）。",
+      "usageHint": "进入极速审方官时自动增加 25 秒更漏时长"
+    },
+    {
+      "id": "skill_rogue_mulligan",
+      "name": "游方易牌囊",
+      "category": "general",
+      "costGold": 125,
+      "requiredRank": 2,
+      "description": "游方行医卡牌战中，每场病机遭遇战享有 1 次免费「易牌重抽」机会，便于凑齐药对与配穴羁绊。",
+      "usageHint": "卡牌战内点击「易牌重抽」免费换手牌 1 次"
+    },
+    {
       "id": "skill_recheckin_charm",
       "name": "杏林补签符",
       "category": "general",

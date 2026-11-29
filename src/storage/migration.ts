@@ -1,15 +1,47 @@
-import { ALL_TRACK_IDS, type MasteryRecord, type SaveDataV2, type TrackId } from '../types/save';
+import {
+  ALL_FACILITY_IDS,
+  ALL_TRACK_IDS,
+  type ClinicState,
+  type FacilityId,
+  type FacilityState,
+  type MasteryRecord,
+  type SaveDataV3,
+  type TrackId,
+} from '../types/save';
 import { getTodayDateStr, isValidDateStr } from './dateUtils';
 
-export const CURRENT_SAVE_VERSION = '2.0.0';
+export const CURRENT_SAVE_VERSION = '3.0.0';
 
-export function createInitialSaveData(): SaveDataV2 {
+export const DEFAULT_FACILITY_TRACK_MAP: Record<FacilityId, TrackId> = {
+  pharmacy: 'herbal',
+  acuRoom: 'acupuncture',
+  herbGarden: 'foundation',
+  apprentice: 'yangsheng',
+};
+
+export function createInitialClinicState(): ClinicState {
+  return {
+    level: 1,
+    facilities: {
+      pharmacy: { level: 1, linkedTrack: 'herbal' },
+      acuRoom: { level: 0, linkedTrack: 'acupuncture' },
+      herbGarden: { level: 1, linkedTrack: 'foundation' },
+      apprentice: { level: 0, linkedTrack: 'yangsheng' },
+    },
+    pendingGold: 0,
+  };
+}
+
+export function createInitialSaveData(nowMs: number = Date.now()): SaveDataV3 {
   return {
     version: CURRENT_SAVE_VERSION,
+    meta: {
+      lastActiveTimestamp: nowMs,
+    },
     player: {
       globalRank: 1,
       globalExp: 0,
-      gold: 60,
+      gold: 80,
       streakDays: 0,
       lastCheckIn: '',
     },
@@ -21,6 +53,7 @@ export function createInitialSaveData(): SaveDataV2 {
       yangsheng: { unlocked: false, level: 0, exp: 0 },
       classics: { unlocked: false, level: 0, exp: 0 },
     },
+    clinic: createInitialClinicState(),
     abilities: {
       unlockedSkills: [],
       unlockedChapters: ['foundation_basic_1'],
@@ -38,15 +71,42 @@ function isTrackId(val: unknown): val is TrackId {
   return typeof val === 'string' && (ALL_TRACK_IDS as readonly string[]).includes(val);
 }
 
-export function migrateAndValidateSave(raw: unknown): SaveDataV2 {
+/**
+ * Derive initial 0~100 mastery score when migrating legacy v1/v2 records
+ * that only stored `correct` and `wrong`.
+ */
+export function deriveMasteryScoreFromCounts(correct: number, wrong: number): number {
+  if (correct <= 0 && wrong <= 0) return 0;
+  const net = correct - wrong;
+  const base = Math.min(100, Math.max(15, correct * 24 - wrong * 12 + (net > 0 ? 18 : 0)));
+  return Math.round(base);
+}
+
+/**
+ * Migrates any v1.x, v2.0.0, or v3.0.0 save payload into a strictly validated SaveDataV3 object.
+ * Guarantees backward compatibility so players never lose progress across updates.
+ */
+export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now()): SaveDataV3 {
   if (!raw || typeof raw !== 'object') {
     throw new Error('存档数据格式无效：并非合法的 JSON 对象。');
   }
 
   const obj = raw as Record<string, unknown>;
-  const defaults = createInitialSaveData();
+  const defaults = createInitialSaveData(nowMs);
 
-  // Support v1 legacy structure or standard v2.0.0 structure
+  // 1. Meta (introduced in v3.0.0; gracefully defaults to nowMs for v2.0.0 saves)
+  const rawMeta = (obj.meta && typeof obj.meta === 'object' ? obj.meta : {}) as Record<
+    string,
+    unknown
+  >;
+  const lastActiveTimestamp =
+    typeof rawMeta.lastActiveTimestamp === 'number' &&
+    Number.isFinite(rawMeta.lastActiveTimestamp) &&
+    rawMeta.lastActiveTimestamp > 0
+      ? Math.floor(rawMeta.lastActiveTimestamp)
+      : nowMs;
+
+  // 2. Player (compatible with v1, v2, v3)
   const rawPlayer = (obj.player && typeof obj.player === 'object'
     ? obj.player
     : {}) as Record<string, unknown>;
@@ -60,6 +120,7 @@ export function migrateAndValidateSave(raw: unknown): SaveDataV2 {
       ? rawPlayer.lastCheckIn
       : '';
 
+  // 3. Tracks (compatible with v2 & v3)
   const rawTracks = (obj.tracks && typeof obj.tracks === 'object'
     ? obj.tracks
     : {}) as Record<string, unknown>;
@@ -77,21 +138,55 @@ export function migrateAndValidateSave(raw: unknown): SaveDataV2 {
     }
   }
 
+  // 4. Clinic Idle Management (introduced in v3.0.0; initialized cleanly for v2.0.0 saves)
+  const rawClinic = (obj.clinic && typeof obj.clinic === 'object'
+    ? obj.clinic
+    : {}) as Record<string, unknown>;
+  const clinicLevel = Math.min(5, Math.max(1, clampNonNegInt(rawClinic.level, 1)));
+  const pendingGold = clampNonNegInt(rawClinic.pendingGold, 0);
+
+  const rawFacilities = (rawClinic.facilities && typeof rawClinic.facilities === 'object'
+    ? rawClinic.facilities
+    : {}) as Record<string, unknown>;
+
+  const facilities: Record<FacilityId, FacilityState> = {
+    ...defaults.clinic.facilities,
+  };
+  for (const fid of ALL_FACILITY_IDS) {
+    const f = rawFacilities[fid];
+    if (f && typeof f === 'object') {
+      const rec = f as Record<string, unknown>;
+      const defaultLevel = defaults.clinic.facilities[fid].level;
+      const level = Math.min(5, clampNonNegInt(rec.level, defaultLevel));
+      const linkedTrack = isTrackId(rec.linkedTrack)
+        ? rec.linkedTrack
+        : DEFAULT_FACILITY_TRACK_MAP[fid];
+      facilities[fid] = { level, linkedTrack };
+    } else if (fid === 'acuRoom' && tracks.acupuncture.unlocked && !obj.clinic) {
+      // Bonus convenience when migrating an advanced v2 save that already unlocked acupuncture
+      facilities[fid] = { level: 1, linkedTrack: 'acupuncture' };
+    }
+  }
+
+  // 5. Abilities (compatible with v2 & v3)
   const rawAbilities = (obj.abilities && typeof obj.abilities === 'object'
     ? obj.abilities
     : {}) as Record<string, unknown>;
 
-  const unlockedSkills = Array.isArray(rawAbilities.unlockedSkills)
-    ? Array.from(
-        new Set(rawAbilities.unlockedSkills.filter((s): s is string => typeof s === 'string'))
-      )
-    : [];
+  const unlockedSkills = Array.from(
+    new Set(
+      Array.isArray(rawAbilities.unlockedSkills)
+        ? rawAbilities.unlockedSkills.filter((s): s is string => typeof s === 'string')
+        : []
+    )
+  );
 
   const rawChapters = Array.isArray(rawAbilities.unlockedChapters)
     ? rawAbilities.unlockedChapters.filter((s): s is string => typeof s === 'string')
     : [];
   const unlockedChapters = Array.from(new Set(['foundation_basic_1', ...rawChapters]));
 
+  // 6. Mastery (adds score 0~100 in v3.0.0, derived seamlessly from v2 correct/wrong if absent)
   const rawMastery = (obj.mastery && typeof obj.mastery === 'object'
     ? obj.mastery
     : {}) as Record<string, unknown>;
@@ -104,12 +199,20 @@ export function migrateAndValidateSave(raw: unknown): SaveDataV2 {
     const track: TrackId = isTrackId(rec.track) ? rec.track : 'foundation';
     const correct = clampNonNegInt(rec.correct, 0);
     const wrong = clampNonNegInt(rec.wrong, 0);
+    const fallbackScore = deriveMasteryScoreFromCounts(correct, wrong);
+    const score =
+      typeof rec.score === 'number' && Number.isFinite(rec.score)
+        ? Math.min(100, Math.max(0, Math.round(rec.score)))
+        : fallbackScore;
     const nextReview = isValidDateStr(rec.nextReview) ? rec.nextReview : today;
-    mastery[itemId] = { track, correct, wrong, nextReview };
+    mastery[itemId] = { track, correct, wrong, score, nextReview };
   }
 
   return {
     version: CURRENT_SAVE_VERSION,
+    meta: {
+      lastActiveTimestamp,
+    },
     player: {
       globalRank,
       globalExp,
@@ -118,6 +221,11 @@ export function migrateAndValidateSave(raw: unknown): SaveDataV2 {
       lastCheckIn,
     },
     tracks,
+    clinic: {
+      level: clinicLevel,
+      facilities,
+      pendingGold,
+    },
     abilities: {
       unlockedSkills,
       unlockedChapters,

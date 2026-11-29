@@ -1,0 +1,188 @@
+import assert from 'node:assert/strict';
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const rootDir = process.cwd();
+const readJson = (relPath) =>
+  JSON.parse(fs.readFileSync(path.join(rootDir, relPath), 'utf8'));
+
+// 1. Static JSON Knowledge Base Cross-Reference Verification
+const curr = readJson('src/data/curriculum.json');
+const found = readJson('src/data/foundation.json');
+const herbs = readJson('src/data/herbs.json');
+const formulas = readJson('src/data/formulas.json');
+const acus = readJson('src/data/acupoints.json');
+const acurx = readJson('src/data/acu_prescriptions.json');
+const tuina = readJson('src/data/tuina.json');
+const ys = readJson('src/data/yangsheng.json');
+const cls = readJson('src/data/classics.json');
+const cases = readJson('src/data/cases.json');
+const syn = readJson('src/data/synergies.json');
+
+const allKnowledgeIds = new Set([
+  ...found.items.map((x) => x.id),
+  ...herbs.herbs.map((x) => x.id),
+  ...formulas.formulas.map((x) => x.id),
+  ...acus.acupoints.map((x) => x.id),
+  ...acurx.prescriptions.map((x) => x.id),
+  ...tuina.manipulations.map((x) => x.id),
+  ...tuina.sequences.map((x) => x.id),
+  ...ys.items.map((x) => x.id),
+  ...cls.passages.map((x) => x.id),
+]);
+
+for (const ch of curr.chapters) {
+  for (const id of ch.itemIds) {
+    assert(allKnowledgeIds.has(id), `Chapter ${ch.id} references missing itemId: ${id}`);
+  }
+}
+
+const herbIds = new Set(herbs.herbs.map((x) => x.id));
+for (const f of formulas.formulas) {
+  for (const c of f.composition) {
+    assert(herbIds.has(c.herbId), `Formula ${f.id} references missing herbId: ${c.herbId}`);
+  }
+  for (const d of f.distractorHerbIds) {
+    assert(herbIds.has(d), `Formula ${f.id} references missing distractor herbId: ${d}`);
+  }
+}
+
+const acuIds = new Set(acus.acupoints.map((x) => x.id));
+for (const p of acurx.prescriptions) {
+  for (const id of [...p.mainPointIds, ...p.auxPointIds, ...p.distractorPointIds]) {
+    assert(acuIds.has(id), `AcuPrescription ${p.id} references missing acupoint: ${id}`);
+  }
+}
+
+const cardIds = new Set(syn.cards.map((c) => c.id));
+for (const card of syn.cards) {
+  assert(
+    allKnowledgeIds.has(card.knowledgeId),
+    `RogueCard ${card.id} references missing knowledgeId: ${card.knowledgeId}`
+  );
+}
+for (const rule of syn.synergies) {
+  for (const cid of rule.cardIds) {
+    assert(cardIds.has(cid), `Synergy ${rule.id} references missing cardId: ${cid}`);
+  }
+}
+for (const taboo of syn.tabooCombos) {
+  for (const cid of taboo.cardIds) {
+    assert(cardIds.has(cid), `TabooCombo ${taboo.id} references missing cardId: ${cid}`);
+  }
+}
+for (const ticket of syn.auditTickets) {
+  for (const kid of ticket.relatedKnowledgeIds) {
+    assert(
+      allKnowledgeIds.has(kid),
+      `AuditTicket ${ticket.id} references missing relatedKnowledgeId: ${kid}`
+    );
+  }
+}
+for (const c of cases.cases) {
+  for (const rel of c.relatedKnowledgeIds) {
+    assert(allKnowledgeIds.has(rel), `ClinicalCase ${c.id} references missing knowledgeId: ${rel}`);
+  }
+}
+
+console.log(
+  `[verify] Static JSON OK: ${allKnowledgeIds.size} knowledge items, ${syn.cards.length} cards, ${syn.synergies.length} synergies, ${syn.auditTickets.length} audit slips, ${cases.cases.length} cases.`
+);
+
+// 2. Compile Storage Layer & Execute Backward-Compatibility Save Migration Regression Tests
+const tmpOutDir = path.join(rootDir, 'node_modules', '.tmp', 'verify-storage');
+fs.rmSync(tmpOutDir, { recursive: true, force: true });
+
+execSync(
+  `npx tsc --ignoreConfig src/storage/archiveCodec.ts src/storage/migration.ts src/storage/dateUtils.ts src/types/save.ts --target es2022 --module esnext --moduleResolution bundler --outDir "${tmpOutDir}" --skipLibCheck`,
+  { cwd: rootDir, stdio: 'inherit' }
+);
+
+// Rewrite extensionless relative imports in emitted JS for direct Node ESM execution
+for (const subdir of ['storage', 'types']) {
+  const dirPath = path.join(tmpOutDir, subdir);
+  if (!fs.existsSync(dirPath)) continue;
+  for (const file of fs.readdirSync(dirPath)) {
+    if (!file.endsWith('.js')) continue;
+    const full = path.join(dirPath, file);
+    const patched = fs
+      .readFileSync(full, 'utf8')
+      .replace(/from '(\.\.?\/[^']+)'/g, (m, p1) => (p1.endsWith('.js') ? m : `from '${p1}.js'`));
+    fs.writeFileSync(full, patched, 'utf8');
+  }
+}
+
+const codecMod = await import(
+  pathToFileURL(path.join(tmpOutDir, 'storage', 'archiveCodec.js')).href
+);
+const migMod = await import(
+  pathToFileURL(path.join(tmpOutDir, 'storage', 'migration.js')).href
+);
+
+// Test A: Legacy v2.0.0 JSON Save -> v3.0.0 SaveDataV3 lossless migration
+const legacyV2Save = {
+  version: '2.0.0',
+  player: {
+    globalRank: 3,
+    globalExp: 510,
+    gold: 275,
+    streakDays: 6,
+    lastCheckIn: '2026-11-28',
+  },
+  tracks: {
+    foundation: { unlocked: true, level: 3, exp: 260 },
+    herbal: { unlocked: true, level: 2, exp: 140 },
+    acupuncture: { unlocked: true, level: 2, exp: 110 },
+    tuina: { unlocked: false, level: 0, exp: 0 },
+    yangsheng: { unlocked: false, level: 0, exp: 0 },
+    classics: { unlocked: false, level: 0, exp: 0 },
+  },
+  abilities: {
+    unlockedSkills: ['skill_herb_eliminate', 'skill_free_pulse'],
+    unlockedChapters: ['foundation_basic_1', 'foundation_diag_2', 'herbal_bencao_1'],
+  },
+  mastery: {
+    herb_guizhi: { track: 'herbal', correct: 3, wrong: 0, nextReview: '2026-12-05' },
+    acu_st36: { track: 'acupuncture', correct: 1, wrong: 1, nextReview: '2026-11-29' },
+  },
+};
+
+const fixedNow = 1764412800000;
+const migratedFromV2Json = codecMod.parseImportedSave(JSON.stringify(legacyV2Save), fixedNow);
+
+assert.equal(migratedFromV2Json.version, '3.0.0');
+assert.equal(migratedFromV2Json.meta.lastActiveTimestamp, fixedNow);
+assert.equal(migratedFromV2Json.player.gold, 275);
+assert.equal(migratedFromV2Json.player.globalRank, 3);
+assert.equal(migratedFromV2Json.tracks.herbal.unlocked, true);
+assert.equal(migratedFromV2Json.tracks.acupuncture.level, 2);
+assert.equal(migratedFromV2Json.clinic.level, 1);
+assert.equal(migratedFromV2Json.clinic.facilities.pharmacy.level, 1);
+assert.equal(migratedFromV2Json.clinic.facilities.acuRoom.level, 1);
+assert(migratedFromV2Json.mastery.herb_guizhi.score > 60, 'v2 mastery score must be derived > 60');
+assert.equal(migratedFromV2Json.mastery.herb_guizhi.nextReview, '2026-12-05');
+
+// Test B: Legacy TCM_SAVE_V2:<base64> token -> v3.0.0 SaveDataV3 lossless migration
+const v2Base64Token = `TCM_SAVE_V2:${Buffer.from(JSON.stringify(legacyV2Save), 'utf8').toString('base64')}`;
+const migratedFromV2Base64 = codecMod.parseImportedSave(v2Base64Token, fixedNow);
+assert.equal(migratedFromV2Base64.version, '3.0.0');
+assert.deepEqual(migratedFromV2Base64.abilities.unlockedSkills, [
+  'skill_herb_eliminate',
+  'skill_free_pulse',
+]);
+
+// Test C: v3.0.0 Base64 round-trip & filename format check
+const v3Fresh = migMod.createInitialSaveData(fixedNow);
+const v3Encoded = codecMod.exportSaveToBase64(v3Fresh);
+assert(v3Encoded.startsWith('TCM_SAVE_V3:'));
+const v3Decoded = codecMod.parseImportedSave(v3Encoded, fixedNow);
+assert.deepEqual(v3Decoded, v3Fresh);
+
+const fname = codecMod.getDefaultSaveFilename(new Date(2026, 10, 29));
+assert.equal(fname, 'tcm-apprentice-save-20261129.json');
+
+console.log(
+  '[verify] Backward-compatibility migration OK: v2.0.0 JSON, TCM_SAVE_V2 Base64, v3.0.0 round-trip, and YYYYMMDD filename verified!'
+);

@@ -1,4 +1,6 @@
 import { createContext, useContext } from 'react';
+import type { AuditSettlementResult } from '../engine/prescriptionAudit';
+import type { RogueExpeditionState } from '../engine/roguelikeDeck';
 import type { ThemeMode } from '../storage/saveManager';
 import type {
   ConsultationEvaluation,
@@ -6,18 +8,28 @@ import type {
   PracticeSessionConfig,
   RewardSummary,
 } from '../types/engine';
-import type { MiniGameMode } from '../types/knowledge';
-import type { SaveDataV2, TrackId } from '../types/save';
+import type { AuditTicketDef, MiniGameMode } from '../types/knowledge';
+import type { FacilityId, SaveDataV3, TrackId } from '../types/save';
 
-export type NavTabKey = 'home' | 'tracks' | 'clinic' | 'shop' | 'compendium';
+export type NavTabKey =
+  | 'home'
+  | 'tracks'
+  | 'audit'
+  | 'roguelike'
+  | 'clinic'
+  | 'archive';
+
+export type ArchiveSubTab = 'compendium' | 'shop';
 
 export interface GameContextValue {
-  save: SaveDataV2;
+  save: SaveDataV3;
   todayStr: string;
   theme: ThemeMode;
   toggleTheme: () => void;
   activeTab: NavTabKey;
   setActiveTab: (tab: NavTabKey) => void;
+  archiveSubTab: ArchiveSubTab;
+  setArchiveSubTab: (sub: ArchiveSubTab) => void;
   selectedTrackTab: TrackId;
   setSelectedTrackTab: (track: TrackId) => void;
   dueReviewCount: number;
@@ -39,6 +51,14 @@ export interface GameContextValue {
   unlockTrack: (trackId: TrackId) => boolean;
   unlockChapter: (chapterId: string) => boolean;
   purchaseSkill: (skillId: string) => boolean;
+  claimIdleGold: () => void;
+  upgradeFacility: (facilityId: FacilityId) => boolean;
+  upgradeMainClinicHall: () => boolean;
+  commitAuditSettlement: (
+    records: { ticket: AuditTicketDef; isCorrect: boolean }[],
+    maxCombo: number
+  ) => AuditSettlementResult;
+  commitRogueSettlement: (expedition: RogueExpeditionState) => RewardSummary;
   submitConsultation: (session: ConsultationSessionState) => ConsultationEvaluation;
   importSaveText: (rawText: string) => void;
   resetAllProgress: () => void;

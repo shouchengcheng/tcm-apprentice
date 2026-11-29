@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import wechatQrImg from '../assets/wechat-exchange-qr.jpg';
 import { useGame } from '../context/useGame';
 import {
@@ -7,6 +7,13 @@ import {
   pickNextRandomOffset,
   resolveShareableGameUrl,
 } from '../engine/dailyShare';
+import {
+  pickDailyShanghan398Clause,
+  pickRandomIndexOffset,
+} from '../engine/libraryService';
+import { loadShanghan398 } from '../storage/libraryLoader';
+import type { ShanghanQuoteItem } from '../types/knowledge';
+import type { ShanghanClause } from '../types/library';
 
 interface DailyShareModalProps {
   open: boolean;
@@ -33,12 +40,47 @@ function fallbackCopyText(text: string): boolean {
 export function DailyShareModal({ open, onClose }: DailyShareModalProps) {
   const { todayStr, notify } = useGame();
   const [quoteOffset, setQuoteOffset] = useState(0);
+  const [fullClauses, setFullClauses] = useState<ShanghanClause[] | null>(null);
+
+  useEffect(() => {
+    if (!open || fullClauses) return;
+    let active = true;
+    loadShanghan398()
+      .then((data) => {
+        if (active && data.clauses.length > 0) {
+          setFullClauses(data.clauses);
+        }
+      })
+      .catch(() => {
+        // Keep curated 30-clause fallback if offline or fetch fails
+      });
+    return () => {
+      active = false;
+    };
+  }, [open, fullClauses]);
 
   if (!open) return null;
 
   const currentHref = typeof window !== 'undefined' ? window.location.href : undefined;
   const shareUrl = resolveShareableGameUrl(currentHref);
-  const shanghanItem = pickDailyShanghanQuote(todayStr, quoteOffset);
+
+  const selectedFull = fullClauses
+    ? pickDailyShanghan398Clause(fullClauses, todayStr, quoteOffset)
+    : null;
+
+  const shanghanItem: ShanghanQuoteItem = selectedFull
+    ? {
+        id: selectedFull.id,
+        clauseLabel: `《伤寒论》第 ${selectedFull.clauseNumber} 条 · ${selectedFull.chapter}`,
+        category: selectedFull.category ?? `${selectedFull.section}病篇`,
+        quote: `「${selectedFull.text}」`,
+        commentary:
+          selectedFull.commentary ??
+          `节选自宋本《伤寒论·${selectedFull.chapter}》（全书 398 条之一），临证当合参脉证病机、观其脉证知犯何逆而随证治之。`,
+      }
+    : pickDailyShanghanQuote(todayStr, quoteOffset);
+
+  const poolTotal = fullClauses ? fullClauses.length : 30;
   const fullShareText = buildShareCopyText(shanghanItem, shareUrl, 'full');
   const canWebShare =
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
@@ -78,6 +120,12 @@ export function DailyShareModal({ open, onClose }: DailyShareModalProps) {
     }
   };
 
+  const handleRandomNext = () => {
+    setQuoteOffset((cur) =>
+      fullClauses ? pickRandomIndexOffset(fullClauses.length, cur) : pickNextRandomOffset(cur)
+    );
+  };
+
   return (
     <div
       className="modal-backdrop"
@@ -105,7 +153,7 @@ export function DailyShareModal({ open, onClose }: DailyShareModalProps) {
               每日分享 ·《伤寒论》日签与同行交流
             </h2>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-              每日随机撷取一句宋本《伤寒论》原典经文，一键携签分享游戏给同道好友
+              从宋本《伤寒论》全书 {poolTotal} 条中每日随机撷取一句经文，一键携签分享给同道好友
             </p>
           </div>
           <button type="button" className="btn btn-sm btn-ghost" onClick={onClose}>
@@ -125,7 +173,7 @@ export function DailyShareModal({ open, onClose }: DailyShareModalProps) {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-              <span className="tag tag-cinnabar">《伤寒论》原典</span>
+              <span className="tag tag-cinnabar">宋本《伤寒论》全本 ({poolTotal}条)</span>
               <span className="tag tag-amber">
                 {quoteOffset === 0 ? `今日日签 (${todayStr})` : '随机诵读'}
               </span>
@@ -134,7 +182,7 @@ export function DailyShareModal({ open, onClose }: DailyShareModalProps) {
               id="btn-next-daily-wisdom"
               type="button"
               className="btn btn-sm"
-              onClick={() => setQuoteOffset((cur) => pickNextRandomOffset(cur))}
+              onClick={handleRandomNext}
             >
               随机换一句
             </button>

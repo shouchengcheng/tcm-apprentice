@@ -21,6 +21,56 @@ const cls = readJson('src/data/classics.json');
 const cases = readJson('src/data/cases.json');
 const syn = readJson('src/data/synergies.json');
 
+const PLACEHOLDER_RE = /\b(TODO|TBD|FIXME)\b|待补充|测试文案/;
+const assertCleanText = (text, ctx) => {
+  assert(typeof text === 'string' && text.trim().length > 0, `${ctx}: empty text`);
+  assert(!PLACEHOLDER_RE.test(text), `${ctx}: forbidden placeholder detected in "${text}"`);
+};
+const assertQuizValid = (quiz, ctx) => {
+  assert(quiz && typeof quiz === 'object', `${ctx}: missing quiz object`);
+  assertCleanText(quiz.stem, `${ctx}.quiz.stem`);
+  assert(Array.isArray(quiz.options) && quiz.options.length === 4, `${ctx}: quiz must have exactly 4 options`);
+  for (let i = 0; i < quiz.options.length; i++) {
+    assertCleanText(quiz.options[i], `${ctx}.quiz.options[${i}]`);
+  }
+  assert(
+    Number.isInteger(quiz.answerIndex) && quiz.answerIndex >= 0 && quiz.answerIndex < 4,
+    `${ctx}: invalid answerIndex ${quiz.answerIndex}`
+  );
+  assertCleanText(quiz.explanation, `${ctx}.quiz.explanation`);
+};
+const assertPrefixAndUnique = (items, prefixOrList, label) => {
+  const prefixes = Array.isArray(prefixOrList) ? prefixOrList : [prefixOrList];
+  const seen = new Set();
+  for (const item of items) {
+    assert(
+      typeof item.id === 'string' && prefixes.some((p) => item.id.startsWith(p)),
+      `${label}: id "${item.id}" must start with ${prefixes.join(' or ')}`
+    );
+    assert(!seen.has(item.id), `${label}: duplicate id "${item.id}"`);
+    seen.add(item.id);
+  }
+  return seen;
+};
+
+assertPrefixAndUnique(found.items, 'found_', 'foundation.json');
+const herbIds = assertPrefixAndUnique(herbs.herbs, 'herb_', 'herbs.json');
+assertPrefixAndUnique(formulas.formulas, 'form_', 'formulas.json');
+const acuIds = assertPrefixAndUnique(acus.acupoints, 'acu_', 'acupoints.json');
+assertPrefixAndUnique(acurx.prescriptions, 'acurx_', 'acu_prescriptions.json');
+assertPrefixAndUnique(tuina.manipulations, 'tuina_', 'tuina.json(manipulations)');
+assertPrefixAndUnique(tuina.sequences, 'tuina_seq_', 'tuina.json(sequences)');
+assertPrefixAndUnique(ys.items, 'ys_', 'yangsheng.json');
+assertPrefixAndUnique(cls.passages, 'cls_', 'classics.json(passages)');
+assertPrefixAndUnique(cases.cases, 'case_', 'cases.json');
+
+for (const item of found.items) assertQuizValid(item.quiz, item.id);
+for (const h of herbs.herbs) assertQuizValid(h.quiz, h.id);
+for (const a of acus.acupoints) assertQuizValid(a.quiz, a.id);
+for (const m of tuina.manipulations) assertQuizValid(m.quiz, m.id);
+for (const y of ys.items) assertQuizValid(y.quiz, y.id);
+for (const p of cls.passages) assertQuizValid(p.quiz, p.id);
+
 const allKnowledgeIds = new Set([
   ...found.items.map((x) => x.id),
   ...herbs.herbs.map((x) => x.id),
@@ -34,12 +84,14 @@ const allKnowledgeIds = new Set([
 ]);
 
 for (const ch of curr.chapters) {
+  const seenInChapter = new Set();
   for (const id of ch.itemIds) {
     assert(allKnowledgeIds.has(id), `Chapter ${ch.id} references missing itemId: ${id}`);
+    assert(!seenInChapter.has(id), `Chapter ${ch.id} has duplicate itemId: ${id}`);
+    seenInChapter.add(id);
   }
 }
 
-const herbIds = new Set(herbs.herbs.map((x) => x.id));
 for (const h of herbs.herbs) {
   for (const inc of h.incompatibilities ?? []) {
     for (const tid of inc.targetHerbIds) {
@@ -51,6 +103,7 @@ for (const h of herbs.herbs) {
   }
 }
 for (const f of formulas.formulas) {
+  assertCleanText(f.songMnemonic, `${f.id}.songMnemonic`);
   const seenComp = new Set();
   for (const c of f.composition) {
     assert(herbIds.has(c.herbId), `Formula ${f.id} references missing herbId: ${c.herbId}`);
@@ -63,15 +116,31 @@ for (const f of formulas.formulas) {
   }
 }
 
-const acuIds = new Set(acus.acupoints.map((x) => x.id));
+const acuById = new Map(acus.acupoints.map((x) => [x.id, x]));
 for (const p of acurx.prescriptions) {
+  assertCleanText(p.songMnemonic, `${p.id}.songMnemonic`);
   for (const id of [...p.mainPointIds, ...p.auxPointIds, ...p.distractorPointIds]) {
     assert(acuIds.has(id), `AcuPrescription ${p.id} references missing acupoint: ${id}`);
   }
+  if (p.isPregnantCase) {
+    for (const id of [...p.mainPointIds, ...p.auxPointIds]) {
+      const point = acuById.get(id);
+      const isPregForbidden = point?.contraindication?.tags?.some((t) => t.includes('孕妇'));
+      assert(
+        !isPregForbidden,
+        `Pregnant-safe AcuPrescription ${p.id} must not include pregnancy-contraindicated acupoint ${id}`
+      );
+    }
+  }
 }
 
-const cardIds = new Set(syn.cards.map((c) => c.id));
+const cardIds = assertPrefixAndUnique(syn.cards, 'card_', 'synergies.json(cards)');
+assertPrefixAndUnique(syn.synergies, 'syn_', 'synergies.json(synergies)');
+assertPrefixAndUnique(syn.tabooCombos, 'taboo_', 'synergies.json(tabooCombos)');
+assertPrefixAndUnique(syn.enemies, ['enemy_', 'boss_'], 'synergies.json(enemies)');
+assertPrefixAndUnique(syn.auditTickets, 'audit_', 'synergies.json(auditTickets)');
 for (const card of syn.cards) {
+  assertCleanText(card.desc, `${card.id}.desc`);
   assert(
     allKnowledgeIds.has(card.knowledgeId),
     `RogueCard ${card.id} references missing knowledgeId: ${card.knowledgeId}`
@@ -95,6 +164,8 @@ for (const taboo of syn.tabooCombos) {
   }
 }
 for (const ticket of syn.auditTickets) {
+  assertCleanText(ticket.itemsText, `${ticket.id}.itemsText`);
+  assertCleanText(ticket.explanation, `${ticket.id}.explanation`);
   for (const kid of ticket.relatedKnowledgeIds) {
     assert(
       allKnowledgeIds.has(kid),
@@ -103,13 +174,14 @@ for (const ticket of syn.auditTickets) {
   }
 }
 for (const c of cases.cases) {
+  assertCleanText(c.chiefComplaint, `${c.id}.chiefComplaint`);
   for (const rel of c.relatedKnowledgeIds) {
     assert(allKnowledgeIds.has(rel), `ClinicalCase ${c.id} references missing knowledgeId: ${rel}`);
   }
 }
 
 console.log(
-  `[verify] Static JSON OK: ${allKnowledgeIds.size} knowledge items, ${herbs.herbs.length} herbs, ${formulas.formulas.length} formulas, ${acus.acupoints.length} acupoints, ${syn.cards.length} cards, ${syn.synergies.length} synergies, ${syn.auditTickets.length} audit slips, ${cases.cases.length} cases.`
+  `[verify] Static JSON & Content Rules OK: ${allKnowledgeIds.size} knowledge items, ${herbs.herbs.length} herbs, ${formulas.formulas.length} formulas, ${acus.acupoints.length} acupoints, ${syn.cards.length} cards, ${syn.synergies.length} synergies, ${syn.auditTickets.length} audit slips, ${cases.cases.length} cases.`
 );
 
 // 2. Compile Storage Layer & Execute Backward-Compatibility Save Migration Regression Tests
@@ -229,5 +301,32 @@ assert(
 );
 
 console.log(
-  `[verify] Backward-compatibility migration & Daily Share OK: ${cls.shanghanQuotes.length}《伤寒论》clauses, v2.0.0 JSON, TCM_SAVE_V2 Base64, v3.0.0 round-trip, and WeChat QR verified!`
+  `[verify] Backward-compatibility migration & Daily Share OK: ${cls.shanghanQuotes.length}《伤寒论》curated quotes, v2.0.0 JSON, TCM_SAVE_V2 Base64, v3.0.0 round-trip, and WeChat QR verified!`
+);
+
+// 4. Verify Lazy-Loaded Full Classics Library Datasets (public/data/library/)
+const sh398 = readJson('public/data/library/shanghan_398.json');
+assert.equal(sh398.total, 398, 'shanghan_398.json must contain all 398 Song-edition clauses');
+assert.equal(sh398.clauses.length, 398);
+assert.equal(sh398.clauses[0].clauseNumber, 1);
+assert.equal(sh398.clauses[397].clauseNumber, 398);
+
+const jfFull = readJson('public/data/library/jingfang_full.json');
+assert(jfFull.total >= 250, `jingfang_full.json must contain >= 250 formulas, got ${jfFull.total}`);
+assert.equal(jfFull.formulas.length, jfFull.total);
+
+const bcIdx = readJson('public/data/library/bencao_index.json');
+assert(bcIdx.total >= 1600, `bencao_index.json must contain >= 1600 Bencao Gangmu entries, got ${bcIdx.total}`);
+assert.equal(bcIdx.departments.length, 16, 'bencao_index.json must cover all 16 departments of《本草纲目》');
+let chunkSum = 0;
+for (const dept of bcIdx.departments) {
+  const chunk = readJson(`public/data/library/${dept.chunkFile}`);
+  assert.equal(chunk.count, dept.count, `Chunk count mismatch for ${dept.key}`);
+  assert.equal(chunk.items.length, dept.count);
+  chunkSum += chunk.count;
+}
+assert.equal(chunkSum, bcIdx.total, 'Sum of 16 Bencao department chunks must equal index total');
+
+console.log(
+  `[verify] Lazy-Loaded Classics Library OK: 伤寒论 ${sh398.total} 条 | 标准经方 ${jfFull.total} 首 | 本草纲目 ${bcIdx.total} 味 (16 部全分片).`
 );

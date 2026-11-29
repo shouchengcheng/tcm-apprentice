@@ -55,6 +55,34 @@
       "recommendedTechnique": "平补平泻",
       "songMnemonic": "明·杨继洲《针灸大成·禁针穴歌》：「孕妇不宜针合谷，三阴交内亦通论，石门针灸应须忌，女子终身孕不成……肩井深时亦晕倒，急补三里人还平。」",
       "explanation": "据《针灸治疗学》妊娠恶阻规范：首选内关宽胸和胃降逆、足三里健脾和胃，手法宜轻柔平补平泻勿强刺激；严格遵循《针灸大成》古训，禁刺合谷、三阴交、肩井、关元、昆仑等堕胎禁穴！"
+    },
+    {
+      "id": "acurx_yaotong",
+      "chapterId": "acu_rx_3",
+      "name": "腰痛 · 肾虚兼经脉瘀滞针灸处方（《针灸治疗学》标准方）",
+      "syndrome": "肾虚腰痛",
+      "patientCasePrompt": "患者腰部绵绵隐痛、酸软无力，劳累后加重、卧床休息稍减，伴膝软耳鸣，舌淡脉沉细。请按《针灸治疗学》选定主配穴并确定补泻：",
+      "isPregnantCase": false,
+      "mainPointIds": ["acu_bl40", "acu_ki3"],
+      "auxPointIds": ["acu_bl60"],
+      "distractorPointIds": ["acu_cv8", "acu_gb21", "acu_lu9"],
+      "recommendedTechnique": "平补平泻",
+      "songMnemonic": "明·徐凤《针灸大全·四总穴歌》：「肚腹三里留，腰背委中求，头项寻列缺，面口合谷收。」",
+      "explanation": "「腰背委中求」，委中为足太阳膀胱经合穴与下合穴，善疏调腰背太阳经气；肾虚腰痛必配足少阴肾经原穴太溪补益肾气，佐昆仑疏通太阳经筋，切忌误针神阙。"
+    },
+    {
+      "id": "acurx_xiexie",
+      "chapterId": "acu_rx_3",
+      "name": "泄泻 · 脾胃运化失司募合配穴方（《针灸治疗学》标准方）",
+      "syndrome": "脾虚泄泻",
+      "patientCasePrompt": "非妊娠男性患者，大便溏薄泄泻数日，进食油腻尤甚，伴脘腹闷胀、神疲乏力，舌淡苔白腻，脉濡缓。请按《针灸治疗学》「募合配穴」拟定主配穴：",
+      "isPregnantCase": false,
+      "mainPointIds": ["acu_st25", "acu_st36"],
+      "auxPointIds": ["acu_cv12"],
+      "distractorPointIds": ["acu_cv8", "acu_gb21", "acu_bl60"],
+      "recommendedTechnique": "补法",
+      "songMnemonic": "明·高武《针灸聚英·百症赋》：「无汗商阳与合谷……泻痢天枢三里安，中脘健脾运化宽。」（核心法度：天枢大肠募配足三里胃下合）",
+      "explanation": "据《针灸治疗学》泄泻主方：取大肠募穴天枢调理肠道气机、胃下合穴足三里健脾益胃，配胃募/腑会中脘健运中焦，施补法兼可加灸（神阙可隔盐灸但严禁毫针直刺）。"
     }
   ]
 }

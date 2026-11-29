@@ -88,7 +88,8 @@ tcm-apprentice/
     │   ├── dateUtils.ts             # 本地日历 YYYY-MM-DD 工具函数
     │   ├── migration.ts             # v1.x / v2.0.0 -> v3.0.0 无损迁移与字段容错校验器
     │   ├── archiveCodec.ts          # tcm-apprentice-save-YYYYMMDD.json 与 Base64 编解码器
-    │   └── saveManager.ts           # tcm_apprentice_save_v3 读写及旧版键自动迁移
+    │   ├── saveManager.ts           # tcm_apprentice_save_v3 读写及旧版键自动迁移
+    │   └── libraryLoader.ts         # public/data/library/ 全量古籍分片懒加载与内存缓存器
     ├── engine/                      # 【第2层：纯函数核心引擎层】
     │   ├── skills.ts                # 分科门槛、辅助技能判定与医经全局增益计算
     │   ├── progression.ts           # 双轨经验升级、自动解锁章节与百宝阁交易
@@ -98,7 +99,8 @@ tcm-apprentice/
     │   ├── prescriptionAudit.ts     # 120 秒极速审方官洗牌判定与 70% 防盲猜结算
     │   ├── roguelikeDeck.ts         # 五驿游方卡牌战斗、羁绊预览、十八反与寒热误治引擎
     │   ├── consultation.ts          # 坐堂问诊 AP 采集、定证与多科复合施治协同评分
-    │   └── dailyShare.ts            # 每日随机中医原典/知识点抽取与公开游戏分享链接解析器
+    │   ├── dailyShare.ts            # 每日随机《伤寒论》经文抽取与公开游戏分享链接解析器
+    │   └── libraryService.ts        # 全量古籍库（本草纲目 1690 / 经方 282 / 伤寒论 398）分页与检索纯函数
     ├── assets/
     │   └── wechat-exchange-qr.jpg   # 同行学术交流与问题建议微信二维码静态资源
     ├── context/
@@ -115,11 +117,13 @@ tcm-apprentice/
         ├── AuditGameView.tsx        # 极速审方官视图
         ├── RoguelikeView.tsx        # 游方平乱卡牌构筑视图
         ├── ClinicView.tsx           # 坐堂问诊室视图
-        ├── CompendiumView.tsx       # 万卷藏书全科图鉴
+        ├── CompendiumView.tsx       # 万卷藏书（精编图鉴 + 本草纲目 16 部 + 标准经方大全 + 伤寒论 398 条）
         ├── ShopSkillsView.tsx       # 杏林百宝阁
         ├── SaveManageModal.tsx      # 度牒存档导入导出弹窗
-        └── DailyShareModal.tsx      # 每日杏林日签、游戏地址分享与同行交流二维码弹窗
+        └── DailyShareModal.tsx      # 每日《伤寒论》398条全本随机日签、游戏地址分享与同行交流二维码弹窗
 ```
+
+> **双层懒加载架构**：核心教学数据保留在 `src/data/` 同步打包，确保首屏流畅；大规模公有领域古籍全集置于 `public/data/library/`（由 `scripts/build-library-data.mjs` 构建，含 `shanghan_398.json`、`jingfang_full.json`、`bencao_index.json` 及 16 个 `bencao_chunks/*.json`），经 `libraryLoader.ts` 按需 `fetch` 缓存，零首屏体积负担。
 
 ---
 

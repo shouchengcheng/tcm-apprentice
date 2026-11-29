@@ -705,6 +705,253 @@
       ],
       "masterComment": "《伤寒论》云：「伤寒中风，有柴胡证，但见一证便是，不必悉具。」少阳在半表半里，汗吐下三法皆禁，唯小柴胡和解一途，更须谨记方中有半夏，绝不可混入乌附犯十八反。",
       "relatedKnowledgeIds": ["found_bg_01", "cls_sh_01", "herb_chaihu", "herb_banxia", "form_xiaochaihutang", "acu_pc6", "acu_lr3"]
+    },
+    {
+      "id": "case_yangming_baihu",
+      "title": "盛夏壮热 · 阳明气分大热伤津案",
+      "difficulty": 2,
+      "requiredRank": 2,
+      "patientProfile": {
+        "name": "郑铁匠",
+        "gender": "男",
+        "age": 31,
+        "occupation": "打铁匠人",
+        "solarTerm": "大暑"
+      },
+      "chiefComplaint": "盛夏炉旁劳作感暑热三日，现高热面赤、大汗淋漓、大渴引冷饮不止，绝不恶寒反恶热！",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望诊（面色舌象）",
+          "summary": "满面红赤，烦躁扬手掷足，大汗浸衣；舌质红、苔黄燥而干。",
+          "keyClues": ["面赤大汗", "舌红苔黄燥"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻诊（声息气味）",
+          "summary": "呼吸气粗，声高有力，口中热臭。",
+          "keyClues": ["呼吸气粗声高"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问诊（寒热二便）",
+          "summary": "但热不寒、反恶热喜凉，大渴频饮冷水，小便短黄，大便尚通无腹满硬痛拒按。",
+          "keyClues": ["不恶寒反恶热", "大渴喜冷饮", "大便尚通无腑实"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切诊（脉象按腹）",
+          "summary": "寸口脉洪大滑数、重按有力；腹部按之柔软无痞满硬痛。",
+          "keyClues": ["脉洪大有力", "腹软无燥屎"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_6_correct",
+          "name": "阳明经证 · 气分热盛伤津证",
+          "isCorrect": true,
+          "analysis": "壮热、大汗、大渴引饮、脉洪大有力（阳明四大证），且无恶寒表证、腹软大便尚通无燥屎内结，确属阳明经证气分无形大热！"
+        },
+        {
+          "id": "syn_6_w1",
+          "name": "血虚阳浮发热证（当归补血汤证）",
+          "isCorrect": false,
+          "analysis": "血虚阳浮发热虽见肌热面赤脉大，但脉必重按空虚无力、渴喜温饮，与本案脉洪大有力、舌红苔黄燥迥异。"
+        },
+        {
+          "id": "syn_6_w2",
+          "name": "太阳伤寒表实证",
+          "isCorrect": false,
+          "analysis": "太阳伤寒必见恶寒重、无汗、脉浮紧，本案大汗不恶寒反恶热已全入阳明。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h6_good",
+            "label": "白虎汤原方（生石膏先煎、知母、炙甘草、粳米）",
+            "sublabel": "辛寒清气，清热生津保胃气",
+            "score": 68,
+            "feedback": "丝丝入扣！生石膏辛甘大寒先煎清透阳明肺胃气分大热，知母苦寒润燥救津，粳米、炙甘草益胃生津防大寒败胃，深合《伤寒论》大法。"
+          },
+          {
+            "id": "rx_h6_bad",
+            "label": "桂枝汤合四逆汤温阳解表",
+            "sublabel": "大辛大热助火伤阴",
+            "score": -25,
+            "isContraindicated": true,
+            "feedback": "大忌寒热误治！阳明气分炽热误投姜附桂枝，如火上浇油，必致灼津动血发斑神昏！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a6_good",
+            "label": "针大椎、曲池、合谷（泻法）",
+            "sublabel": "大椎泻诸阳之热，曲池合谷清阳明气分实热",
+            "score": 62,
+            "feedback": "大椎为诸阳之会，配手阳明合穴曲池与原穴合谷施泻法，退阳明壮热神速。"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t6_good",
+            "label": "清天河水 / 轻揉曲池合谷并冷敷额颈退热",
+            "sublabel": "物理宣散表里郁热",
+            "score": 50,
+            "feedback": "顺应大暑清热之机，辅助宣泄阳明实热。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y6_good",
+            "label": "频饮绿豆粳米淡汤、西瓜翠衣生津解暑，居通风阴凉处忌炙煿辛辣",
+            "sublabel": "大暑清暑生津护阴",
+            "score": 40,
+            "feedback": "清暑生津兼顾胃气，助白虎汤速撤暑热！"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_6_dual",
+          "name": "清气透热 · 针药同施",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h6_good", "rx_a6_good"],
+          "bonusScore": 26,
+          "bonusGold": 38,
+          "rationale": "白虎汤内撤肺胃气分大热，大椎曲池合谷外泄诸阳郁火，壮热烦渴豁然而解！"
+        },
+        {
+          "id": "syn_6_ys",
+          "name": "甘寒保津 · 药食相济",
+          "requiredTracks": ["herbal", "yangsheng"],
+          "requiredOptionIds": ["rx_h6_good", "rx_y6_good"],
+          "bonusScore": 18,
+          "bonusGold": 26,
+          "rationale": "绿豆粳米翠衣汤频频生津，助白虎汤保胃气存津液，防暑热耗气伤阴。"
+        }
+      ],
+      "masterComment": "《伤寒论》白虎汤专清阳明气分无形大热，临证必严辨「脉洪大有力」（白虎汤）与「脉洪大而虚、重按无力」（当归补血汤）之真假虚实！",
+      "relatedKnowledgeIds": ["herb_shigao", "herb_zhimu", "herb_jingmi", "form_baihutang", "acu_gv14", "acu_li4"]
+    },
+    {
+      "id": "case_ganyu_sinisan",
+      "title": "案牍郁结 · 阳郁致厥四逆散案",
+      "difficulty": 3,
+      "requiredRank": 3,
+      "patientProfile": {
+        "name": "沈书办",
+        "gender": "男",
+        "age": 38,
+        "occupation": "县衙文书",
+        "solarTerm": "谷雨"
+      },
+      "chiefComplaint": "近月官务受挫情志郁结，渐觉手足指端不温、两胁胀痛、脘腹闷痛欲叹息，心烦口微苦。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望诊（神态舌象）",
+          "summary": "眉宇紧锁、神情抑郁，面色如常不苍白；舌质红润、苔薄白微黄。",
+          "keyClues": ["神情抑郁", "舌红润苔薄白"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻诊（声息语态）",
+          "summary": "频频长吁太息，语声低闷不扬。",
+          "keyClues": ["善太息"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问诊（寒热胸腹）",
+          "summary": "虽手指脚趾发凉（不过腕踝），但胸腹温暖、毫不恶寒，小便微黄，大便偏黏不爽，生气后胁痛加重。",
+          "keyClues": ["四末不温但胸腹温暖不恶寒", "胁痛随怒加重"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切诊（脉象按胁）",
+          "summary": "两关脉弦紧有力；按压两胁肋部胀满微痛。",
+          "keyClues": ["脉弦有力", "胁下胀满"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_7_correct",
+          "name": "肝脾气郁 · 阳郁厥逆证（四逆散证）",
+          "isCorrect": true,
+          "analysis": "情志郁结致肝脾气机壅滞、阳气被郁于内不得宣达四末，故见手足不温（不过腕踝）而胸腹温暖、脉弦有力，属阳郁热厥，绝非少阴寒厥！"
+        },
+        {
+          "id": "syn_7_w1",
+          "name": "少阴肾阳虚衰寒厥证（四逆汤证）",
+          "isCorrect": false,
+          "analysis": "四逆汤寒厥必见畏寒蜷卧、下利清谷、四肢厥逆过肘膝、脉微细欲绝，与本案胸腹温暖、脉弦有力截然相反。"
+        },
+        {
+          "id": "syn_7_w2",
+          "name": "阳明腑实燥结证",
+          "isCorrect": false,
+          "analysis": "本案无日晡潮热、无腹部硬满拒按及燥屎秘结。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h7_good",
+            "label": "四逆散原方（柴胡、白芍、枳实、炙甘草）",
+            "sublabel": "透邪解郁，疏肝理脾，宣达郁阳",
+            "score": 68,
+            "feedback": "辨证精准！柴胡升达清阳、枳实降气破滞，一升一降畅通肝脾气机；白芍配炙甘草酸甘化阴柔肝缓急，阳气得伸则四末自温。"
+          },
+          {
+            "id": "rx_h7_bad",
+            "label": "四逆汤（生附子、干姜、炙甘草）峻温回阳",
+            "sublabel": "误将阳郁作寒厥，辛热助郁火",
+            "score": -25,
+            "isContraindicated": true,
+            "feedback": "方名混淆致大误！患者脉弦胸腹温乃气郁阳遏，误投姜附大热必致火郁炎上、烦躁出血！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a7_good",
+            "label": "针合谷、太冲（开四关）配内关、足三里（平补平泻）",
+            "sublabel": "开四关畅达全身气血，直通四末郁阳",
+            "score": 64,
+            "feedback": "合谷太冲「开四关」一气一血、一升一降，专治气机郁闭所致胁痛与四末不温！"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t7_good",
+            "label": "搓擦两胁章门期门 + 点揉太冲合谷舒筋理气",
+            "sublabel": "搓胁解郁，宣畅肝胆经气",
+            "score": 54,
+            "feedback": "搓法快搓慢移最擅疏利两胁气滞，配合点按太冲立宽胸胁。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y7_good",
+            "label": "气郁质调摄：玫瑰陈皮佛手代茶饮，习八段锦「左右开弓」疏泄情志",
+            "sublabel": "形神兼调，防肝郁复发",
+            "score": 40,
+            "feedback": "导引行气配芳香理气茶饮，治情志郁结之本。"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_7_master",
+          "name": "透郁开四关 · 针药同调",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h7_good", "rx_a7_good"],
+          "bonusScore": 28,
+          "bonusGold": 42,
+          "rationale": "四逆散内宣肝脾郁阳，合谷太冲外开四关通达四末，气机一畅则手足回温、胁痛霍然！"
+        }
+      ],
+      "masterComment": "四逆汤与四逆散仅一字之差，前者治少阴阴寒内盛之「寒厥」（脉微细、下利清谷），后者治肝脾阳气内郁之「郁厥」（脉弦、胸腹温），学医者不可不察！",
+      "relatedKnowledgeIds": ["herb_chaihu", "herb_baishao", "herb_zhishi", "form_sinisan", "acu_li4", "acu_lr3", "ys_qiyu"]
     }
   ]
 }

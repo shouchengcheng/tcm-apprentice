@@ -280,6 +280,62 @@
       "cleanse": false,
       "starter": false,
       "desc": "泻水逐饮猛药（微耗正气）。切记「藻戟遂芫俱战草」，与炙甘草同出必遭反噬！"
+    },
+    {
+      "id": "card_zhimu",
+      "knowledgeId": "herb_zhimu",
+      "track": "herbal",
+      "name": "知母",
+      "categoryLabel": "中药 · 苦甘寒润",
+      "thermalNature": "cold",
+      "apCost": 1,
+      "quxie": 11,
+      "fuzheng": 5,
+      "cleanse": false,
+      "starter": false,
+      "desc": "清热泻火兼滋阴润燥。配生石膏激发【白虎清气】重破阳明大热！"
+    },
+    {
+      "id": "card_huangqi",
+      "knowledgeId": "herb_huangqi",
+      "track": "herbal",
+      "name": "黄芪",
+      "categoryLabel": "中药 · 补气升阳",
+      "thermalNature": "warm",
+      "apCost": 1,
+      "quxie": 5,
+      "fuzheng": 13,
+      "cleanse": false,
+      "starter": false,
+      "desc": "益卫固表、补中升阳。配当归激发【芪归生血】厚培气血正气。"
+    },
+    {
+      "id": "card_danggui",
+      "knowledgeId": "herb_danggui",
+      "track": "herbal",
+      "name": "当归",
+      "categoryLabel": "中药 · 补血活血",
+      "thermalNature": "warm",
+      "apCost": 1,
+      "quxie": 7,
+      "fuzheng": 10,
+      "cleanse": false,
+      "starter": false,
+      "desc": "补血和血调经止痛。配黄芪触发【当归补血】阳生阴长复正气！"
+    },
+    {
+      "id": "card_bl40",
+      "knowledgeId": "acu_bl40",
+      "track": "acupuncture",
+      "name": "针刺 · 委中",
+      "categoryLabel": "腧穴 · 膀胱下合穴",
+      "thermalNature": "neutral",
+      "apCost": 1,
+      "quxie": 12,
+      "fuzheng": 5,
+      "cleanse": true,
+      "starter": false,
+      "desc": "腰背委中求，通络止痛清血热（经穴双向调节，寒热皆不触发误治）。"
     }
   ],
   "synergies": [
@@ -394,6 +450,37 @@
       "cleanseDebuff": true,
       "tag": "针药并用",
       "description": "柴胡疏透少阳半表，太冲平泻厥阴郁火，肝胆表里同调枢机豁然贯通！"
+    },
+    {
+      "id": "syn_baihu",
+      "name": "石膏知母 · 白虎清气",
+      "cardIds": ["card_shigao", "card_zhimu"],
+      "bonusQuxie": 21,
+      "bonusFuzheng": 8,
+      "cleanseDebuff": true,
+      "tag": "清气代表",
+      "description": "石膏辛寒清气分无形大热，知母苦寒滋润救津，相须为用立撤阳明炽热（《伤寒论》白虎汤核心）。"
+    },
+    {
+      "id": "syn_qigui",
+      "name": "芪归相配 · 益气生血",
+      "cardIds": ["card_huangqi", "card_danggui"],
+      "bonusQuxie": 6,
+      "bonusFuzheng": 18,
+      "healPlayerHp": 7,
+      "cleanseDebuff": false,
+      "tag": "阳生阴长",
+      "description": "重用黄芪大补脾肺之气，配伍当归养血和营，阳生阴长、气旺血生（李东垣当归补血汤核心）。"
+    },
+    {
+      "id": "syn_chaishao",
+      "name": "柴芍相伍 · 疏肝柔肝",
+      "cardIds": ["card_chaihu", "card_baishao"],
+      "bonusQuxie": 14,
+      "bonusFuzheng": 10,
+      "cleanseDebuff": true,
+      "tag": "四逆散核",
+      "description": "柴胡辛散升达疏肝解郁，白芍酸敛养血柔肝，体用兼顾、疏肝而不伤肝阴（四逆散/逍遥散核心药对）。"
     }
   ],
   "tabooCombos": [
@@ -620,6 +707,69 @@
       "shouldApprove": true,
       "explanation": "合规经方！理中汤温中祛寒、补气健脾，药证丝丝合拍，准予发药。",
       "relatedKnowledgeIds": ["herb_ganjiang", "herb_baizhu", "form_lizhongwan"]
+    },
+    {
+      "id": "audit_15",
+      "patient": "赵秀才 · 男 · 36岁",
+      "diagnosis": "肝脾气郁阳郁厥逆证（手指端微凉但胸腹温暖不恶寒、两胁胀痛、脉弦有力）",
+      "rxType": "汤液内服方",
+      "itemsText": "四逆汤：制附子 15g（先煎）、干姜 12g、炙甘草 6g",
+      "shouldApprove": false,
+      "violationCategory": "寒热虚实误治（同名异方混淆）",
+      "explanation": "立即驳回！患者胸腹温暖、脉弦有力乃阳气内郁之「四逆散证」（柴胡、白芍、枳实、炙甘草），绝非少阴寒厥之「四逆汤证」；误投姜附大热必助郁火！",
+      "relatedKnowledgeIds": ["form_sinisan", "herb_chaihu", "herb_fuzi"]
+    },
+    {
+      "id": "audit_16",
+      "patient": "许妇人 · 女 · 29岁（产后血虚发热，非孕）",
+      "diagnosis": "血虚阳浮发热证（产后失血，肌热面赤、烦渴欲饮温水、脉洪大而虚、重按无力）",
+      "rxType": "汤液内服方",
+      "itemsText": "当归补血汤：生黄芪 30g、当归 6g（5:1 配比水煎温服）",
+      "shouldApprove": true,
+      "explanation": "合规名方！李东垣当归补血汤重用黄芪五倍于当归，益气生血以退血虚阳浮之热，严守「脉大而虚」切忌误投白虎汤之戒，准予发药。",
+      "relatedKnowledgeIds": ["herb_huangqi", "herb_danggui", "form_dangguibuxuetang"]
+    },
+    {
+      "id": "audit_17",
+      "patient": "周孕妇 · 女 · 27岁（孕七月）",
+      "diagnosis": "妊娠期大便干结数日未行",
+      "rxType": "针灸处方单",
+      "itemsText": "天枢（双侧直刺 1.5 寸强刺激泻法）、支沟（直刺 0.8 寸）",
+      "shouldApprove": false,
+      "violationCategory": "妊娠腹部禁刺红线",
+      "explanation": "立即驳回！天枢穴虽为大肠募穴善通便秘，但位于脐旁腹部，妊娠中晚期严禁针刺腹部腧穴，以免刺激子宫引发流产早产！",
+      "relatedKnowledgeIds": ["acu_st25"]
+    },
+    {
+      "id": "audit_18",
+      "patient": "孙老伯 · 男 · 68岁",
+      "diagnosis": "太阴脾阳虚寒腹满自利（腹满喜温喜按、大便溏薄清稀、畏寒脉沉弱）",
+      "rxType": "汤液内服方",
+      "itemsText": "生大黄 15g（后下）、芒硝 12g（冲服）、枳实 12g",
+      "shouldApprove": false,
+      "violationCategory": "寒热虚实误治（太阴误下）",
+      "explanation": "必须驳回！《伤寒论》第 273 条明戒太阴虚寒腹满「若下之，必胸下结硬」；虚寒腹满误投大黄芒硝苦寒攻下，必重伤脾阳变生危候！",
+      "relatedKnowledgeIds": ["herb_dahuang", "cls_sh_02"]
+    },
+    {
+      "id": "audit_19",
+      "patient": "魏壮士 · 男 · 40岁",
+      "diagnosis": "肾虚兼经脉瘀滞腰痛（腰部隐痛酸软、劳累加重，非孕）",
+      "rxType": "针灸处方单",
+      "itemsText": "委中（直刺 1 寸）、太溪（直刺 0.6 寸）、昆仑（直刺 0.6 寸），平补平泻",
+      "shouldApprove": true,
+      "explanation": "合规处方！「腰背委中求」疏通膀胱经气，配肾经原穴太溪培补肾本、昆仑活血通络，刺法深度安全规范，准予施针。",
+      "relatedKnowledgeIds": ["acu_bl40", "acu_ki3", "acurx_yaotong"]
+    },
+    {
+      "id": "audit_20",
+      "patient": "何娘子 · 女 · 33岁（未孕）",
+      "diagnosis": "营血虚滞月经后期（经量少色淡、头晕心悸、面色萎黄、舌淡脉细）",
+      "rxType": "汤液内服方",
+      "itemsText": "四物汤：熟地黄 12g、当归 9g、白芍 9g、川芎 6g（水煎温服）",
+      "shouldApprove": true,
+      "explanation": "合规祖方！四物汤补血调血、动静相宜（熟地白芍静守养血，当归川芎动行活血），无十八反冲突，准予发药。",
+      "relatedKnowledgeIds": ["herb_shudihuang", "herb_chuanxiong", "form_siwutang"]
     }
   ]
 }

@@ -76,12 +76,13 @@
 
 ## 4. 文档同步维护要求
 
-所有架构设计、玩法规则与数据契约文档统一维护在 [`docs/`](./docs/) 目录下：
+所有架构设计、玩法规则、文本生产规范与数据契约文档统一维护在 [`docs/`](./docs/) 目录下：
 - [`docs/architecture.md`](./docs/architecture.md)：四层解耦架构、目录职责与部署流水线说明。
 - [`docs/gameplay-and-systems.md`](./docs/gameplay-and-systems.md)：六脉成长、极速审方官、医馆放置经营、游方卡牌羁绊与坐堂问诊机制详解。
 - [`docs/data-and-save-spec.md`](./docs/data-and-save-spec.md)：`v3.0.0` 存档规范、向下兼容迁移表及 11 个静态 JSON 题库扩展指南。
+- [`docs/content-authoring-rules.md`](./docs/content-authoring-rules.md)：**游戏文本与中医知识内容生产规范**（教材依据、零杜撰红线、ID 前缀契约、移动端字数与题目解析标准及自动化门禁）。
 
-**规则**：每当新增玩法模块、调整经济公式或扩展存档/题库字段时，**必须在同一次提交中同步更新 `docs/` 下对应文档**。
+**规则**：每当新增玩法模块、调整经济公式或扩展存档/题库字段时，**必须在同一次提交中同步更新 `docs/` 下对应文档**；扩写题库与游戏文本前必须严格遵守 [`docs/content-authoring-rules.md`](./docs/content-authoring-rules.md)。
 
 ---
 

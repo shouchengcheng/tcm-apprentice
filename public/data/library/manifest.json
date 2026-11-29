@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-11-29",
+  "shanghanTotal": 398,
+  "jingfangTotal": 282,
+  "bencaoTotal": 1690,
+  "bencaoDepartments": [
+    {
+      "key": "cao",
+      "label": "草部",
+      "count": 457,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/cao.json"
+    },
+    {
+      "key": "mu",
+      "label": "木部",
+      "count": 159,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/mu.json"
+    },
+    {
+      "key": "guo",
+      "label": "果部",
+      "count": 105,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/guo.json"
+    },
+    {
+      "key": "cai",
+      "label": "菜部",
+      "count": 111,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/cai.json"
+    },
+    {
+      "key": "gu",
+      "label": "谷部",
+      "count": 81,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/gu.json"
+    },
+    {
+      "key": "jinshi",
+      "label": "金石部",
+      "count": 152,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/jinshi.json"
+    },
+    {
+      "key": "chong",
+      "label": "虫部",
+      "count": 103,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/chong.json"
+    },
+    {
+      "key": "lin",
+      "label": "鳞部",
+      "count": 90,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/lin.json"
+    },
+    {
+      "key": "jie",
+      "label": "介部",
+      "count": 46,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/jie.json"
+    },
+    {
+      "key": "qin",
+      "label": "禽部",
+      "count": 66,
+      "historicalOnly": true,
+      "chunkFile": "bencao_chunks/qin.json"
+    },
+    {
+      "key": "shou",
+      "label": "兽部",
+      "count": 85,
+      "historicalOnly": false,
+      "chunkFile": "bencao_chunks/shou.json"
+    },
+    {
+      "key": "shui",
+      "label": "水部",
+      "count": 44,
+      "historicalOnly": true,
+      "chunkFile": "bencao_chunks/shui.json"
+    },
+    {
+      "key": "huo",
+      "label": "火部",
+      "count": 12,
+      "historicalOnly": true,
+      "chunkFile": "bencao_chunks/huo.json"
+    },
+    {
+      "key": "tu",
+      "label": "土部",
+      "count": 63,
+      "historicalOnly": true,
+      "chunkFile": "bencao_chunks/tu.json"
+    },
+    {
+      "key": "fuqi",
+      "label": "服器部",
+      "count": 79,
+      "historicalOnly": true,
+      "chunkFile": "bencao_chunks/fuqi.json"
+    },
+    {
+      "key": "ren",
+      "label": "人部",
+      "count": 37,
+      "historicalOnly": true,
+      "chunkFile": "bencao_chunks/ren.json"
+    }
+  ]
+}

@@ -218,6 +218,150 @@
       ],
       "distractorHerbIds": ["herb_shengjiang", "herb_shigao", "herb_huanglian", "herb_gansui"],
       "analysis": "理中丸治太阴虚寒之祖方，君药必取守而不走之【干姜】（而非走表之生姜），臣以人参益气，佐以白术燥湿，使以炙甘草缓急和中；切忌误投石膏黄连苦寒败胃。"
+    },
+    {
+      "id": "form_baihutang",
+      "chapterId": "herbal_formula_3",
+      "name": "白虎汤",
+      "category": "清热剂 · 清气分热",
+      "source": "《伤寒论》",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「白虎汤用石膏煨，知母甘草粳米陪。亦有加入人参者，躁烦热渴舌生苔。」",
+      "actions": "清热生津",
+      "indications": "阳明气分热盛证（壮热、大汗、大渴引饮、脉洪大有力）",
+      "syndromePrompt": "患者壮热面赤、大汗出、大渴引饮、不恶寒反恶热、脉洪大有力（阳明四大证）。请按《伤寒论》原方四味配齐君、臣、佐、使：",
+      "composition": [
+        {
+          "herbId": "herb_shigao",
+          "herbName": "生石膏",
+          "role": "君",
+          "note": "辛甘大寒，重用先煎，清透阳明肺胃气分炽热"
+        },
+        {
+          "herbId": "herb_zhimu",
+          "herbName": "知母",
+          "role": "臣",
+          "note": "苦寒质润，助石膏清热泻火，兼滋阴润燥救已伤之津"
+        },
+        {
+          "herbId": "herb_jingmi",
+          "herbName": "粳米",
+          "role": "佐",
+          "note": "甘平益胃生津，护中防石膏知母大寒败胃"
+        },
+        {
+          "herbId": "herb_gancao",
+          "herbName": "炙甘草",
+          "role": "使",
+          "note": "益气和中，配粳米保胃气、调和诸药"
+        }
+      ],
+      "distractorHerbIds": ["herb_guizhi", "herb_fuzi", "herb_ganjiang", "herb_mahuang"],
+      "analysis": "白虎汤为清阳明气分大热之代表方：生石膏辛甘大寒为君，知母苦寒滋润为臣，粳米、炙甘草佐使益胃生津防大寒伤中；若表证未解无汗恶寒、或真寒假热脉浮虚者皆禁用（白虎四禁）。"
+    },
+    {
+      "id": "form_siwutang",
+      "chapterId": "herbal_formula_3",
+      "name": "四物汤",
+      "category": "补益剂 · 补血",
+      "source": "《仙授理伤续断秘方》（《太平惠民和剂局方》广传）",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「四物地芍与归芎，血家百病此方通。八珍合入四君子，气血双疗功独崇。」",
+      "actions": "补血和血（调经）",
+      "indications": "营血虚滞证（头晕目眩、心悸失眠、面色无华、妇人月经不调、舌淡脉细弦）",
+      "syndromePrompt": "妇人经量偏少色淡、小腹隐痛，伴面色萎黄、头晕眼花、唇甲色淡、舌淡脉细。请按《方剂学》补血调经祖方四味配齐君、臣、佐、使：",
+      "composition": [
+        {
+          "herbId": "herb_shudihuang",
+          "herbName": "熟地黄",
+          "role": "君",
+          "note": "甘微温质润，专入肝肾，滋阴养血、益精填髓"
+        },
+        {
+          "herbId": "herb_danggui",
+          "herbName": "当归",
+          "role": "臣",
+          "note": "甘辛苦温，补血活血、调经止痛，助熟地补血兼行血滞"
+        },
+        {
+          "herbId": "herb_baishao",
+          "herbName": "白芍",
+          "role": "佐",
+          "note": "酸苦微寒，养血敛阴、柔肝缓急，监制归芎辛温走散"
+        },
+        {
+          "herbId": "herb_chuanxiong",
+          "herbName": "川芎",
+          "role": "使",
+          "note": "辛温香窜为血中气药，活血行气使全方补而不滞"
+        }
+      ],
+      "distractorHerbIds": ["herb_dahuang", "herb_shigao", "herb_mahuang", "herb_fuzi"],
+      "analysis": "四物汤以熟地、白芍阴柔补血敛阴（静药）配伍当归、川芎辛温活血行气（动药），动静相宜、补血而不滞血、行血而不伤血，诚为补血调经之基础总方。"
+    },
+    {
+      "id": "form_sinisan",
+      "chapterId": "herbal_formula_3",
+      "name": "四逆散",
+      "category": "和解剂 · 调和肝脾",
+      "source": "《伤寒论》",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「四逆散里用柴胡，芍药枳实甘草须。此是阳邪成郁逆，敛阴泄热平剂扶。」",
+      "actions": "透邪解郁，疏肝理脾",
+      "indications": "阳郁厥逆证（手足不温而胸腹不寒、脉弦）及肝脾不和胁肋胀痛、脘腹疼痛",
+      "syndromePrompt": "患者情志抑郁后见手足不温（但胸腹不凉、不恶寒）、胁肋胀痛、脘腹闷痛、苔薄白、脉弦。请按《伤寒论》四逆散原方四味配齐君、臣、佐、使（切莫与回阳四逆汤混淆！）：",
+      "composition": [
+        {
+          "herbId": "herb_chaihu",
+          "herbName": "柴胡",
+          "role": "君",
+          "note": "入肝胆经，升发清阳、透邪解郁、疏肝理气"
+        },
+        {
+          "herbId": "herb_baishao",
+          "herbName": "白芍",
+          "role": "臣",
+          "note": "敛阴养血柔肝，与柴胡相配补肝体而助肝用，防升散伤阴"
+        },
+        {
+          "herbId": "herb_zhishi",
+          "herbName": "枳实",
+          "role": "佐",
+          "note": "破气行滞散结，与柴胡一升一降舒畅肝脾气机"
+        },
+        {
+          "herbId": "herb_gancao",
+          "herbName": "炙甘草",
+          "role": "使",
+          "note": "益气健脾调和诸药，配白芍酸甘化阴缓急止痛"
+        }
+      ],
+      "distractorHerbIds": ["herb_fuzi", "herb_ganjiang", "herb_shigao", "herb_dahuang"],
+      "analysis": "【高频辨析】四逆汤（附子、干姜、炙甘草）治少阴阴寒内盛之「寒厥」；四逆散（柴胡、白芍、枳实、炙甘草）治阳气内郁不达四末之「阳郁热厥」及肝脾气郁证，方名一字之差而寒温迥异！"
+    },
+    {
+      "id": "form_dangguibuxuetang",
+      "chapterId": "herbal_formula_3",
+      "name": "当归补血汤",
+      "category": "补益剂 · 补血",
+      "source": "金·李东垣《内外伤辨惑论》",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「当归补血东垣笺，黄芪一两归二钱。血虚发热口燥渴，脉大而虚此方先。」",
+      "actions": "补气生血",
+      "indications": "血虚阳浮发热证（肌热面赤、烦渴欲饮、脉洪大而虚、重按无力）",
+      "syndromePrompt": "妇人产后失血过多，见肌热面赤、烦渴欲饮温水、脉洪大而重按空虚无力（似白虎汤证而实为血虚阳浮）。请按李东垣原方二味（5:1 配比）配齐君、臣：",
+      "composition": [
+        {
+          "herbId": "herb_huangqi",
+          "herbName": "黄芪",
+          "role": "君",
+          "note": "重用五倍于当归（30g），大补脾肺之气以资生化血之源"
+        },
+        {
+          "herbId": "herb_danggui",
+          "herbName": "当归",
+          "role": "臣",
+          "note": "用量为黄芪五分之一（6g），养血和营使阳生阴长"
+        }
+      ],
+      "distractorHerbIds": ["herb_shigao", "herb_zhimu", "herb_dahuang", "herb_mahuang"],
+      "analysis": "全方仅黄芪、当归二味，却重用黄芪 5 倍于当归为君，深合「有形之血不能速生，无形之气所当急固」「阳生阴长，气旺血生」大法；切忌见肌热烦渴脉大而误投白虎汤！"
     }
   ]
 }

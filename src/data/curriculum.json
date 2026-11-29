@@ -130,9 +130,11 @@
         "found_wx_01",
         "found_zx_01",
         "found_zx_02",
-        "found_qx_01"
+        "found_qx_01",
+        "found_qx_02",
+        "found_qx_03"
       ],
-      "summary": "掌握阴阳互根消长、五行生克乘侮、五脏主司及气血津液相互化生关系。"
+      "summary": "掌握阴阳互根消长、五行生克乘侮、五脏主司、气机升降枢纽及津液三焦气化代谢。"
     },
     {
       "id": "foundation_diag_2",
@@ -148,11 +150,13 @@
         "found_sz_01",
         "found_sz_02",
         "found_mz_01",
+        "found_mz_02",
         "found_bg_01",
         "found_bg_02",
-        "found_bg_03"
+        "found_bg_03",
+        "found_bg_04"
       ],
-      "summary": "辨析淡白舌、红绛舌、浮紧脉、弦滑脉等典型指征，建立表里寒热虚实八纲思维。"
+      "summary": "辨析淡白舌、红绛舌、浮紧弦滑濡涩脉，掌握八纲真假辨证与亡阴亡阳危候鉴别。"
     },
     {
       "id": "herbal_bencao_1",
@@ -170,16 +174,23 @@
         "herb_gegen",
         "herb_chaihu",
         "herb_shigao",
+        "herb_zhimu",
         "herb_huangqin",
         "herb_huanglian",
         "herb_xingren",
         "herb_renshen",
+        "herb_huangqi",
         "herb_baizhu",
         "herb_fuling",
+        "herb_jingmi",
         "herb_dazao",
-        "herb_gancao"
+        "herb_gancao",
+        "herb_shudihuang",
+        "herb_chuanxiong",
+        "herb_chenpi",
+        "herb_zhishi"
       ],
-      "summary": "熟记麻桂姜葛柴、石膏芩连、杏仁及四君大枣诸药之四气五味、归经与临床专长。"
+      "summary": "熟记解表、清热、理气、活血与补气养血二十一味核心饮片之四气五味、归经与临床专长。"
     },
     {
       "id": "herbal_taboo_2",
@@ -197,11 +208,12 @@
         "herb_banxia",
         "herb_wutou",
         "herb_gansui",
+        "herb_dahuang",
         "herb_baishao",
         "herb_danggui",
         "herb_wuweizi"
       ],
-      "summary": "辨明附子、半夏、甘遂、乌头等药效与「半蒌贝蔹及攻乌」「藻戟遂芫俱战草」禁忌。"
+      "summary": "辨明附子、半夏、甘遂、乌头、大黄等药效煎服法与「半蒌贝蔹及攻乌」「藻戟遂芫俱战草」禁忌。"
     },
     {
       "id": "herbal_formula_3",
@@ -218,9 +230,13 @@
         "form_mahuangtang",
         "form_sijunzitang",
         "form_xiaochaihutang",
-        "form_lizhongwan"
+        "form_lizhongwan",
+        "form_baihutang",
+        "form_siwutang",
+        "form_sinisan",
+        "form_dangguibuxuetang"
       ],
-      "summary": "在处方台上亲自拣药定立君臣佐使，并规避十八反十九畏配伍冲突。"
+      "summary": "在处方台上亲自拣药定立九首经典名方之君臣佐使，并规避十八反十九畏配伍冲突。"
     },
     {
       "id": "acu_meridian_1",
@@ -239,10 +255,13 @@
         "acu_sp6",
         "acu_gb20",
         "acu_gv14",
+        "acu_gv20",
         "acu_pc6",
-        "acu_lr3"
+        "acu_lr3",
+        "acu_bl40",
+        "acu_ki3"
       ],
-      "summary": "精准掌握合谷、列缺、足三里、中脘、三阴交、内关、太冲等临床核心要穴定位与特定穴属性。"
+      "summary": "精准掌握合谷、列缺、足三里、委中、中脘、百会、太溪等十二大临床核心要穴定位与特定穴属性。"
     },
     {
       "id": "acu_safety_2",
@@ -258,11 +277,12 @@
         "acu_cv8",
         "acu_bl60",
         "acu_cv4",
+        "acu_st25",
         "acu_gb21",
         "acu_lu9",
         "acu_ht7"
       ],
-      "summary": "明辨禁针穴位、胸背深刺禁忌以及合谷、三阴交、昆仑、肩井等妊娠禁刺法度。"
+      "summary": "明辨禁针穴位、胸背深刺禁忌以及合谷、三阴交、天枢、昆仑、肩井等妊娠禁刺法度。"
     },
     {
       "id": "acu_rx_3",
@@ -278,15 +298,17 @@
         "acurx_fenghan",
         "acurx_weitong",
         "acurx_shimian",
-        "acurx_outu_preg"
+        "acurx_outu_preg",
+        "acurx_yaotong",
+        "acurx_xiexie"
       ],
-      "summary": "针对外感、脾胃、神志与妊娠恶阻拟定主穴配穴及毫针补泻手法，严防误刺禁穴。"
+      "summary": "针对外感、胃痛、不寐、腰痛、泄泻与妊娠恶阻拟定主穴配穴及毫针补泻手法，严防误刺禁穴。"
     },
     {
       "id": "tuina_tech_1",
       "track": "tuina",
       "order": 1,
-      "title": "卷一 · 推拿六大手法要领与禁忌",
+      "title": "卷一 · 推拿八大手法要领与禁忌",
       "subtitle": "持久 · 有力 · 均匀 · 柔和 · 深透",
       "requiredTrackLevel": 1,
       "unlockCostGold": 0,
@@ -297,9 +319,11 @@
         "tuina_anrou",
         "tuina_chafa",
         "tuina_banfa",
-        "tuina_bafa"
+        "tuina_bafa",
+        "tuina_dianfa",
+        "tuina_cuofa"
       ],
-      "summary": "辨析滚法、拿法、按揉、擦法、扳法与拔伸法的操作频率、临床适应症及骨伤禁忌。"
+      "summary": "辨析滚、拿、按揉、擦、扳、拔伸、点法与搓法的操作要领、临床适应症及骨伤禁忌。"
     },
     {
       "id": "tuina_ortho_2",
@@ -314,9 +338,10 @@
       "itemIds": [
         "tuina_seq_laozhen",
         "tuina_seq_yaoniushang",
-        "tuina_seq_jianzhouyan"
+        "tuina_seq_jianzhouyan",
+        "tuina_seq_huainiushang"
       ],
-      "summary": "演练落枕、急性腰扭伤、漏肩风的标准化推拿正骨操作先后顺序。"
+      "summary": "演练落枕、急性腰扭伤、漏肩风与踝关节扭伤的标准化推拿正骨操作先后顺序。"
     },
     {
       "id": "ys_const_1",
@@ -333,9 +358,12 @@
         "ys_yangxu",
         "ys_yinxu",
         "ys_tanshi",
-        "ys_qiyu"
+        "ys_qiyu",
+        "ys_shire",
+        "ys_xueyu",
+        "ys_tebing"
       ],
-      "summary": "从形体、寒热偏好与舌脉特征准确鉴别平和、气虚、阳虚、阴虚、痰湿与气郁体质。"
+      "summary": "完整掌握王琦九种体质（平和、气虚、阳虚、阴虚、痰湿、湿热、血瘀、气郁、特禀）辨识与调体纲领。"
     },
     {
       "id": "ys_diet_2",
@@ -360,7 +388,7 @@
       "track": "classics",
       "order": 1,
       "title": "卷一 · 《内经》《金匮》治则原典",
-      "subtitle": "治病求本 · 见肝之病知肝传脾",
+      "subtitle": "治病求本 · 见肝之病知肝传脾 · 痰饮温药和之",
       "requiredTrackLevel": 1,
       "unlockCostGold": 0,
       "supportedModes": ["quiz"],
@@ -368,9 +396,10 @@
         "cls_nj_01",
         "cls_nj_02",
         "cls_nj_03",
-        "cls_jg_01"
+        "cls_jg_01",
+        "cls_jg_02"
       ],
-      "summary": "精读《素问》至真要大论、阴阳应象大论及《金匮》脏腑传变条文，领悟正治与反治。"
+      "summary": "精读《素问》至真要大论、阴阳应象大论及《金匮》脏腑传变与痰饮温药和之原典。"
     },
     {
       "id": "classics_shanghan_2",
@@ -385,6 +414,7 @@
       "itemIds": [
         "cls_sh_01",
         "cls_sh_02",
+        "cls_sh_03",
         "cls_wb_01",
         "cls_wb_02"
       ],

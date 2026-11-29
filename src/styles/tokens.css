@@ -1,0 +1,101 @@
+:root,
+[data-theme='xuan'] {
+  --bg-canvas: hsl(39, 34%, 95%);
+  --bg-canvas-subtle: hsl(38, 28%, 91%);
+  --bg-surface: hsl(40, 38%, 98%);
+  --bg-surface-elevated: hsl(42, 45%, 99%);
+  --bg-surface-muted: hsl(37, 22%, 92%);
+  --bg-overlay: hsla(26, 24%, 12%, 0.52);
+
+  --text-primary: hsl(24, 22%, 15%);
+  --text-secondary: hsl(26, 14%, 34%);
+  --text-muted: hsl(28, 10%, 48%);
+  --text-on-seal: hsl(40, 40%, 98%);
+
+  --border-hairline: hsl(34, 18%, 82%);
+  --border-strong: hsl(30, 18%, 68%);
+  --border-ink: hsl(25, 18%, 28%);
+
+  --cinnabar: hsl(7, 66%, 45%);
+  --cinnabar-hover: hsl(7, 68%, 39%);
+  --cinnabar-soft: hsl(8, 56%, 94%);
+
+  --indigo-ink: hsl(197, 36%, 32%);
+  --indigo-soft: hsl(197, 30%, 92%);
+
+  --sage-herb: hsl(146, 29%, 33%);
+  --sage-soft: hsl(146, 26%, 92%);
+
+  --amber-gold: hsl(36, 68%, 38%);
+  --amber-soft: hsl(39, 64%, 92%);
+
+  --danger: hsl(4, 70%, 43%);
+  --danger-soft: hsl(4, 62%, 94%);
+
+  --shadow-paper: 0 2px 8px hsla(25, 25%, 18%, 0.06), 0 1px 2px hsla(25, 25%, 18%, 0.04);
+  --shadow-modal: 0 18px 44px hsla(25, 28%, 12%, 0.2);
+
+  --paper-wash: radial-gradient(
+      ellipse at 18% 8%,
+      hsla(38, 45%, 88%, 0.55) 0%,
+      transparent 55%
+    ),
+    radial-gradient(ellipse at 86% 90%, hsla(34, 32%, 86%, 0.45) 0%, transparent 55%);
+}
+
+[data-theme='night'] {
+  --bg-canvas: hsl(212, 20%, 11%);
+  --bg-canvas-subtle: hsl(212, 18%, 14%);
+  --bg-surface: hsl(212, 17%, 15%);
+  --bg-surface-elevated: hsl(212, 17%, 18%);
+  --bg-surface-muted: hsl(212, 15%, 20%);
+  --bg-overlay: hsla(215, 30%, 5%, 0.72);
+
+  --text-primary: hsl(38, 26%, 89%);
+  --text-secondary: hsl(36, 14%, 71%);
+  --text-muted: hsl(34, 9%, 54%);
+  --text-on-seal: hsl(38, 36%, 96%);
+
+  --border-hairline: hsl(212, 14%, 24%);
+  --border-strong: hsl(210, 13%, 33%);
+  --border-ink: hsl(38, 22%, 66%);
+
+  --cinnabar: hsl(8, 62%, 55%);
+  --cinnabar-hover: hsl(8, 65%, 61%);
+  --cinnabar-soft: hsla(8, 52%, 42%, 0.2);
+
+  --indigo-ink: hsl(194, 42%, 64%);
+  --indigo-soft: hsla(194, 38%, 38%, 0.22);
+
+  --sage-herb: hsl(146, 36%, 58%);
+  --sage-soft: hsla(146, 32%, 34%, 0.22);
+
+  --amber-gold: hsl(39, 72%, 62%);
+  --amber-soft: hsla(39, 62%, 38%, 0.22);
+
+  --danger: hsl(5, 68%, 60%);
+  --danger-soft: hsla(5, 58%, 38%, 0.24);
+
+  --shadow-paper: 0 3px 12px hsla(215, 35%, 4%, 0.36);
+  --shadow-modal: 0 22px 52px hsla(215, 40%, 3%, 0.62);
+
+  --paper-wash: radial-gradient(
+      ellipse at 16% 6%,
+      hsla(38, 36%, 24%, 0.16) 0%,
+      transparent 52%
+    ),
+    radial-gradient(ellipse at 85% 92%, hsla(196, 28%, 20%, 0.18) 0%, transparent 55%);
+}
+
+:root {
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}

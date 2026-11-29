@@ -1,0 +1,446 @@
+{
+  "globalRanks": [
+    {
+      "rank": 1,
+      "title": "杏林药童",
+      "sealText": "药童",
+      "minExp": 0,
+      "maxAp": 4,
+      "maxCaseDifficulty": 1,
+      "perkDesc": "初入医馆识字辨草，坐堂问诊行动点上限 4 点，可接诊一星常见轻症。"
+    },
+    {
+      "rank": 2,
+      "title": "侍诊医徒",
+      "sealText": "医徒",
+      "minExp": 160,
+      "maxAp": 5,
+      "maxCaseDifficulty": 2,
+      "perkDesc": "随师抄方明辨八纲，问诊行动点上限提升至 5 点，解锁二星复合病案。"
+    },
+    {
+      "rank": 3,
+      "title": "坐堂医师",
+      "sealText": "坐堂",
+      "minExp": 420,
+      "maxAp": 6,
+      "maxCaseDifficulty": 3,
+      "perkDesc": "独当一面四诊合参，问诊行动点上限提升至 6 点，解锁三星疑难与妊娠特例医案。"
+    },
+    {
+      "rank": 4,
+      "title": "一方名医",
+      "sealText": "名医",
+      "minExp": 820,
+      "maxAp": 7,
+      "maxCaseDifficulty": 4,
+      "perkDesc": "融会针药内外合治，问诊行动点上限提升至 7 点，解锁全部高阶杂病重案。"
+    },
+    {
+      "rank": 5,
+      "title": "国医大师",
+      "sealText": "国医",
+      "minExp": 1400,
+      "maxAp": 8,
+      "maxCaseDifficulty": 4,
+      "perkDesc": "大医精诚炉火纯青，问诊行动点上限 8 点，全科问诊赏金额外提升 20%。"
+    }
+  ],
+  "trackLevelExpThresholds": [0, 90, 220, 400, 650],
+  "divisionGate": {
+    "requiredFoundationLevel": 2,
+    "requiredChapterId": "foundation_diag_2",
+    "firstTrackDiscountGold": 50
+  },
+  "tracksMeta": [
+    {
+      "id": "foundation",
+      "name": "通识底座脉",
+      "subtitle": "中基 · 中诊必修根基",
+      "sealChar": "基",
+      "unlockCostGold": 0,
+      "description": "涵盖阴阳五行、五脏藏象、气血津液与四诊八纲辨证，乃万法归宗之基。",
+      "specialtyNote": "达至 Lv.2 并修习《四诊八纲》后即可开启「杏林分科」，自由兼修诸科。",
+      "passiveBonusDesc": "决定辨证推理准确度与分科准入资格"
+    },
+    {
+      "id": "herbal",
+      "name": "本草方药脉",
+      "subtitle": "神农辨药 · 君臣配伍",
+      "sealChar": "药",
+      "unlockCostGold": 120,
+      "description": "精研中药四气五味升降浮沉、十八反十九畏配伍禁忌，操练经方君臣佐使组方。",
+      "specialtyNote": "解锁坐堂问诊「汤液内服处方」施治页签。",
+      "passiveBonusDesc": "坐堂开具汤剂可获完整内治评分"
+    },
+    {
+      "id": "acupuncture",
+      "name": "经络针灸脉",
+      "subtitle": "循经考穴 · 刺灸补泻",
+      "sealChar": "针",
+      "unlockCostGold": 120,
+      "description": "明辨十四经体表定位、五输原络俞募特定穴、毫针补泻手法及禁针孕妇禁忌。",
+      "specialtyNote": "解锁坐堂问诊「针灸外治配穴」施治页签，可与方药触发「针药并用」协同。",
+      "passiveBonusDesc": "坐堂施用针灸可激发经气速效加成"
+    },
+    {
+      "id": "tuina",
+      "name": "推拿正骨脉",
+      "subtitle": "手法辨证 · 理筋整复",
+      "sealChar": "推",
+      "unlockCostGold": 130,
+      "description": "掌握滚拿按揉擦扳拔等核心手法适应症与禁忌，推演伤科理筋正骨临床次序。",
+      "specialtyNote": "解锁坐堂问诊「推拿理筋手法」施治页签，尤擅项痹腰痛与气机郁滞。",
+      "passiveBonusDesc": "筋骨痛证医案中提供额外外治治愈度"
+    },
+    {
+      "id": "yangsheng",
+      "name": "食疗养生脉",
+      "subtitle": "九种体质 · 药食节气",
+      "sealChar": "养",
+      "unlockCostGold": 110,
+      "description": "辨识九种偏颇体质，融通药食同源搭配与二十四节气起居调摄，践行治未病。",
+      "specialtyNote": "解锁坐堂问诊「饮食起居医嘱」页签，善后防复发。",
+      "passiveBonusDesc": "慢病虚证医案中触发瘥后防复协同奖赏"
+    },
+    {
+      "id": "classics",
+      "name": "医经经典脉",
+      "subtitle": "四大经典 · 六经温病",
+      "sealChar": "经",
+      "unlockCostGold": 150,
+      "description": "涵泳《内经》《伤寒》《金匮》《温病》原典条文，贯通六经辨证与卫气营血传变。",
+      "specialtyNote": "每提升 1 级医经等级，全科修习与坐堂问诊额外获得 +8% 总经验与铜钱增益！",
+      "passiveBonusDesc": "提供全局 EXP 与铜钱百分比被动增幅"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "foundation_basic_1",
+      "track": "foundation",
+      "order": 1,
+      "title": "卷一 · 阴阳五行与藏象气血",
+      "subtitle": "《中医基础理论》核心纲目",
+      "requiredTrackLevel": 1,
+      "unlockCostGold": 0,
+      "supportedModes": ["quiz", "matching"],
+      "itemIds": [
+        "found_yy_01",
+        "found_yy_02",
+        "found_wx_01",
+        "found_zx_01",
+        "found_zx_02",
+        "found_qx_01"
+      ],
+      "summary": "掌握阴阳互根消长、五行生克乘侮、五脏主司及气血津液相互化生关系。"
+    },
+    {
+      "id": "foundation_diag_2",
+      "track": "foundation",
+      "order": 2,
+      "title": "卷二 · 四诊舌脉与八纲辨证",
+      "subtitle": "《中医诊断学》临证入门",
+      "requiredTrackLevel": 1,
+      "prerequisiteChapterId": "foundation_basic_1",
+      "unlockCostGold": 0,
+      "supportedModes": ["quiz", "matching"],
+      "itemIds": [
+        "found_sz_01",
+        "found_sz_02",
+        "found_mz_01",
+        "found_bg_01",
+        "found_bg_02",
+        "found_bg_03"
+      ],
+      "summary": "辨析淡白舌、红绛舌、浮紧脉、弦滑脉等典型指征，建立表里寒热虚实八纲思维。"
+    },
+    {
+      "id": "herbal_bencao_1",
+      "track": "herbal",
+      "order": 1,
+      "title": "卷一 · 解表清热与补益百草",
+      "subtitle": "高频核心饮片性味归经",
+      "requiredTrackLevel": 1,
+      "unlockCostGold": 0,
+      "supportedModes": ["quiz"],
+      "itemIds": [
+        "herb_mahuang",
+        "herb_guizhi",
+        "herb_gegen",
+        "herb_chaihu",
+        "herb_shigao",
+        "herb_huanglian",
+        "herb_renshen",
+        "herb_baizhu",
+        "herb_fuling",
+        "herb_gancao"
+      ],
+      "summary": "熟记麻桂葛柴、石膏黄连、四君诸药之四气五味、归经与临床专长。"
+    },
+    {
+      "id": "herbal_taboo_2",
+      "track": "herbal",
+      "order": 2,
+      "title": "卷二 · 温里峻下与十八反十九畏",
+      "subtitle": "有毒烈药与配伍安全红线",
+      "requiredTrackLevel": 2,
+      "prerequisiteChapterId": "herbal_bencao_1",
+      "unlockCostGold": 30,
+      "supportedModes": ["quiz"],
+      "itemIds": [
+        "herb_fuzi",
+        "herb_ganjiang",
+        "herb_banxia",
+        "herb_wutou",
+        "herb_gansui",
+        "herb_baishao",
+        "herb_danggui",
+        "herb_wuweizi"
+      ],
+      "summary": "辨明附子、半夏、甘遂、乌头等药效与「半蒌贝蔹及攻乌」「藻戟遂芫俱战草」禁忌。"
+    },
+    {
+      "id": "herbal_formula_3",
+      "track": "herbal",
+      "order": 3,
+      "title": "卷三 · 君臣佐使与经方组方实训",
+      "subtitle": "辨证审因 · 遣药制方",
+      "requiredTrackLevel": 2,
+      "prerequisiteChapterId": "herbal_bencao_1",
+      "unlockCostGold": 40,
+      "supportedModes": ["prescription_herb"],
+      "itemIds": [
+        "form_guizhitang",
+        "form_mahuangtang",
+        "form_sijunzitang",
+        "form_xiaochaihutang",
+        "form_lizhongwan"
+      ],
+      "summary": "在处方台上亲自拣药定立君臣佐使，并规避十八反十九畏配伍冲突。"
+    },
+    {
+      "id": "acu_meridian_1",
+      "track": "acupuncture",
+      "order": 1,
+      "title": "卷一 · 十四经要穴与特定穴精微",
+      "subtitle": "定位 · 归经 · 四总穴原络合穴",
+      "requiredTrackLevel": 1,
+      "unlockCostGold": 0,
+      "supportedModes": ["quiz"],
+      "itemIds": [
+        "acu_li4",
+        "acu_lu7",
+        "acu_st36",
+        "acu_sp6",
+        "acu_gb20",
+        "acu_gv14",
+        "acu_pc6",
+        "acu_lr3"
+      ],
+      "summary": "精准掌握合谷、列缺、足三里、三阴交、内关、太冲等临床核心要穴定位与特定穴属性。"
+    },
+    {
+      "id": "acu_safety_2",
+      "track": "acupuncture",
+      "order": 2,
+      "title": "卷二 · 刺灸法度与禁针孕妇禁忌",
+      "subtitle": "神阙禁针 · 妊娠慎刺红线",
+      "requiredTrackLevel": 2,
+      "prerequisiteChapterId": "acu_meridian_1",
+      "unlockCostGold": 30,
+      "supportedModes": ["quiz"],
+      "itemIds": [
+        "acu_cv8",
+        "acu_bl60",
+        "acu_cv4",
+        "acu_gb21",
+        "acu_lu9",
+        "acu_ht7"
+      ],
+      "summary": "明辨禁针穴位、胸背深刺禁忌以及合谷、三阴交、昆仑、肩井等妊娠禁刺法度。"
+    },
+    {
+      "id": "acu_rx_3",
+      "track": "acupuncture",
+      "order": 3,
+      "title": "卷三 · 辨证配穴与补泻处方台",
+      "subtitle": "主客配穴 · 远近相伍",
+      "requiredTrackLevel": 2,
+      "prerequisiteChapterId": "acu_meridian_1",
+      "unlockCostGold": 40,
+      "supportedModes": ["prescription_acu"],
+      "itemIds": [
+        "acurx_fenghan",
+        "acurx_weitong",
+        "acurx_shimian",
+        "acurx_outu_preg"
+      ],
+      "summary": "针对外感、脾胃、神志与妊娠恶阻拟定主穴配穴及毫针补泻手法，严防误刺禁穴。"
+    },
+    {
+      "id": "tuina_tech_1",
+      "track": "tuina",
+      "order": 1,
+      "title": "卷一 · 推拿六大手法要领与禁忌",
+      "subtitle": "持久 · 有力 · 均匀 · 柔和 · 深透",
+      "requiredTrackLevel": 1,
+      "unlockCostGold": 0,
+      "supportedModes": ["quiz", "matching"],
+      "itemIds": [
+        "tuina_gunfa",
+        "tuina_nafa",
+        "tuina_anrou",
+        "tuina_chafa",
+        "tuina_banfa",
+        "tuina_bafa"
+      ],
+      "summary": "辨析滚法、拿法、按揉、擦法、扳法与拔伸法的操作频率、临床适应症及骨伤禁忌。"
+    },
+    {
+      "id": "tuina_ortho_2",
+      "track": "tuina",
+      "order": 2,
+      "title": "卷二 · 筋伤骨伤理筋复位次序",
+      "subtitle": "先松解理筋 · 后整复归槽 · 再善后调护",
+      "requiredTrackLevel": 2,
+      "prerequisiteChapterId": "tuina_tech_1",
+      "unlockCostGold": 35,
+      "supportedModes": ["sequence"],
+      "itemIds": [
+        "tuina_seq_laozhen",
+        "tuina_seq_yaoniushang",
+        "tuina_seq_jianzhouyan"
+      ],
+      "summary": "演练落枕、急性腰扭伤、漏肩风的标准化推拿正骨操作先后顺序。"
+    },
+    {
+      "id": "ys_const_1",
+      "track": "yangsheng",
+      "order": 1,
+      "title": "卷一 · 九种体质辨识与调体纲领",
+      "subtitle": "因人制宜 · 审质施养",
+      "requiredTrackLevel": 1,
+      "unlockCostGold": 0,
+      "supportedModes": ["quiz", "matching"],
+      "itemIds": [
+        "ys_pinghe",
+        "ys_qixu",
+        "ys_yangxu",
+        "ys_yinxu",
+        "ys_tanshi",
+        "ys_qiyu"
+      ],
+      "summary": "从形体、寒热偏好与舌脉特征准确鉴别平和、气虚、阳虚、阴虚、痰湿与气郁体质。"
+    },
+    {
+      "id": "ys_diet_2",
+      "track": "yangsheng",
+      "order": 2,
+      "title": "卷二 · 药食同源与四时节气调摄",
+      "subtitle": "春夏养阳 · 秋冬养阴",
+      "requiredTrackLevel": 2,
+      "prerequisiteChapterId": "ys_const_1",
+      "unlockCostGold": 30,
+      "supportedModes": ["quiz", "matching"],
+      "itemIds": [
+        "ys_shiliao_danggui",
+        "ys_shiliao_yam",
+        "ys_jieqi_chunfen",
+        "ys_jieqi_dongzhi"
+      ],
+      "summary": "掌握当归生姜羊肉汤、山药薏米粥等食疗配伍及春分、冬至节气起居导引要诀。"
+    },
+    {
+      "id": "classics_neijing_1",
+      "track": "classics",
+      "order": 1,
+      "title": "卷一 · 《内经》《金匮》治则原典",
+      "subtitle": "治病求本 · 见肝之病知肝传脾",
+      "requiredTrackLevel": 1,
+      "unlockCostGold": 0,
+      "supportedModes": ["quiz"],
+      "itemIds": [
+        "cls_nj_01",
+        "cls_nj_02",
+        "cls_nj_03",
+        "cls_jg_01"
+      ],
+      "summary": "精读《素问》至真要大论、阴阳应象大论及《金匮》脏腑传变条文，领悟正治与反治。"
+    },
+    {
+      "id": "classics_shanghan_2",
+      "track": "classics",
+      "order": 2,
+      "title": "卷二 · 六经提纲与卫气营血传变",
+      "subtitle": "伤寒六经 · 温病四层顺传推演",
+      "requiredTrackLevel": 2,
+      "prerequisiteChapterId": "classics_neijing_1",
+      "unlockCostGold": 45,
+      "supportedModes": ["quiz", "sequence"],
+      "itemIds": [
+        "cls_sh_01",
+        "cls_sh_02",
+        "cls_wb_01",
+        "cls_wb_02"
+      ],
+      "summary": "辨析太阳少阳阳明提纲证，并推演温热病卫气营血表里顺传与治法递进。"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill_herb_eliminate",
+      "name": "神农辨草镜",
+      "category": "herbal",
+      "costGold": 85,
+      "requiredRank": 1,
+      "description": "在辨识速断题中解锁「排错」按钮，每题可精准筛除 2 个干扰选项。",
+      "usageHint": "习医沙盒答题时点击「辨草排错」触发"
+    },
+    {
+      "id": "skill_acu_meridian_hint",
+      "name": "铜人循经图",
+      "category": "acupuncture",
+      "costGold": 85,
+      "requiredRank": 1,
+      "description": "在经络腧穴与配穴题中自动展开归经脉路与特定穴标签提示。",
+      "usageHint": "针灸脉修习沙盒内常驻展示循经提示"
+    },
+    {
+      "id": "skill_song_mnemonic",
+      "name": "汤头针灸歌诀集",
+      "category": "general",
+      "costGold": 95,
+      "requiredRank": 1,
+      "description": "在君臣组方、辨证配穴沙盒及全科图鉴中解锁完整《汤头歌诀》与《穴歌》速记口诀。",
+      "usageHint": "组方/配穴台点击「诵读歌诀」辅助记忆"
+    },
+    {
+      "id": "skill_free_pulse",
+      "name": "叔和切脉诀",
+      "category": "clinic",
+      "costGold": 120,
+      "requiredRank": 2,
+      "description": "坐堂问诊时，「切寸口脉象」操作不再消耗行动点（0 AP 免费诊脉）。",
+      "usageHint": "坐堂问诊四诊阶段自动生效"
+    },
+    {
+      "id": "skill_combo_shield",
+      "name": "守神定志佩",
+      "category": "general",
+      "costGold": 135,
+      "requiredRank": 2,
+      "description": "每次修习沙盒享有 1 次「凝神护盾」：首次失误不中断连击（Combo），守护心神。",
+      "usageHint": "每次进入小游戏沙盒自动充能 1 层"
+    },
+    {
+      "id": "skill_recheckin_charm",
+      "name": "杏林补签符",
+      "category": "general",
+      "costGold": 60,
+      "requiredRank": 1,
+      "consumable": true,
+      "description": "消耗品：立刻增加 1 天连续晨课打卡记录，可用于修复断签或强化道心。",
+      "usageHint": "购入后即刻生效并累加连签天数"
+    }
+  ]
+}

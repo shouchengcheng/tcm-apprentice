@@ -1,0 +1,710 @@
+{
+  "cases": [
+    {
+      "id": "case_fenghan_xiangqiang",
+      "title": "秋雨夜归 · 太阳伤风兼项背强急案",
+      "difficulty": 1,
+      "requiredRank": 1,
+      "patientProfile": {
+        "name": "林书生",
+        "gender": "男",
+        "age": 22,
+        "occupation": "书院学子",
+        "solarTerm": "霜降"
+      },
+      "chiefComplaint": "昨夜冒冷雨归舍，今晨头痛发热、微汗出而恶风寒，颈项与后背拘紧酸痛、转头不利。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "神清形寒缩颈，鼻流清涕；舌质淡红，舌苔薄白润。",
+          "keyClues": ["苔薄白润（寒邪在表未化热）", "转颈俯仰略受限"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "语声稍重浊鼻塞，偶作喷嚏干呕，呼吸平顺无喘促痰鸣。",
+          "keyClues": ["鼻鸣干呕", "无喘促痰热声"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问寒热汗出",
+          "summary": "自觉恶风明显，额背微有虚汗出而热不退，项背筋脉发紧牵扯不适，口中和不渴，二便调。",
+          "keyClues": ["汗出恶风（表虚营卫不和）", "项背强几几（太阳经气不舒）", "口不渴"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切寸口脉象",
+          "summary": "寸口脉浮而缓，按颈后风池及斜方肌上缘微有紧张压痛。",
+          "keyClues": ["脉浮缓（太阳中风表虚）", "项部太阳经筋拘急"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_1_correct",
+          "name": "外感风寒表虚 · 太阳经输不利证",
+          "isCorrect": true,
+          "analysis": "发热汗出恶风、脉浮缓乃典型桂枝汤太阳表虚证，兼见项背强几几为风寒客于太阳经脉、津液不布。"
+        },
+        {
+          "id": "syn_1_w1",
+          "name": "风寒束表无汗表实证",
+          "isCorrect": false,
+          "analysis": "患者已有自汗出、脉浮缓而非无汗脉浮紧，若误作麻黄汤表实峻汗必重伤营阴。"
+        },
+        {
+          "id": "syn_1_w2",
+          "name": "温病卫分风热袭表证",
+          "isCorrect": false,
+          "analysis": "患者恶风寒清涕、口不渴、苔薄白润，毫无咽红肿痛苔黄脉浮数之风热征象。"
+        },
+        {
+          "id": "syn_1_w3",
+          "name": "肝肾阴虚肝阳上亢头痛",
+          "isCorrect": false,
+          "analysis": "冒雨新感起病急，属外感表证而非内伤肝阳。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h1_good",
+            "label": "桂枝加葛根汤（桂枝、白芍、葛根、生姜、炙甘草、大枣）",
+            "sublabel": "解肌发表调营卫，升津舒筋柔项背",
+            "score": 65,
+            "feedback": "丝丝入扣！《伤寒论》云「太阳病，项背强几几，反汗出恶风者，桂枝加葛根汤主之」。"
+          },
+          {
+            "id": "rx_h1_mid",
+            "label": "单投原方麻黄汤峻发其汗",
+            "sublabel": "麻黄、桂枝、杏仁、甘草",
+            "score": 10,
+            "feedback": "失当！患者已有汗出脉浮缓属表虚，误用麻黄峻汗易致汗多亡阳伤津。"
+          },
+          {
+            "id": "rx_h1_bad",
+            "label": "白虎汤重用生石膏知母清热",
+            "sublabel": "辛寒直折阳明气分热",
+            "score": -20,
+            "isContraindicated": true,
+            "feedback": "大谬！风寒在表误投大寒石膏，冰伏表邪闭门留寇！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a1_good",
+            "label": "针刺风池、列缺、合谷、大椎（浅刺轻泻）",
+            "sublabel": "头项寻列缺，风池祛风利项，原络相配解表",
+            "score": 62,
+            "feedback": "选穴精当！风池斜刺朝鼻尖疏风柔项，列缺配合谷宣散表邪。"
+          },
+          {
+            "id": "rx_a1_bad",
+            "label": "毫针深刺神阙穴 1.5 寸泻热",
+            "sublabel": "脐中央直刺",
+            "score": -35,
+            "isContraindicated": true,
+            "feedback": "触犯针灸安全红线！神阙穴绝对禁针！"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t1_good",
+            "label": "项背轻㨰松筋 + 拿风池肩井 + 直擦督脉透热",
+            "sublabel": "祛风散寒，温通太阳经筋拘急",
+            "score": 55,
+            "feedback": "手法得宜！拿风池发散风寒，㨰擦项背立缓项强。"
+          },
+          {
+            "id": "rx_t1_bad",
+            "label": "未松解直接暴力大幅旋转斜扳颈椎",
+            "sublabel": "强行猛扳弹响",
+            "score": -20,
+            "isContraindicated": true,
+            "feedback": "外感经筋痉挛并非骨错缝，未松筋暴力猛扳极易拉伤颈髓血管！"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y1_good",
+            "label": "服药后啜热稀粥一碗温覆取微似汗，避风忌生冷油腻",
+            "sublabel": "遵仲景桂枝汤将息法助药力酿汗",
+            "score": 35,
+            "feedback": "深得仲景桂枝汤服法三昧！热稀粥充养胃气以助卫气微汗解肌。"
+          },
+          {
+            "id": "rx_y1_bad",
+            "label": "嘱饮冰镇绿豆汤并当风吹凉退烧",
+            "sublabel": "物理冰饮寒凉镇热",
+            "score": -15,
+            "feedback": "雪上加霜！表寒未解复饮冰吹风，必致寒邪内陷。"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_herb_acu_1",
+          "name": "针药并用 · 解肌柔筋",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h1_good", "rx_a1_good"],
+          "bonusScore": 22,
+          "bonusGold": 25,
+          "rationale": "桂枝加葛根汤内调营卫升津，风池列缺外疏太阳经气，内外呼应汗微出而项强立解！"
+        },
+        {
+          "id": "syn_herb_ys_1",
+          "name": "汤粥相资 · 仲景将息古法",
+          "requiredTracks": ["herbal", "yangsheng"],
+          "requiredOptionIds": ["rx_h1_good", "rx_y1_good"],
+          "bonusScore": 18,
+          "bonusGold": 20,
+          "rationale": "桂枝汤得热稀粥谷气相助，微火温覆令遍身漐漐微似有汗，尽显《伤寒论》服药调护精髓！"
+        },
+        {
+          "id": "syn_acu_tuina_1",
+          "name": "针推协同 · 经筋速舒",
+          "requiredTracks": ["acupuncture", "tuina"],
+          "requiredOptionIds": ["rx_a1_good", "rx_t1_good"],
+          "bonusScore": 18,
+          "bonusGold": 20,
+          "rationale": "先针风池列缺通经气，继施㨰拿擦透太阳经筋，外治双绝顷刻松快。"
+        }
+      ],
+      "masterComment": "本案乃《伤寒论》太阳中风兼太阳经脉不利之范例。单施桂枝加葛根汤或风池列缺针法皆可获愈；若能兼顾仲景「啜热稀粥温覆取微汗」医嘱及项背推拿舒筋，则内外同调、效如桴鼓。",
+      "relatedKnowledgeIds": ["herb_guizhi", "herb_gegen", "form_guizhitang", "acu_gb20", "acu_lu7"]
+    },
+    {
+      "id": "case_piwei_xuhan",
+      "title": "寒窗饮冷 · 太阴中寒脘腹冷痛案",
+      "difficulty": 2,
+      "requiredRank": 1,
+      "patientProfile": {
+        "name": "苏绣娘",
+        "gender": "女",
+        "age": 26,
+        "occupation": "绣坊女红（未婚）",
+        "solarTerm": "小寒"
+      },
+      "chiefComplaint": "冬月赶制绣品贪饮凉茶冰果，近五日胃脘绵绵冷痛，大便稀溏日行三次，神疲手足冰凉。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "面色萎白少华，喜以热水袋抱腹蜷坐；舌质淡胖嫩，边有齿痕，苔白滑。",
+          "keyClues": ["抱腹喜温", "舌淡胖齿痕苔白滑（脾阳虚水湿不化）"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "语声低怯气短，偶泛吐清稀涎水而无酸臭腐味。",
+          "keyClues": ["吐清涎无酸腐（虚寒非实滞）"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问痛势饮食",
+          "summary": "空腹及受凉痛甚，得温热粥饮或手按则痛减，口淡不渴，小便清长。",
+          "keyClues": ["喜温喜按（里虚寒铁证）", "自利不渴"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切寸口脉象",
+          "summary": "寸口脉沉迟无力，右关尤弱；胃脘部触之发凉、喜按无硬块。",
+          "keyClues": ["脉沉迟无力（里虚寒）", "腹软喜按"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_2_correct",
+          "name": "中焦脾胃阳虚 · 虚寒内生证",
+          "isCorrect": true,
+          "analysis": "冷痛喜温喜按、自利不渴、舌淡胖齿痕苔白滑、脉沉迟无力，属典型太阴脾胃虚寒证。"
+        },
+        {
+          "id": "syn_2_w1",
+          "name": "饮食停滞胃脘实痛证",
+          "isCorrect": false,
+          "analysis": "食滞当见嗳腐吞酸、脘腹拒按、苔厚腻脉滑，与本案吐清涎喜温喜按相反。"
+        },
+        {
+          "id": "syn_2_w2",
+          "name": "胃阴亏虚胃络失濡证",
+          "isCorrect": false,
+          "analysis": "胃阴虚当见胃脘灼痛嘈杂、口干大便干结、舌红少津。"
+        },
+        {
+          "id": "syn_2_w3",
+          "name": "湿热蕴结大肠泄泻证",
+          "isCorrect": false,
+          "analysis": "湿热泻当见暴注下迫、肛门灼热、苔黄腻脉濡数。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h2_good",
+            "label": "理中丸合良附温中汤（干姜、人参、炒白术、炙甘草）",
+            "sublabel": "温中祛寒，补气健脾",
+            "score": 65,
+            "feedback": "正中病机！以干姜温守中阳为君，参术草健脾益气止利。"
+          },
+          {
+            "id": "rx_h2_bad",
+            "label": "理中汤擅加生甘遂攻逐寒饮",
+            "sublabel": "干姜、人参、炙甘草、甘遂同煎",
+            "score": -40,
+            "isContraindicated": true,
+            "feedback": "严重医疗事故！方中炙甘草与甘遂触犯「藻戟遂芫俱战草」十八反大忌，且虚寒便溏岂可峻下！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a2_good",
+            "label": "温针灸足三里、内关、三阴交，配合神阙隔姜灸（勿针神阙）",
+            "sublabel": "肚腹三里留，温灸暖太阴中州",
+            "score": 62,
+            "feedback": "法度森严！足三里内关温通胃气，神阙只灸不针，深合温补之道。"
+          },
+          {
+            "id": "rx_a2_mid",
+            "label": "大椎、曲池三棱针点刺放血泻热",
+            "sublabel": "强泻阳热法",
+            "score": -15,
+            "feedback": "南辕北辙！患者中阳本虚，误用刺血泻热更损阳气。"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t2_good",
+            "label": "掌摩中脘顺逆调和 + 按揉脾俞胃俞足三里 + 横擦背部透热",
+            "sublabel": "温中散寒，健脾和胃",
+            "score": 56,
+            "feedback": "温摩中脘配合背俞脾胃俞透热，能显著温煦中焦脾阳。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y2_good",
+            "label": "生姜红枣山药热粥调养，严戒生冷瓜果冰茶，注意腰腹保暖",
+            "sublabel": "阳虚质药食同源护脾胃",
+            "score": 38,
+            "feedback": "标本兼治！断绝寒凉伤阳诱因，以山药姜枣徐徐培补后天之本。"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_2_triple",
+          "name": "温中针药灸并施",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h2_good", "rx_a2_good"],
+          "bonusScore": 24,
+          "bonusGold": 30,
+          "rationale": "内投理中干姜温脾阳，外施足三里温针灸与神阙隔姜灸，表里阳气交融，寒散痛止！"
+        },
+        {
+          "id": "syn_2_diet",
+          "name": "药食培土 · 瘥后防复",
+          "requiredTracks": ["herbal", "yangsheng"],
+          "requiredOptionIds": ["rx_h2_good", "rx_y2_good"],
+          "bonusScore": 18,
+          "bonusGold": 22,
+          "rationale": "药治其急，粥养其常，戒除贪凉病根，深合脾胃「三分治七分养」古训。"
+        }
+      ],
+      "masterComment": "「太阴之为病，腹满而吐，食不下，自利益甚，时腹自痛。」中焦虚寒切忌寒凉苦泄，尤须警惕甘草与甘遂十八反红线及神阙禁针法度。",
+      "relatedKnowledgeIds": ["found_sz_01", "herb_ganjiang", "herb_baizhu", "form_lizhongwan", "acu_st36", "acu_cv8", "ys_yangxu"]
+    },
+    {
+      "id": "case_ganpi_buhe",
+      "title": "账房愁思 · 木旺乘土痛泻失眠案",
+      "difficulty": 2,
+      "requiredRank": 2,
+      "patientProfile": {
+        "name": "钱掌柜",
+        "gender": "男",
+        "age": 41,
+        "occupation": "绸缎庄大掌柜",
+        "solarTerm": "春分"
+      },
+      "chiefComplaint": "开春商号账目繁杂恼怒，半月来胸胁胀闷善太息，每逢情绪紧张即腹痛肠鸣腹泻，泻后痛稍减，夜寐多梦易醒。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "眉头紧锁神情抑郁，面色略青黄；舌质淡红，舌边稍红，苔薄白微腻。",
+          "keyClues": ["眉锁抑郁", "舌边微红（肝经气郁）"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "问诊间频频长叹气（善太息），腹中偶闻肠鸣漉漉声。",
+          "keyClues": ["频作太息（肝气郁结特征）", "肠鸣"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问二便情志",
+          "summary": "必先脐周作痛继即如厕泄泻，泻后痛缓，随恼怒反复发作；纳差嗳气，入睡难多梦。",
+          "keyClues": ["痛而即泻、泻后痛减（痛泻要方证眼）", "随情志诱发"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切寸口脉象",
+          "summary": "左关脉弦有力，右关脉弦而偏缓弱；两胁下轻度胀满不适。",
+          "keyClues": ["左弦右缓（肝旺脾弱 · 木乘土之脉）"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_3_correct",
+          "name": "肝郁脾虚 · 木旺乘土兼心神不宁证",
+          "isCorrect": true,
+          "analysis": "春分肝木当令，情志拂郁致肝气横逆乘犯脾土，故见胸胁胀太息、痛泻随怒而发、脉弦缓。"
+        },
+        {
+          "id": "syn_3_w1",
+          "name": "肾阳虚衰五更泄泻证",
+          "isCorrect": false,
+          "analysis": "五更泻固定于黎明脐腹冷痛、泻后则安伴腰膝酸冷，与情志诱发之肝脾痛泻迥异。"
+        },
+        {
+          "id": "syn_3_w2",
+          "name": "阳明腑实热结旁流证",
+          "isCorrect": false,
+          "analysis": "热结旁流必有脐腹硬满拒按、高热谵语自利清水纯臭。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h3_good",
+            "label": "逍遥散合痛泻要方加减（柴胡、白芍、炒白术、茯苓、当归、炙甘草）",
+            "sublabel": "疏肝解郁，柔肝缓急，健脾实土",
+            "score": 66,
+            "feedback": "深得《金匮》「见肝之病，知肝传脾，当先实脾」妙谛！柴芍疏柔肝木，术苓健运脾土。"
+          },
+          {
+            "id": "rx_h3_bad",
+            "label": "大剂麻黄附子桂枝峻汗散寒",
+            "sublabel": "纯辛温燥烈发汗",
+            "score": -20,
+            "isContraindicated": true,
+            "feedback": "误治！肝郁阴血暗耗最忌辛温劫阴动风。"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a3_good",
+            "label": "针太冲、足三里、三阴交、神门、内关（平补平泻）",
+            "sublabel": "太冲疏肝，三里三阴实脾，神门内关安神助眠",
+            "score": 64,
+            "feedback": "肝脾心同调！太冲泄肝木之横逆，足三里培中土，神门定夜寐惊梦。"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t3_good",
+            "label": "搓擦两胁疏肝 + 摩腹按揉天枢足三里 + 点揉太冲神门",
+            "sublabel": "宽胸顺气，调畅中焦枢机",
+            "score": 56,
+            "feedback": "搓胁顺肝气，摩腹健脾运，对功能性肠鸣痛泻良效。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y3_good",
+            "label": "春分省酸增甘（山药红枣养脾），代茶饮玫瑰佛手陈皮，晨起广步踏青畅情志",
+            "sublabel": "气郁质调体合孙思邈春养脾法",
+            "score": 40,
+            "feedback": "药王「春日省酸增甘以养脾气」与玫瑰佛手疏郁合璧，怡情解结治其病源！"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_3_acupharm",
+          "name": "抑木扶土 · 针药同调",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h3_good", "rx_a3_good"],
+          "bonusScore": 24,
+          "bonusGold": 32,
+          "rationale": "逍遥痛泻方内调肝脾气血，太冲足三里神门外畅气机安魂，痛泻与失眠一举双平！"
+        },
+        {
+          "id": "syn_3_ys",
+          "name": "形神共养 · 春分实脾",
+          "requiredTracks": ["herbal", "yangsheng"],
+          "requiredOptionIds": ["rx_h3_good", "rx_y3_good"],
+          "bonusScore": 20,
+          "bonusGold": 26,
+          "rationale": "情志病「心病还须心药医」，方药配春分踏青、省酸增甘玫瑰茶，断绝复发之根。"
+        }
+      ],
+      "masterComment": "五行木乘土、仲景「先实脾」与孙思邈「春日省酸增甘」在此案融会贯通。疏肝不忘柔肝白芍，止泻必赖健脾白术。",
+      "relatedKnowledgeIds": ["found_wx_01", "cls_jg_01", "herb_chaihu", "herb_baishao", "herb_baizhu", "acu_lr3", "acu_ht7", "ys_qiyu", "ys_jieqi_chunfen"]
+    },
+    {
+      "id": "case_renshen_ezu",
+      "title": "妊娠三月恶阻 · 护胎止呕安全考辨案",
+      "difficulty": 3,
+      "requiredRank": 3,
+      "patientProfile": {
+        "name": "沈夫人",
+        "gender": "女",
+        "age": 28,
+        "occupation": "绣阁少妇（已怀妊三月）",
+        "solarTerm": "谷雨",
+        "note": "【妊娠特例】停经九十日，用药与施针务必严守安胎禁忌！"
+      },
+      "chiefComplaint": "停经三月余，近十日恶心呕吐频作，闻食气即呕，食入即吐清涎痰水，胸脘痞闷，头晕体倦嗜卧。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "面色微黄倦怠，唇舌淡红，舌苔白腻微滑。",
+          "keyClues": ["倦怠神疲", "苔白腻（脾虚痰饮中阻）"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "频作干呕声，呼吸平稳，口气平淡无酸臭热臭。",
+          "keyClues": ["闻食臭即干呕"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问胎产寒热",
+          "summary": "已确诊受孕三月，无腰酸腹痛及阴道漏红，唯胃脘痞闷不思饮食、吐多恐伤胎元。",
+          "keyClues": ["妊娠三月胎元尚稳", "脾胃虚弱兼冲气挟痰饮上逆"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切寸口脉象",
+          "summary": "双寸口脉往来流利如珠走盘（滑脉），尺脉按之不绝而稍缓弱。",
+          "keyClues": ["尺脉不绝、寸关脉滑缓（典型妊娠脾虚挟饮脉象）"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_4_correct",
+          "name": "妊娠恶阻 · 脾胃虚弱兼痰饮上逆证",
+          "isCorrect": true,
+          "analysis": "孕后血聚养胎，冲脉之气较盛，若素体脾胃虚弱痰饮内停，冲气挟饮上逆犯胃则成恶阻。"
+        },
+        {
+          "id": "syn_4_w1",
+          "name": "霍乱寒湿暴吐暴泻危证",
+          "isCorrect": false,
+          "analysis": "患者并无剧烈水泻转筋，且停经三月滑脉昭然，当辨为妊娠恶阻。"
+        },
+        {
+          "id": "syn_4_w2",
+          "name": "阳明实热腑气不通呕吐证",
+          "isCorrect": false,
+          "analysis": "舌淡苔白腻无壮热燥屎，绝非阳明腑实。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h4_good",
+            "label": "香砂六君子汤意（人参、炒白术、茯苓、姜半夏、炙甘草、生姜）",
+            "sublabel": "健脾和胃，降逆止呕安胎（内经「有故无殒，亦无殒也」）",
+            "score": 68,
+            "feedback": "炉火纯青！炒白术健脾安胎，姜制半夏配生姜相畏减毒和胃止呕（《金匮》干姜人参半夏丸古训），中病即止不伤胎元。"
+          },
+          {
+            "id": "rx_h4_bad",
+            "label": "生附子、制川乌配半夏重剂温攻",
+            "sublabel": "乌附大毒配半夏同煎",
+            "score": -50,
+            "isContraindicated": true,
+            "feedback": "大忌重重！一犯「半蒌贝蔹及攻乌」十八反，二犯附子乌头大毒妊娠绝对禁用红线！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a4_good",
+            "label": "轻刺内关、足三里（毫针轻柔平补平泻，严避禁穴）",
+            "sublabel": "宽胸和胃降逆止呕，安全护胎",
+            "score": 66,
+            "feedback": "精审稳妥！内关配足三里为针灸治疗妊娠恶阻安全第一良方，既平冲逆又护胃气。"
+          },
+          {
+            "id": "rx_a4_bad",
+            "label": "重刺合谷、三阴交、肩井、关元强泻行气",
+            "sublabel": "合谷配三阴交强刺激催气",
+            "score": -55,
+            "isContraindicated": true,
+            "feedback": "严重犯禁！合谷、三阴交、肩井、关元皆为妊娠禁刺堕胎穴，施之恐致滑胎流产！"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t4_good",
+            "label": "轻柔指揉双侧内关、足三里，忌重拿肩井及按压小腹腰骶",
+            "sublabel": "柔和穴位点揉宽胸止呕",
+            "score": 52,
+            "feedback": "谨守法度！避开肩井及腰腹禁区，轻揉内关三里温和止呕。"
+          },
+          {
+            "id": "rx_t4_bad",
+            "label": "重力拿捏双侧肩井穴并深按小腹关元",
+            "sublabel": "强刺激下气通经",
+            "score": -40,
+            "isContraindicated": true,
+            "feedback": "孕妇严禁重拿肩井与按压小腹，极易引发宫缩动胎！"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y4_good",
+            "label": "少食多餐，呷服生姜陈皮竹茹温饮，忌油腻腥气及大量生薏苡仁",
+            "sublabel": "芳香悦脾和胃，谨避滑利伤胎食材",
+            "score": 40,
+            "feedback": "细致入微！生姜号称「呕家圣药」，少食多餐悦脾，且提醒避开滑利伤胎之品。"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_4_safe_combo",
+          "name": "安胎止呕 · 针药双璧",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h4_good", "rx_a4_good"],
+          "bonusScore": 28,
+          "bonusGold": 45,
+          "rationale": "汤药难下之时，先轻刺内关足三里立缓呕逆，继以香砂六君炒白术健脾安胎，既遵《内经》法度又固护母子平安！"
+        }
+      ],
+      "masterComment": "妇人怀妊治病，首重安全红线：针灸必禁合谷、三阴交、昆仑、肩井及小腹诸穴；方药必避乌附巴豆峻烈破血及十八反。内关配足三里、六君炒白术配生姜，诚保胎止呕之圭臬。",
+      "relatedKnowledgeIds": ["herb_baizhu", "herb_banxia", "acu_pc6", "acu_st36", "acu_li4", "acu_sp6", "acu_gb21", "acurx_outu_preg"]
+    },
+    {
+      "id": "case_shaoyang_ganhuo",
+      "title": "寒热往来 · 少阳枢机不利兼胆热犯胃案",
+      "difficulty": 4,
+      "requiredRank": 4,
+      "patientProfile": {
+        "name": "周镖头",
+        "gender": "男",
+        "age": 38,
+        "occupation": "远行镖师",
+        "solarTerm": "秋分"
+      },
+      "chiefComplaint": "塞外押镖感寒失治五日，现一阵恶寒、一阵发热交替发作，右胸胁苦满胀痛，心烦频频干呕，口苦咽干目眩。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "面赤烦躁，双目略眩；舌质偏红，舌苔薄白带微黄。",
+          "keyClues": ["苔白微黄（邪涉半表半里微化热）"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "频作干呕呃逆声，语声尚洪。",
+          "keyClues": ["喜呕胃逆"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问寒热胸胁",
+          "summary": "寒热定时往来如疟状，胸胁胀满苦闷，默默不欲饮食，口中极苦，大便尚通。",
+          "keyClues": ["往来寒热", "胸胁苦满、默默不欲饮食、心烦喜呕（柴胡四大证俱全）"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切寸口脉象",
+          "summary": "双关尺脉端直以长如按琴弦（弦脉）而略数；右季肋下按之饱满微抵抗。",
+          "keyClues": ["脉弦（少阳肝胆主脉）", "胁下苦满"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_5_correct",
+          "name": "伤寒少阳半表半里 · 枢机不利胆热犯胃证",
+          "isCorrect": true,
+          "analysis": "口苦咽干目眩合往来寒热、胸胁苦满、默默不欲饮食、心烦喜呕、脉弦，乃《伤寒论》少阳小柴胡汤铁证。"
+        },
+        {
+          "id": "syn_5_w1",
+          "name": "阳明经证壮热四大症",
+          "isCorrect": false,
+          "analysis": "阳明经证但热不寒、大汗大渴脉洪大，本案寒热往来脉弦，邪仍在少阳半表半里。"
+        },
+        {
+          "id": "syn_5_w2",
+          "name": "太阳风寒表实无汗证",
+          "isCorrect": false,
+          "analysis": "病已五日传至少阳，恶寒发热已由并见转为交替往来，禁再辛温发汗。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h5_good",
+            "label": "小柴胡汤原方和解（柴胡、黄芩、法半夏、人参、炙甘草、生姜、大枣）",
+            "sublabel": "和解少阳，疏利枢机，扶正达邪",
+            "score": 70,
+            "feedback": "经方正法！少阳禁汗禁吐禁下，唯小柴胡汤外透内清、和胃扶正，一剂知二剂已。"
+          },
+          {
+            "id": "rx_h5_bad",
+            "label": "小柴胡汤擅加制附子与生川乌散寒",
+            "sublabel": "半夏与乌附同入一炉",
+            "score": -50,
+            "isContraindicated": true,
+            "feedback": "大犯天条！小柴胡汤内含半夏，混入附子川乌即触犯「半蒌贝蔹及攻乌」十八反剧毒禁忌，且少阳胆火岂容乌附助虐！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a5_good",
+            "label": "针风池、内关、太冲、足三里（泻少阳郁火、和胃降逆）",
+            "sublabel": "疏泄少阳胆经枢机，宽胸止喜呕",
+            "score": 65,
+            "feedback": "配穴精妙！风池太冲疏泄少阳厥阴郁火解口苦目眩，内关足三里平定喜呕不食。"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t5_good",
+            "label": "推搓两胁章门期门 + 点揉内关阳陵泉胆俞疏利枢机",
+            "sublabel": "宽胁利胆，降逆和胃",
+            "score": 55,
+            "feedback": "胁为肝胆之分野，搓胁配合胆俞内关点揉，立缓胸胁苦满。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y5_good",
+            "label": "清淡米饮调护胃气，忌肥腻辛辣酒肉助生胆湿热，戒怒静养",
+            "sublabel": "护胃气清胆火",
+            "score": 38,
+            "feedback": "少阳胆热犯胃最忌肥甘酒酪助湿生热，清淡将息深契经旨。"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_5_master",
+          "name": "和解枢机 · 针药推三法合参",
+          "requiredTracks": ["herbal", "acupuncture", "tuina"],
+          "requiredOptionIds": ["rx_h5_good", "rx_a5_good", "rx_t5_good"],
+          "bonusScore": 32,
+          "bonusGold": 55,
+          "rationale": "小柴胡汤斡旋少阳枢机于内，针刺内关太冲与推搓两胁疏通少阳经络于外，三法合参如拨云见日，「上焦得通，津液得下，胃气因和，身濈然汗出而解」！"
+        },
+        {
+          "id": "syn_5_dual",
+          "name": "少阳针药和解法",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h5_good", "rx_a5_good"],
+          "bonusScore": 24,
+          "bonusGold": 38,
+          "rationale": "柴芩半夏配内关太冲，共奏和解表里、降逆清胆之全功。"
+        }
+      ],
+      "masterComment": "《伤寒论》云：「伤寒中风，有柴胡证，但见一证便是，不必悉具。」少阳在半表半里，汗吐下三法皆禁，唯小柴胡和解一途，更须谨记方中有半夏，绝不可混入乌附犯十八反。",
+      "relatedKnowledgeIds": ["found_bg_01", "cls_sh_01", "herb_chaihu", "herb_banxia", "form_xiaochaihutang", "acu_pc6", "acu_lr3"]
+    }
+  ]
+}

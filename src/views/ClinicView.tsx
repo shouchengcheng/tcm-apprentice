@@ -1,0 +1,516 @@
+import { useState } from 'react';
+import { useGame } from '../context/useGame';
+import { casesById, casesData, tracksById } from '../data';
+import { createConsultationSession, getExamEffectiveCost } from '../engine/consultation';
+import { SKILL_IDS, getGlobalRankMeta, hasSkill } from '../engine/skills';
+import type { ConsultationEvaluation, ConsultationSessionState } from '../types/engine';
+import type { FourExamKey } from '../types/knowledge';
+
+const EXAM_KEYS: FourExamKey[] = ['inspection', 'auscultation', 'inquiry', 'palpation'];
+
+const MODALITY_META = [
+  { key: 'herbal', title: '汤液内服处方（本草方药脉）' },
+  { key: 'acupuncture', title: '经络刺灸配穴（经络针灸脉）' },
+  { key: 'tuina', title: '手法理筋整复（推拿正骨脉）' },
+  { key: 'yangsheng', title: '药食起居将息（食疗养生脉）' },
+] as const;
+
+export function ClinicView() {
+  const { save, submitConsultation, setActiveTab } = useGame();
+
+  const [session, setSession] = useState<ConsultationSessionState | null>(null);
+  const [evaluation, setEvaluation] = useState<ConsultationEvaluation | null>(null);
+
+  const rankMeta = getGlobalRankMeta(save.player.globalRank);
+  const freePulseOwned = hasSkill(save, SKILL_IDS.FREE_PULSE);
+
+  const startCase = (caseId: string) => {
+    setEvaluation(null);
+    setSession(createConsultationSession(save, caseId));
+  };
+
+  const handleRevealExam = (examKey: FourExamKey) => {
+    if (!session || session.submitted) return;
+    if (session.revealedExams.includes(examKey)) return;
+    const cost = getExamEffectiveCost(save, session.caseId, examKey);
+    if (session.apRemaining < cost) return;
+
+    setSession({
+      ...session,
+      apRemaining: session.apRemaining - cost,
+      revealedExams: [...session.revealedExams, examKey],
+    });
+  };
+
+  const handleConfirmSyndrome = () => {
+    if (!session || !session.selectedSyndromeId) return;
+    setSession({
+      ...session,
+      syndromeConfirmed: true,
+    });
+  };
+
+  const handleSelectTreatment = (
+    modKey: 'herbal' | 'acupuncture' | 'tuina' | 'yangsheng',
+    optionId: string
+  ) => {
+    if (!session || session.submitted) return;
+    setSession((prev) => {
+      if (!prev) return prev;
+      const current = prev.selectedTreatments[modKey];
+      return {
+        ...prev,
+        selectedTreatments: {
+          ...prev.selectedTreatments,
+          [modKey]: current === optionId ? undefined : optionId,
+        },
+      };
+    });
+  };
+
+  const handleSubmitRx = () => {
+    if (!session) return;
+    const committed: ConsultationSessionState = { ...session, submitted: true };
+    setSession(committed);
+    const result = submitConsultation(committed);
+    setEvaluation(result);
+  };
+
+  // Case List Selection View
+  if (!session) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
+        <section className="folio-panel" aria-labelledby="clinic-hall-heading">
+          <div className="section-header" style={{ marginBottom: '0.65rem' }}>
+            <div>
+              <h1 id="clinic-hall-heading" className="section-title" style={{ fontSize: '1.45rem' }}>
+                悬壶坐堂问诊室
+              </h1>
+              <p className="section-subtitle">
+                四诊合参审病机，单科可愈疾，兼修诸脉更可触发「针药并用 · 内外合治」协同赏金
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+              <span className="tag tag-cinnabar">每案初始行动点：{rankMeta.maxAp} AP</span>
+              {freePulseOwned && <span className="tag tag-sage">叔和切脉诀：切诊 0 AP</span>}
+            </div>
+          </div>
+
+          <div className="grid-2" style={{ marginTop: '0.85rem' }}>
+            {casesData.cases.map((c) => {
+              const rankLocked = save.player.globalRank < c.requiredRank;
+              const reqRankTitle = getGlobalRankMeta(c.requiredRank).title;
+              const solved = (save.mastery[c.id]?.correct ?? 0) > 0;
+
+              return (
+                <div
+                  key={c.id}
+                  className={`track-card ${rankLocked ? 'locked' : ''}`}
+                >
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <span className="tag tag-indigo">
+                        难度 {'★'.repeat(c.difficulty)} · {c.patientProfile.solarTerm}
+                      </span>
+                      {solved ? (
+                        <span className="tag tag-sage">已治愈立卷</span>
+                      ) : rankLocked ? (
+                        <span className="tag tag-amber">需「{reqRankTitle}」医阶</span>
+                      ) : (
+                        <span className="tag tag-cinnabar">候诊中</span>
+                      )}
+                    </div>
+
+                    <h2 style={{ fontSize: '1.12rem' }}>{c.title}</h2>
+                    <div style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>
+                      患者：{c.patientProfile.name}（{c.patientProfile.gender}，{c.patientProfile.age}岁，
+                      {c.patientProfile.occupation}）
+                    </div>
+                    {c.patientProfile.note && (
+                      <div style={{ fontSize: '0.8rem', color: 'var(--danger)', fontWeight: 600 }}>
+                        {c.patientProfile.note}
+                      </div>
+                    )}
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>
+                      主诉：「{c.chiefComplaint}」
+                    </p>
+                  </div>
+
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.35rem' }}>
+                    <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      支持协同：{c.synergyRules.map((s) => s.name).join(' / ')}
+                    </span>
+                    <button
+                      id={`btn-start-case-${c.id}`}
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      disabled={rankLocked}
+                      onClick={() => startCase(c.id)}
+                    >
+                      升堂接诊
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  // Active Consultation Desk
+  const activeCase = casesById[session.caseId];
+  const unlockedModalityDefs = MODALITY_META.filter(
+    (m) => save.tracks[m.key].unlocked && (activeCase.modalities[m.key]?.length ?? 0) > 0
+  );
+  const selectedModalityCount = Object.values(session.selectedTreatments).filter(Boolean).length;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+      {/* Case Header Bar */}
+      <section className="folio-panel folio-panel-classic">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+              <span className="tag tag-cinnabar">坐堂诊案</span>
+              <span className="tag">
+                {activeCase.patientProfile.name} · {activeCase.patientProfile.gender} ·{' '}
+                {activeCase.patientProfile.age}岁 · {activeCase.patientProfile.solarTerm}
+              </span>
+            </div>
+            <h1 style={{ fontSize: '1.35rem', marginTop: '0.4rem' }}>{activeCase.title}</h1>
+            <p style={{ marginTop: '0.3rem', color: 'var(--text-secondary)' }}>
+              <strong>主诉：</strong>
+              {activeCase.chiefComplaint}
+            </p>
+            {activeCase.patientProfile.note && (
+              <p style={{ marginTop: '0.25rem', color: 'var(--danger)', fontWeight: 600, fontSize: '0.88rem' }}>
+                {activeCase.patientProfile.note}
+              </p>
+            )}
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.55rem', alignItems: 'center' }}>
+            <span className="stat-chip stat-chip-rank">
+              剩余问诊行动点：<strong>{session.apRemaining} / {session.apMax} AP</strong>
+            </span>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                setSession(null);
+                setEvaluation(null);
+              }}
+            >
+              返回候诊名册
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Step 1: Four Examinations */}
+      <section className="folio-panel" aria-labelledby="four-exams-heading">
+        <div className="section-header">
+          <div>
+            <h2 id="four-exams-heading" className="section-title">
+              第一步 · 望闻问切四诊采集
+            </h2>
+            <p className="section-subtitle">
+              消耗行动点（AP）探查四诊实据；习得「叔和切脉诀」可 0 AP 免费诊脉
+            </p>
+          </div>
+        </div>
+
+        <div className="grid-2">
+          {EXAM_KEYS.map((ek) => {
+            const detail = activeCase.fourExams[ek];
+            const revealed = session.revealedExams.includes(ek);
+            const cost = getExamEffectiveCost(save, activeCase.id, ek);
+
+            return (
+              <div key={ek} className="role-slot" style={{ justifyContent: 'space-between', gap: '0.6rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1rem' }}>
+                    {detail.label}
+                  </strong>
+                  {revealed ? (
+                    <span className="tag tag-sage">已探明</span>
+                  ) : (
+                    <button
+                      id={`btn-exam-${ek}`}
+                      type="button"
+                      className="btn btn-sm btn-indigo"
+                      disabled={session.apRemaining < cost || session.submitted}
+                      onClick={() => handleRevealExam(ek)}
+                    >
+                      施行诊察 ({cost === 0 ? '免费 0 AP' : `-${cost} AP`})
+                    </button>
+                  )}
+                </div>
+
+                {revealed ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                    <p style={{ fontSize: '0.9rem' }}>{detail.summary}</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                      {detail.keyClues.map((clue) => (
+                        <span key={clue} className="tag tag-amber">
+                          {clue}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                    尚未诊察此项线索……
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Step 2: Syndrome Differentiation */}
+      <section className="folio-panel" aria-labelledby="syndrome-diff-heading">
+        <div className="section-header">
+          <div>
+            <h2 id="syndrome-diff-heading" className="section-title">
+              第二步 · 审证求机（先议病机，后议方药）
+            </h2>
+            <p className="section-subtitle">
+              请综合四诊线索锁定核心证型，定证后展开多模态施治处方笺
+            </p>
+          </div>
+          {session.syndromeConfirmed && <span className="tag tag-sage">证型已立</span>}
+        </div>
+
+        <div className="option-list">
+          {activeCase.syndromeOptions.map((syn) => {
+            const isSelected = session.selectedSyndromeId === syn.id;
+            let stateCls = isSelected ? 'selected' : '';
+            if (evaluation) {
+              if (syn.isCorrect) stateCls = 'correct';
+              else if (isSelected) stateCls = 'wrong';
+            }
+
+            return (
+              <button
+                key={syn.id}
+                type="button"
+                className={`option-btn ${stateCls}`}
+                disabled={session.syndromeConfirmed}
+                onClick={() =>
+                  setSession({ ...session, selectedSyndromeId: syn.id })
+                }
+              >
+                <span className="tag">{isSelected ? '●' : '○'}</span>
+                <span>{syn.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {!session.syndromeConfirmed && (
+          <div style={{ marginTop: '0.85rem' }}>
+            <button
+              id="btn-confirm-syndrome"
+              type="button"
+              className="btn btn-primary"
+              disabled={!session.selectedSyndromeId || session.revealedExams.length === 0}
+              onClick={handleConfirmSyndrome}
+            >
+              落锤定证，展开施治处方笺
+            </button>
+            {session.revealedExams.length === 0 && (
+              <span style={{ marginLeft: '0.75rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                请至少采集 1 项四诊实据后再行定证
+              </span>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Step 3: Dynamic Multi-Modality Treatment */}
+      {session.syndromeConfirmed && (
+        <section className="folio-panel" aria-labelledby="treatment-stage-heading">
+          <div className="section-header">
+            <div>
+              <h2 id="treatment-stage-heading" className="section-title">
+                第三步 · 多科协同施治处方笺
+              </h2>
+              <p className="section-subtitle">
+                任选一门已修专科即可独立施治过关；若兼选多门契合治法，将激发高阶多科协同加成！
+              </p>
+            </div>
+            <button
+              type="button"
+              className="btn btn-sm btn-ghost"
+              onClick={() => setActiveTab('tracks')}
+            >
+              去分科馆开启更多专业 →
+            </button>
+          </div>
+
+          {unlockedModalityDefs.length === 0 ? (
+            <div className="callout-box callout-amber" style={{ marginBottom: '1rem' }}>
+              你当前处于<strong>纯通识筑基期</strong>（尚未开启方药/针灸/推拿/养生专科）。只要上方四诊采集 ≥ 3 项且<strong>辨证准确</strong>，即可凭通识辨证功底结案领赏；开启专科后将在此处解锁丰富处方手段！
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+              {unlockedModalityDefs.map((mod) => {
+                const options = activeCase.modalities[mod.key] ?? [];
+                const pickedId = session.selectedTreatments[mod.key];
+                return (
+                  <div key={mod.key} className="prescription-paper">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.04rem' }}>
+                        【{tracksById[mod.key].sealChar}】{mod.title}
+                      </strong>
+                      <span className="tag">可单选或不施此法</span>
+                    </div>
+
+                    <div className="option-list">
+                      {options.map((opt) => {
+                        const isPicked = pickedId === opt.id;
+                        let cls = isPicked ? 'selected' : '';
+                        if (evaluation && isPicked) {
+                          cls = opt.score > 0 && !opt.isContraindicated ? 'correct' : 'wrong';
+                        }
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            className={`option-btn ${cls}`}
+                            disabled={session.submitted}
+                            onClick={() => handleSelectTreatment(mod.key, opt.id)}
+                          >
+                            <span className="tag">{isPicked ? '已选' : '备选'}</span>
+                            <div>
+                              <div style={{ fontWeight: 600 }}>{opt.label}</div>
+                              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                                {opt.sublabel}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {!session.submitted && (
+            <div style={{ marginTop: '1rem', display: 'flex', justifyContent: 'flex-end' }}>
+              <button
+                id="btn-submit-consultation"
+                type="button"
+                className="btn btn-primary"
+                disabled={unlockedModalityDefs.length > 0 && selectedModalityCount === 0}
+                onClick={handleSubmitRx}
+              >
+                朱批签发医案处方
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Step 4: Clinical Evaluation & Master Commentary */}
+      {evaluation && (
+        <section className="folio-panel folio-panel-classic" aria-labelledby="case-eval-heading">
+          <div
+            className={`callout-box ${
+              evaluation.passed ? 'callout-success' : 'callout-danger'
+            }`}
+            style={{ marginBottom: '1rem' }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+              <h2 id="case-eval-heading" style={{ fontSize: '1.3rem' }}>
+                医案评级：【{evaluation.grade} 级】{evaluation.gradeTitle}
+              </h2>
+              <span className="tag tag-cinnabar">综合疗效分：{evaluation.totalScore}</span>
+            </div>
+            <p style={{ marginTop: '0.45rem', fontSize: '0.92rem' }}>
+              <strong>辨证评议：</strong>
+              {evaluation.syndromeFeedback}
+            </p>
+          </div>
+
+          {evaluation.triggeredSynergies.length > 0 && (
+            <div className="callout-box callout-amber" style={{ marginBottom: '1rem' }}>
+              <strong style={{ fontFamily: 'var(--font-serif)', fontSize: '1.05rem' }}>
+                ★ 触发多专业临床协同妙法：
+              </strong>
+              {evaluation.triggeredSynergies.map((syn) => (
+                <div key={syn.name} style={{ marginTop: '0.4rem' }}>
+                  <span className="tag tag-cinnabar" style={{ marginRight: '0.45rem' }}>
+                    {syn.name} (+{syn.bonusGold} 铜钱)
+                  </span>
+                  <span>{syn.rationale}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {evaluation.modalityFeedbacks.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginBottom: '1rem' }}>
+              {evaluation.modalityFeedbacks.map((mf) => (
+                <div
+                  key={mf.track}
+                  className={`callout-box ${mf.isContraindicated || mf.score < 0 ? 'callout-danger' : ''}`}
+                >
+                  <strong>【{tracksById[mf.track].name}】{mf.optionLabel}：</strong>
+                  <p style={{ marginTop: '0.2rem', fontSize: '0.88rem' }}>{mf.feedback}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="callout-box" style={{ marginBottom: '1rem' }}>
+            <strong style={{ fontFamily: 'var(--font-serif)' }}>【太医馆复盘按语】</strong>
+            <p style={{ marginTop: '0.25rem' }}>{activeCase.masterComment}</p>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+              <span className="stat-chip stat-chip-rank">
+                总医阶 <strong>+{evaluation.rewards.globalExpGained} EXP</strong>
+              </span>
+              <span className="stat-chip stat-chip-gold">
+                诊金 <strong>+{evaluation.rewards.goldGained} 铜钱</strong>
+              </span>
+              {Object.entries(evaluation.rewards.trackExpGained).map(([tid, val]) => (
+                <span key={tid} className="stat-chip">
+                  {tracksById[tid as keyof typeof tracksById].name} <strong>+{val} EXP</strong>
+                </span>
+              ))}
+            </div>
+
+            <button
+              id="btn-back-to-clinic-list"
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                setSession(null);
+                setEvaluation(null);
+              }}
+            >
+              归档医案，继续接诊
+            </button>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,428 @@
+{
+  "herbs": [
+    {
+      "id": "herb_mahuang",
+      "chapterId": "herbal_bencao_1",
+      "name": "麻黄",
+      "pinyin": "Má Huáng",
+      "category": "发散风寒药",
+      "nature": "温",
+      "flavors": ["辛", "微苦"],
+      "meridians": ["肺", "膀胱"],
+      "efficacy": "发汗解表，宣肺平喘，利水消肿",
+      "indications": "风寒感冒表实无汗，咳喘实证，风水浮肿",
+      "dosage": "2～10g（发汗生用，止咳平喘炙用）",
+      "caution": "发汗力强，表虚自汗、阴虚盗汗及虚喘者忌用。",
+      "quiz": {
+        "stem": "素有「发汗解表第一要药」之称，兼能宣肺平喘、利水消肿（治风水浮肿）的中药是？",
+        "options": ["桂枝", "麻黄", "防风", "紫苏叶"],
+        "answerIndex": 1,
+        "explanation": "麻黄辛温宣散，入肺与膀胱经，擅长开宣肺气、透毛窍而发汗解表，并能平喘、通调水道消风水肿。"
+      }
+    },
+    {
+      "id": "herb_guizhi",
+      "chapterId": "herbal_bencao_1",
+      "name": "桂枝",
+      "pinyin": "Guì Zhī",
+      "category": "发散风寒药",
+      "nature": "温",
+      "flavors": ["辛", "甘"],
+      "meridians": ["心", "肺", "膀胱"],
+      "efficacy": "发汗解肌，温通经脉，助阳化气，平冲降逆",
+      "indications": "风寒感冒（表实无汗配麻黄，表虚有汗配白芍），寒凝血滞诸痛，痰饮蓄水，心悸奔豚",
+      "dosage": "3～10g",
+      "caution": "温热病及阴虚阳盛、血热妄行、孕妇月经过多者慎用。",
+      "quiz": {
+        "stem": "既能外散风寒解肌发表（无论有汗无汗皆宜），又能温通经脉、助阳化气的中药是？",
+        "options": ["肉桂", "桂枝", "荆芥", "羌活"],
+        "answerIndex": 1,
+        "explanation": "桂枝辛甘温煦，外能解肌调和营卫（表虚配白芍，表实配麻黄），内能温经通脉、助膀胱与心肾阳气化水饮。"
+      }
+    },
+    {
+      "id": "herb_gegen",
+      "chapterId": "herbal_bencao_1",
+      "name": "葛根",
+      "pinyin": "Gé Gēn",
+      "category": "发散风热药",
+      "nature": "凉",
+      "flavors": ["甘", "辛"],
+      "meridians": ["脾", "胃", "肺"],
+      "efficacy": "解肌退热，透疹，生津止渴，升阳止泻，通经活络",
+      "indications": "外感表证发热恶寒、项背强痛，麻疹不透，热病口渴消渴，脾虚泄泻",
+      "dosage": "10～15g（退热生津生用，止泻煨用）",
+      "quiz": {
+        "stem": "外感表证兼见「项背强几几」（颈项后背拘紧酸痛），首选擅长鼓舞胃气上行、舒筋解肌的药物是？",
+        "options": ["升麻", "柴胡", "葛根", "薄荷"],
+        "answerIndex": 2,
+        "explanation": "葛根善入阳明经，升发清阳、输津液以濡润筋脉，是治疗外感或内伤项背强痛的专药（如桂枝加葛根汤）。"
+      }
+    },
+    {
+      "id": "herb_chaihu",
+      "chapterId": "herbal_bencao_1",
+      "name": "柴胡",
+      "pinyin": "Chái Hú",
+      "category": "发散风热药",
+      "nature": "微寒",
+      "flavors": ["辛", "苦"],
+      "meridians": ["肝", "胆", "肺"],
+      "efficacy": "疏散退热，疏肝解郁，升举阳气",
+      "indications": "少阳证寒热往来，肝郁气滞胸胁胀痛、月经不调，气虚下陷脱肛子宫脱垂",
+      "dosage": "3～10g",
+      "caution": "柴胡性升散，肝阳上亢、肝风内动及阴虚火旺气机上逆者忌用（防「柴胡劫肝阴」）。",
+      "quiz": {
+        "stem": "善解少阳半表半里之邪而退往来寒热，又能疏肝解郁、升举清阳的药物是？",
+        "options": ["柴胡", "黄芩", "青皮", "香附"],
+        "answerIndex": 0,
+        "explanation": "柴胡入肝胆经，配黄芩和解少阳治寒热往来，配香附白芍疏肝解郁，配黄芪升麻升提中气。"
+      }
+    },
+    {
+      "id": "herb_shigao",
+      "chapterId": "herbal_bencao_1",
+      "name": "石膏",
+      "pinyin": "Shí Gāo",
+      "category": "清热泻火药",
+      "nature": "大寒",
+      "flavors": ["甘", "辛"],
+      "meridians": ["肺", "胃"],
+      "efficacy": "生用清热泻火、除烦止渴；煅用敛疮生肌、收湿止血",
+      "indications": "温热病气分实热（壮热、烦渴、汗出、脉洪大），肺热喘咳，胃火牙痛头痛",
+      "dosage": "15～60g（生石膏宜打碎先煎）",
+      "quiz": {
+        "stem": "治疗温病气分大热（大热、大汗、大渴、脉洪大），生用能清透肺胃实火而不苦燥伤津的要药是？",
+        "options": ["知母", "栀子", "生石膏", "大黄"],
+        "answerIndex": 2,
+        "explanation": "生石膏辛甘大寒，辛能解肌透热，甘寒清胃泻肺生津，为清泻气分实热第一要药（白虎汤君药），且须先煎。"
+      }
+    },
+    {
+      "id": "herb_huanglian",
+      "chapterId": "herbal_bencao_1",
+      "name": "黄连",
+      "pinyin": "Huáng Lián",
+      "category": "清热燥湿药",
+      "nature": "寒",
+      "flavors": ["苦"],
+      "meridians": ["心", "脾", "胃", "肝", "胆", "大肠"],
+      "efficacy": "清热燥湿，泻火解毒",
+      "indications": "中焦湿热痞满呕吐泻痢（治痢要药），心火亢盛心烦不寐，胃火呕吐消谷善饥，痈肿疔毒",
+      "dosage": "2～5g",
+      "quiz": {
+        "stem": "大苦大寒，尤长于清中焦脾胃大肠湿热及心经实火，被誉为「治湿热泻痢之要药」的是？",
+        "options": ["黄芩", "黄连", "黄柏", "龙胆草"],
+        "answerIndex": 1,
+        "explanation": "三黄之中，黄芩偏清上焦肺火，黄连偏清心火与中焦脾胃大肠湿热（善止呕治痢），黄柏偏泻下焦相火湿热。"
+      }
+    },
+    {
+      "id": "herb_renshen",
+      "chapterId": "herbal_bencao_1",
+      "name": "人参",
+      "pinyin": "Rén Shēn",
+      "category": "补气药",
+      "nature": "微温",
+      "flavors": ["甘", "微苦"],
+      "meridians": ["脾", "肺", "心", "肾"],
+      "efficacy": "大补元气，复脉固脱，补脾益肺，生津养血，安神益智",
+      "indications": "体虚欲脱、肢冷脉微，脾虚食少，肺虚喘咳，津伤口渴，心神不安",
+      "dosage": "3～9g（挽救虚脱可用 15～30g 另煎兑服）",
+      "incompatibilities": [
+        {
+          "type": "十八反",
+          "targetHerbIds": [],
+          "targetNames": ["藜芦"],
+          "warning": "十八反：诸参辛芍叛藜芦（人参与藜芦相反）。"
+        },
+        {
+          "type": "十九畏",
+          "targetHerbIds": [],
+          "targetNames": ["五灵脂"],
+          "warning": "十九畏：人参最怕五灵脂，不宜无故同用。"
+        }
+      ],
+      "quiz": {
+        "stem": "能「大补元气、复脉固脱」，为拯危救脱第一要药，且忌与藜芦、五灵脂同用的是？",
+        "options": ["黄芪", "党参", "人参", "西洋参"],
+        "answerIndex": 2,
+        "explanation": "人参甘温大补元气，气虚欲脱、脉微欲绝非人参不能救急（独参汤）；党参力缓不能代人参救脱。"
+      }
+    },
+    {
+      "id": "herb_baizhu",
+      "chapterId": "herbal_bencao_1",
+      "name": "白术",
+      "pinyin": "Bái Zhú",
+      "category": "补气药",
+      "nature": "温",
+      "flavors": ["苦", "甘"],
+      "meridians": ["脾", "胃"],
+      "efficacy": "健脾益气，燥湿利水，止汗，安胎",
+      "indications": "脾虚食少便溏、痰饮水肿，表虚自汗，脾虚胎动不安",
+      "dosage": "6～12g（燥湿利水生用，补气健脾止泻安胎炒用）",
+      "quiz": {
+        "stem": "既能补气健脾燥湿（被前人誉作「补气健脾第一要药」），又能固表止汗、健脾安胎的药物是？",
+        "options": ["苍术", "白术", "山药", "扁豆"],
+        "answerIndex": 1,
+        "explanation": "白术甘温补脾气、苦温燥脾湿，兼具止汗、安胎之功；苍术偏于燥湿发汗而无补气安胎之力。"
+      }
+    },
+    {
+      "id": "herb_fuling",
+      "chapterId": "herbal_bencao_1",
+      "name": "茯苓",
+      "pinyin": "Fú Líng",
+      "category": "利水渗湿药",
+      "nature": "平",
+      "flavors": ["甘", "淡"],
+      "meridians": ["心", "肺", "脾", "肾"],
+      "efficacy": "利水渗湿，健脾，宁心",
+      "indications": "寒热虚实诸般水肿，痰饮目眩心悸，脾虚泄泻，心脾不足惊悸失眠",
+      "dosage": "10～15g",
+      "quiz": {
+        "stem": "性平味甘淡，「利水而不伤正，补脾而不滞腻」，寒热虚实水湿痰饮皆宜且能宁心安神的药物是？",
+        "options": ["泽泻", "猪苓", "茯苓", "薏苡仁"],
+        "answerIndex": 2,
+        "explanation": "茯苓甘补淡渗性平，入心脾肾经，集利水渗湿、健脾止泻、宁心安神三功于一体。"
+      }
+    },
+    {
+      "id": "herb_gancao",
+      "chapterId": "herbal_bencao_1",
+      "name": "甘草",
+      "pinyin": "Gān Cǎo",
+      "category": "补气药",
+      "nature": "平",
+      "flavors": ["甘"],
+      "meridians": ["心", "肺", "脾", "胃"],
+      "efficacy": "补脾益气，清热解毒，祛痰止咳，缓急止痛，调和诸药",
+      "indications": "心气虚心动悸脉结代，脾胃虚弱，脘腹四肢挛急疼痛，痈疽疮毒，调和药性",
+      "dosage": "2～10g（清热解毒生用，补中缓急蜜炙用）",
+      "incompatibilities": [
+        {
+          "type": "十八反",
+          "targetHerbIds": ["herb_gansui"],
+          "targetNames": ["甘遂", "京大戟", "海藻", "芫花"],
+          "warning": "十八反警示：「藻戟遂芫俱战草」——甘草与甘遂、大戟、海藻、芫花相反，严禁冒然同方！"
+        }
+      ],
+      "quiz": {
+        "stem": "被尊为「国老」，既能调和诸药、缓急止痛（配白芍成芍药甘草汤），又在「十八反」中反甘遂、大戟、海藻、芫花的是？",
+        "options": ["大枣", "饴糖", "甘草", "蜂蜜"],
+        "answerIndex": 2,
+        "explanation": "甘草通行十二经调和百药，蜜炙补气缓急，生用清热解毒，但在十八反歌诀中「藻戟遂芫俱战草」。"
+      }
+    },
+    {
+      "id": "herb_fuzi",
+      "chapterId": "herbal_taboo_2",
+      "name": "附子",
+      "pinyin": "Fù Zǐ",
+      "category": "温里药",
+      "nature": "大热（有毒）",
+      "flavors": ["辛", "甘"],
+      "meridians": ["心", "肾", "脾"],
+      "efficacy": "回阳救逆，补火助阳，散寒止痛",
+      "indications": "亡阳虚脱四肢厥逆脉微欲绝，肾阳不足畏寒阳痿水肿，脾阳虚冷痛泄泻，寒湿痹痛",
+      "dosage": "3～15g（必须先煎 30～60 分钟至口尝无麻辣感）",
+      "caution": "有毒，孕妇禁用；入汤剂必须先煎减毒。",
+      "incompatibilities": [
+        {
+          "type": "十八反",
+          "targetHerbIds": ["herb_banxia"],
+          "targetNames": ["半夏", "瓜蒌", "贝母", "白蔹", "白及"],
+          "warning": "十八反警示：「半蒌贝蔹及攻乌」——附子（川乌子根）与半夏、瓜蒌、贝母、白蔹、白及同属十八反禁忌！"
+        }
+      ],
+      "quiz": {
+        "stem": "被尊为「回阳救逆第一品药」，入汤剂须久煎去麻，且依十八反严禁与半夏、贝母、瓜蒌同用的是？",
+        "options": ["干姜", "肉桂", "附子", "吴茱萸"],
+        "answerIndex": 2,
+        "explanation": "附子为川乌子根，辛甘大热走而不守，上助心阳、中温脾阳、下补肾阳；与乌头同受「半蒌贝蔹及攻乌」约束。"
+      }
+    },
+    {
+      "id": "herb_ganjiang",
+      "chapterId": "herbal_taboo_2",
+      "name": "干姜",
+      "pinyin": "Gān Jiāng",
+      "category": "温里药",
+      "nature": "热",
+      "flavors": ["辛"],
+      "meridians": ["脾", "胃", "肾", "心", "肺"],
+      "efficacy": "温中散寒，回阳通脉，温肺化饮",
+      "indications": "脾胃寒证脘腹冷痛呕吐泄泻，亡阳证（配附子），寒饮喘咳形寒背冷痰多清稀",
+      "dosage": "3～10g",
+      "quiz": {
+        "stem": "古谚云「附子无干姜不热」，既守中温脾胃之阳，又配附子回阳救逆、配细辛五味子温肺化饮的药物是？",
+        "options": ["生姜", "干姜", "炮姜", "高良姜"],
+        "answerIndex": 1,
+        "explanation": "生姜偏走表发汗止呕，干姜重在守中温脾阳、助附子回阳并温肺化寒饮，炮姜偏温经止血。"
+      }
+    },
+    {
+      "id": "herb_banxia",
+      "chapterId": "herbal_taboo_2",
+      "name": "半夏",
+      "pinyin": "Bàn Xià",
+      "category": "化痰止咳平喘药",
+      "nature": "温（有毒）",
+      "flavors": ["辛"],
+      "meridians": ["脾", "胃", "肺"],
+      "efficacy": "燥湿化痰，降逆止呕，消痞散结；外用消肿止痛",
+      "indications": "湿痰寒痰咳喘，胃气上逆呕吐，心下痞满梅核气，瘿瘤痰核",
+      "dosage": "3～9g（一般用姜制、清制或法制炮制品）",
+      "incompatibilities": [
+        {
+          "type": "十八反",
+          "targetHerbIds": ["herb_fuzi", "herb_wutou"],
+          "targetNames": ["川乌", "草乌", "附子"],
+          "warning": "十八反警示：「半蒌贝蔹及攻乌」——半夏严禁与乌头类（川乌、草乌、附子）同方配伍！"
+        }
+      ],
+      "quiz": {
+        "stem": "既为燥湿化痰、降逆止呕之要药（生姜相畏制其毒），又在十八反中严禁配伍川乌、草乌、附子的是？",
+        "options": ["陈皮", "天南星", "半夏", "竹茹"],
+        "answerIndex": 2,
+        "explanation": "半夏善治湿痰呕逆痞满，生半夏畏生姜（生姜能减半夏毒），而反乌头附子（「半蒌贝蔹及攻乌」）。"
+      }
+    },
+    {
+      "id": "herb_wutou",
+      "chapterId": "herbal_taboo_2",
+      "name": "制川乌",
+      "pinyin": "Zhì Chuān Wū",
+      "category": "祛风湿散寒药",
+      "nature": "热（大毒）",
+      "flavors": ["辛", "苦"],
+      "meridians": ["心", "肝", "肾", "脾"],
+      "efficacy": "祛风除湿，温经止痛",
+      "indications": "风寒湿痹历节剧痛，心腹冷痛，寒疝作痛",
+      "dosage": "1.5～3g（必须先煎久煎）",
+      "incompatibilities": [
+        {
+          "type": "十八反",
+          "targetHerbIds": ["herb_banxia"],
+          "targetNames": ["半夏", "瓜蒌", "贝母", "白蔹", "白及"],
+          "warning": "十八反警示：「半蒌贝蔹及攻乌」——川乌大毒，严禁与半夏、瓜蒌、贝母、白蔹、白及同用！"
+        },
+        {
+          "type": "十九畏",
+          "targetHerbIds": [],
+          "targetNames": ["犀角"],
+          "warning": "十九畏：川乌草乌不顺犀。"
+        }
+      ],
+      "quiz": {
+        "stem": "下列哪组药物配伍触犯了中医「十八反」安全红线？",
+        "options": [
+          "半夏 配 生姜",
+          "制川乌 配 法半夏",
+          "麻黄 配 桂枝",
+          "附子 配 干姜"
+        ],
+        "answerIndex": 1,
+        "explanation": "半夏配生姜属相畏相杀减毒经典药对（小半夏汤）；制川乌配法半夏则触犯「半蒌贝蔹及攻乌」十八反禁忌！"
+      }
+    },
+    {
+      "id": "herb_gansui",
+      "chapterId": "herbal_taboo_2",
+      "name": "甘遂",
+      "pinyin": "Gān Suì",
+      "category": "峻下逐水药",
+      "nature": "寒（有毒）",
+      "flavors": ["苦"],
+      "meridians": ["肺", "肾", "大肠"],
+      "efficacy": "泻水逐饮，消肿散结",
+      "indications": "水肿胀满，胸腹积水悬饮（十枣汤），痰迷癫痫，二便不通",
+      "dosage": "0.5～1.5g（醋制减毒，多入丸散服）",
+      "incompatibilities": [
+        {
+          "type": "十八反",
+          "targetHerbIds": ["herb_gancao"],
+          "targetNames": ["甘草"],
+          "warning": "十八反警示：「藻戟遂芫俱战草」——甘遂与甘草相反，同用易增剧烈毒性！"
+        }
+      ],
+      "quiz": {
+        "stem": "峻下逐水药「甘遂」醋制可减毒，在十八反歌诀「藻戟遂芫俱战草」中，严禁与下列哪味药常规同用？",
+        "options": ["大枣", "甘草", "茯苓", "白术"],
+        "answerIndex": 1,
+        "explanation": "十枣汤以甘遂、大戟、芫花配大枣顾护胃气，但绝不可误配甘草，因甘遂反甘草！"
+      }
+    },
+    {
+      "id": "herb_baishao",
+      "chapterId": "herbal_taboo_2",
+      "name": "白芍",
+      "pinyin": "Bái Sháo",
+      "category": "补血药",
+      "nature": "微寒",
+      "flavors": ["苦", "酸"],
+      "meridians": ["肝", "脾"],
+      "efficacy": "养血调经，敛阴止汗，柔肝止痛，平抑肝阳",
+      "indications": "肝血亏虚月经不调，表虚自汗盗汗，肝脾不和胸胁脘腹挛痛，肝阳上亢头痛眩晕",
+      "dosage": "6～15g",
+      "incompatibilities": [
+        {
+          "type": "十八反",
+          "targetHerbIds": [],
+          "targetNames": ["藜芦"],
+          "warning": "十八反：诸参辛芍叛藜芦（白芍反藜芦）。"
+        }
+      ],
+      "quiz": {
+        "stem": "酸苦微寒入肝脾，在桂枝汤中配桂枝「一散一收、调和营卫」，配甘草「酸甘化阴、柔肝缓急止痛」的是？",
+        "options": ["赤芍", "白芍", "当归", "熟地黄"],
+        "answerIndex": 1,
+        "explanation": "白芍酸寒敛阴养血柔肝，桂枝汤中臣以白芍敛阴和营；赤芍则偏于清热凉血散瘀。"
+      }
+    },
+    {
+      "id": "herb_danggui",
+      "chapterId": "herbal_taboo_2",
+      "name": "当归",
+      "pinyin": "Dāng Guī",
+      "category": "补血药",
+      "nature": "温",
+      "flavors": ["甘", "辛"],
+      "meridians": ["肝", "心", "脾"],
+      "efficacy": "补血活血，调经止痛，润肠通便",
+      "indications": "血虚诸证，月经不调痛经闭经，虚寒腹痛瘀血作痛，血虚肠燥便秘",
+      "dosage": "6～12g（当归身偏补血，当归尾偏破血，全当归和血）",
+      "quiz": {
+        "stem": "既能补血又能活血，被誉为「妇科调经第一要药」「血中圣药」，兼能润肠通便治血虚便秘的是？",
+        "options": ["阿胶", "川芎", "当归", "何首乌"],
+        "answerIndex": 2,
+        "explanation": "当归甘温质润补血润肠，辛温行散活血止痛，补中有动、行中有补，诚血中之气药、妇科要药。"
+      }
+    },
+    {
+      "id": "herb_wuweizi",
+      "chapterId": "herbal_taboo_2",
+      "name": "五味子",
+      "pinyin": "Wǔ Wèi Zǐ",
+      "category": "收涩药",
+      "nature": "温",
+      "flavors": ["酸", "甘"],
+      "meridians": ["肺", "心", "肾"],
+      "efficacy": "收敛固涩，益气生津，补肾宁心",
+      "indications": "久咳虚喘，津伤口渴消渴，自汗盗汗，遗精滑精久泻，心悸失眠",
+      "dosage": "2～6g",
+      "quiz": {
+        "stem": "皮肉甘酸、核中辛苦、皆有咸味故名「五味子」，在生脉散中配人参、麦冬以敛肺止汗生津，其性味归经特点是？",
+        "options": [
+          "上敛肺气，下滋肾阴，内生津安神",
+          "峻下热结，荡涤肠胃",
+          "发汗解表，透疹止痒",
+          "破血逐瘀，消癥通经"
+        ],
+        "answerIndex": 0,
+        "explanation": "五味子酸甘温，上能敛肺止咳止汗，下能滋肾涩精止泻，内能生津止渴、宁心安神。"
+      }
+    }
+  ]
+}

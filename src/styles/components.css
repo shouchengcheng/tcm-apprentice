@@ -1,0 +1,439 @@
+/* Folio Panels & Woodblock Borders */
+.folio-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-paper);
+  padding: 1.35rem;
+  position: relative;
+}
+
+.folio-panel-classic {
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 3px var(--bg-surface), inset 0 0 0 4px var(--border-hairline),
+    var(--shadow-paper);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section-title {
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.section-subtitle {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  margin-top: 0.2rem;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.1rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.52rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-surface-muted);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: var(--text-on-seal);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--cinnabar-hover);
+  border-color: var(--cinnabar-hover);
+}
+
+.btn-indigo {
+  background: var(--indigo-ink);
+  border-color: var(--indigo-ink);
+  color: var(--text-on-seal);
+}
+
+.btn-indigo:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-sm {
+  padding: 0.34rem 0.7rem;
+  font-size: 0.82rem;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border-hairline);
+  color: var(--text-secondary);
+}
+
+/* Tags & Pills */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.52rem;
+  border-radius: var(--radius-xs);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--bg-surface-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+}
+
+.tag-cinnabar {
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar);
+  border-color: transparent;
+}
+
+.tag-sage {
+  background: var(--sage-soft);
+  color: var(--sage-herb);
+  border-color: transparent;
+}
+
+.tag-indigo {
+  background: var(--indigo-soft);
+  color: var(--indigo-ink);
+  border-color: transparent;
+}
+
+.tag-amber {
+  background: var(--amber-soft);
+  color: var(--amber-gold);
+  border-color: transparent;
+}
+
+.tag-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: transparent;
+}
+
+/* Progress Bars */
+.exp-bar-track {
+  width: 100%;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-surface-muted);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.exp-bar-fill {
+  height: 100%;
+  background: var(--cinnabar);
+  border-radius: 999px;
+  transition: width var(--transition-med);
+}
+
+.exp-bar-fill-sage {
+  background: var(--sage-herb);
+}
+
+.exp-bar-fill-indigo {
+  background: var(--indigo-ink);
+}
+
+/* Track & Chapter Cards */
+.track-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.track-card:hover {
+  border-color: var(--border-strong);
+}
+
+.track-card.locked {
+  background: var(--bg-canvas-subtle);
+}
+
+.chapter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+/* Modal & Sandbox Overlay */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* Quiz & Interactive Options */
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 0.82rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-elevated);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-surface-muted);
+}
+
+.option-btn.selected {
+  border-color: var(--indigo-ink);
+  background: var(--indigo-soft);
+}
+
+.option-btn.correct {
+  border-color: var(--sage-herb);
+  background: var(--sage-soft);
+}
+
+.option-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.option-btn.eliminated {
+  opacity: 0.36;
+  text-decoration: line-through;
+}
+
+/* Matching Matrix */
+.matching-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.match-card {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-elevated);
+  text-align: left;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.match-card.active {
+  border-color: var(--cinnabar);
+  background: var(--cinnabar-soft);
+}
+
+.match-card.matched {
+  border-color: var(--sage-herb);
+  background: var(--sage-soft);
+  opacity: 0.78;
+}
+
+/* Prescription Paper & Herb Drawer */
+.prescription-paper {
+  padding: 1.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas-subtle);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.role-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 0.65rem;
+}
+
+.role-slot {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  min-height: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.role-slot.active-role {
+  border-color: var(--cinnabar);
+}
+
+.herb-drawer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.herb-tile {
+  padding: 0.45rem 0.78rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-elevated);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.herb-tile.picked {
+  border-color: var(--cinnabar);
+  background: var(--cinnabar-soft);
+  color: var(--cinnabar);
+}
+
+/* Callout / Feedback Box */
+.callout-box {
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.callout-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--text-primary);
+}
+
+.callout-success {
+  background: var(--sage-soft);
+  border-color: var(--sage-herb);
+}
+
+.callout-amber {
+  background: var(--amber-soft);
+  border-color: var(--amber-gold);
+}
+
+/* Toast Notification */
+.toast-banner {
+  position: fixed;
+  bottom: 1.35rem;
+  right: 1.35rem;
+  z-index: 80;
+  max-width: 360px;
+  padding: 0.78rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Textarea for Archive Import/Export */
+.code-textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas-subtle);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+@media (max-width: 640px) {
+  .matching-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-sheet {
+    padding: 1.1rem;
+  }
+}

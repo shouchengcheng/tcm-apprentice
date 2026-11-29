@@ -1,0 +1,293 @@
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { evaluateConsultationSession } from '../engine/consultation';
+import {
+  buildChapterPracticeSession,
+  buildMorningCheckInSession,
+  buildSrsReviewSession,
+} from '../engine/miniGames';
+import {
+  buyShopSkill,
+  settleRewards,
+  unlockChapterByGold,
+  unlockTrackBranch,
+} from '../engine/progression';
+import {
+  applyCheckInStamp,
+  getDueReviewEntries,
+  hasCheckedInToday,
+  recordMasteryAttempt,
+} from '../engine/srs';
+import { parseImportedSave } from '../storage/archiveCodec';
+import { getTodayDateStr } from '../storage/dateUtils';
+import {
+  loadSaveFromStorage,
+  loadThemeFromStorage,
+  persistSaveToStorage,
+  persistThemeToStorage,
+  resetSaveInStorage,
+  type ThemeMode,
+} from '../storage/saveManager';
+import type {
+  ConsultationEvaluation,
+  ConsultationSessionState,
+  PracticeSessionConfig,
+  RewardSummary,
+} from '../types/engine';
+import type { MiniGameMode } from '../types/knowledge';
+import type { SaveDataV2, TrackId } from '../types/save';
+import { GameContext, type GameContextValue, type NavTabKey } from './useGame';
+
+export function GameProvider({ children }: { children: ReactNode }) {
+  const [save, setSave] = useState<SaveDataV2>(() => loadSaveFromStorage());
+  const [theme, setTheme] = useState<ThemeMode>(() => loadThemeFromStorage());
+  const [activeTab, setActiveTab] = useState<NavTabKey>('home');
+  const [selectedTrackTab, setSelectedTrackTab] = useState<TrackId>('foundation');
+  const [activePractice, setActivePractice] = useState<PracticeSessionConfig | null>(null);
+  const [practiceSessionNonce, setPracticeSessionNonce] = useState(0);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const todayStr = getTodayDateStr();
+
+  useEffect(() => {
+    persistThemeToStorage(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    persistSaveToStorage(save);
+  }, [save]);
+
+  const notify = useCallback((msg: string) => {
+    setToast(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 3600);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'xuan' ? 'night' : 'xuan'));
+  }, []);
+
+  const dueReviewCount = useMemo(
+    () => getDueReviewEntries(save, todayStr).length,
+    [save, todayStr]
+  );
+
+  const checkedInToday = useMemo(
+    () => hasCheckedInToday(save, todayStr),
+    [save, todayStr]
+  );
+
+  const startMorningCheckIn = useCallback(() => {
+    const session = buildMorningCheckInSession(save, todayStr);
+    setPracticeSessionNonce((n) => n + 1);
+    setActivePractice(session);
+  }, [save, todayStr]);
+
+  const startSrsReview = useCallback(() => {
+    const session = buildSrsReviewSession(save, todayStr);
+    if (!session) {
+      notify('今日错题与待复习队列已全部肃清！');
+      return;
+    }
+    setPracticeSessionNonce((n) => n + 1);
+    setActivePractice(session);
+  }, [save, todayStr, notify]);
+
+  const startChapterPractice = useCallback(
+    (chapterId: string, mode?: MiniGameMode) => {
+      const session = buildChapterPracticeSession(chapterId, mode);
+      if (!session || session.challenges.length === 0) {
+        notify('该篇章暂未配置对应题型。');
+        return;
+      }
+      setPracticeSessionNonce((n) => n + 1);
+      setActivePractice(session);
+    },
+    [notify]
+  );
+
+  const closePractice = useCallback(() => {
+    setActivePractice(null);
+  }, []);
+
+  const recordSingleAttempt = useCallback(
+    (knowledgeIds: string[], track: TrackId, isCorrect: boolean) => {
+      setSave((prev) => recordMasteryAttempt(prev, knowledgeIds, track, isCorrect, todayStr));
+    },
+    [todayStr]
+  );
+
+  const completePracticeSession = useCallback(
+    (params: {
+      session: PracticeSessionConfig;
+      correctCount: number;
+      totalCount: number;
+      maxCombo: number;
+      tracksTouched: TrackId[];
+    }): RewardSummary => {
+      const { session, correctCount, totalCount, maxCombo, tracksTouched } = params;
+      const accuracy = totalCount > 0 ? correctCount / totalCount : 0;
+
+      let workingSave = save;
+      let checkInBonusGold = 0;
+      let checkInBonusExp = 0;
+
+      if (session.sessionType === 'morning_checkin') {
+        const stamped = applyCheckInStamp(workingSave, todayStr);
+        workingSave = stamped.nextSave;
+        if (stamped.isNewToday) {
+          checkInBonusGold = 25 + Math.min(35, workingSave.player.streakDays * 5);
+          checkInBonusExp = 25;
+        }
+      }
+
+      const baseGlobalExp =
+        Math.max(10, correctCount * 14 + (totalCount - correctCount) * 4) + checkInBonusExp;
+      const baseGold =
+        Math.max(6, correctCount * 9 + (accuracy >= 0.8 ? 12 : 0)) + checkInBonusGold;
+
+      const baseTrackExp: Partial<Record<TrackId, number>> = {};
+      const uniqueTracks = Array.from(new Set([session.track, ...tracksTouched]));
+      for (const t of uniqueTracks) {
+        baseTrackExp[t] = Math.max(12, correctCount * 16 + 6);
+      }
+
+      const settled = settleRewards(workingSave, {
+        baseGlobalExp,
+        baseTrackExp,
+        baseGold,
+        accuracy,
+        maxCombo,
+      });
+
+      setSave(settled.nextSave);
+      return settled.summary;
+    },
+    [save, todayStr]
+  );
+
+  const unlockTrack = useCallback(
+    (trackId: TrackId): boolean => {
+      const res = unlockTrackBranch(save, trackId);
+      notify(res.message);
+      if (res.ok) {
+        setSave(res.nextSave);
+        setSelectedTrackTab(trackId);
+      }
+      return res.ok;
+    },
+    [save, notify]
+  );
+
+  const unlockChapter = useCallback(
+    (chapterId: string): boolean => {
+      const res = unlockChapterByGold(save, chapterId);
+      notify(res.message);
+      if (res.ok) {
+        setSave(res.nextSave);
+      }
+      return res.ok;
+    },
+    [save, notify]
+  );
+
+  const purchaseSkill = useCallback(
+    (skillId: string): boolean => {
+      const res = buyShopSkill(save, skillId);
+      notify(res.message);
+      if (res.ok) {
+        setSave(res.nextSave);
+      }
+      return res.ok;
+    },
+    [save, notify]
+  );
+
+  const submitConsultation = useCallback(
+    (session: ConsultationSessionState): ConsultationEvaluation => {
+      const { nextSave, evaluation } = evaluateConsultationSession(save, session, todayStr);
+      setSave(nextSave);
+      return evaluation;
+    },
+    [save, todayStr]
+  );
+
+  const importSaveText = useCallback(
+    (rawText: string) => {
+      const validated = parseImportedSave(rawText);
+      setSave(validated);
+      notify('度牒存档核验无误，已成功恢复修习进度！');
+    },
+    [notify]
+  );
+
+  const resetAllProgress = useCallback(() => {
+    const fresh = resetSaveInStorage();
+    setSave(fresh);
+    setSelectedTrackTab('foundation');
+    setActiveTab('home');
+    notify('已重置本地度牒，回归初入杏林药童之身。');
+  }, [notify]);
+
+  const value = useMemo<GameContextValue>(
+    () => ({
+      save,
+      todayStr,
+      theme,
+      toggleTheme,
+      activeTab,
+      setActiveTab,
+      selectedTrackTab,
+      setSelectedTrackTab,
+      dueReviewCount,
+      checkedInToday,
+      activePractice,
+      practiceSessionNonce,
+      startMorningCheckIn,
+      startSrsReview,
+      startChapterPractice,
+      closePractice,
+      recordSingleAttempt,
+      completePracticeSession,
+      unlockTrack,
+      unlockChapter,
+      purchaseSkill,
+      submitConsultation,
+      importSaveText,
+      resetAllProgress,
+      toast,
+      notify,
+    }),
+    [
+      save,
+      todayStr,
+      theme,
+      toggleTheme,
+      activeTab,
+      selectedTrackTab,
+      dueReviewCount,
+      checkedInToday,
+      activePractice,
+      practiceSessionNonce,
+      startMorningCheckIn,
+      startSrsReview,
+      startChapterPractice,
+      closePractice,
+      recordSingleAttempt,
+      completePracticeSession,
+      unlockTrack,
+      unlockChapter,
+      purchaseSkill,
+      submitConsultation,
+      importSaveText,
+      resetAllProgress,
+      toast,
+      notify,
+    ]
+  );
+
+  return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
+}

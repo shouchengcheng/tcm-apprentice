@@ -1,0 +1,60 @@
+{
+  "prescriptions": [
+    {
+      "id": "acurx_fenghan",
+      "chapterId": "acu_rx_3",
+      "name": "风寒束表感冒针灸处方",
+      "syndrome": "风寒表实证",
+      "patientCasePrompt": "青年男子淋雨受凉，恶寒重发热轻，无汗头痛，鼻塞流清涕，项背拘紧酸楚，脉浮紧（非妊娠）。请拟定祛风散寒解表主配穴及刺灸法。",
+      "isPregnantCase": false,
+      "mainPointIds": ["acu_lu7", "acu_li4", "acu_gb20"],
+      "auxPointIds": ["acu_gv14"],
+      "distractorPointIds": ["acu_cv8", "acu_ht7"],
+      "recommendedTechnique": "毫针泻法",
+      "songMnemonic": "外感风寒头项强，列缺合谷原络彰，风池大椎祛风散，浅刺疾泻汗微茫。",
+      "explanation": "列缺（肺络）配合谷（大肠原）属原络相配宣肺解表，风池疏散风寒利头项，大椎振奋诸阳散表寒；属表实证宜用毫针泻法（神阙禁针不可误选）。"
+    },
+    {
+      "id": "acurx_weitong",
+      "chapterId": "acu_rx_3",
+      "name": "脾胃虚寒胃痛针灸处方",
+      "syndrome": "脾胃虚寒证",
+      "patientCasePrompt": "患者胃脘隐痛绵绵，喜温喜按，空腹痛甚得食则缓，泛吐清水，神疲手足不温，舌淡脉细弱。请拟温中健脾和胃方案。",
+      "isPregnantCase": false,
+      "mainPointIds": ["acu_st36", "acu_pc6"],
+      "auxPointIds": ["acu_sp6"],
+      "distractorPointIds": ["acu_cv8", "acu_bl60"],
+      "recommendedTechnique": "温灸/艾灸法",
+      "songMnemonic": "肚腹三里留，心胸内关谋，脾寒添三阴，温灸暖中州。",
+      "explanation": "足三里（胃下合穴）温中健脾，内关（通阴维脉）宽胸和胃止呕，佐三阴交温运太阴脾气；因属中焦虚寒，最宜施温针灸或艾灸补法（切勿误刺神阙禁针穴）。"
+    },
+    {
+      "id": "acurx_shimian",
+      "chapterId": "acu_rx_3",
+      "name": "肝郁化火心神不宁不寐方",
+      "syndrome": "心肝火旺 · 神魂不安",
+      "patientCasePrompt": "中年账房先生连日烦劳恼怒，入睡困难多梦易醒，急躁易怒，胸胁胀闷，目赤口苦，脉弦数。请拟宁心安神、疏肝泻火配穴。",
+      "isPregnantCase": false,
+      "mainPointIds": ["acu_ht7", "acu_pc6"],
+      "auxPointIds": ["acu_lr3"],
+      "distractorPointIds": ["acu_cv8", "acu_lu9"],
+      "recommendedTechnique": "平补平泻",
+      "songMnemonic": "不寐首取心神门，内关宁神定惊魂，太冲疏肝平郁火，调神导气睡安稳。",
+      "explanation": "神门（心原穴）配内关（心包络穴）宁心安神，配太冲（肝原穴）疏肝清火安魂，标本兼顾。"
+    },
+    {
+      "id": "acurx_outu_preg",
+      "chapterId": "acu_rx_3",
+      "name": "妊娠恶阻（胃虚气逆）安全保胎止呕方",
+      "syndrome": "妊娠胃气上逆（孕妇特例）",
+      "patientCasePrompt": "【高危警示：患者已怀胎三月】恶心呕吐频作，食入即吐，脘闷纳呆，头晕体倦，脉滑缓。请务必避开一切妊娠禁刺穴，拟定安全调胃止呕处方！",
+      "isPregnantCase": true,
+      "mainPointIds": ["acu_pc6", "acu_st36"],
+      "auxPointIds": [],
+      "distractorPointIds": ["acu_li4", "acu_sp6", "acu_gb21", "acu_cv4"],
+      "recommendedTechnique": "平补平泻",
+      "songMnemonic": "妇人怀妊恶阻频，内关三里最安神，合谷三阴肩关忌，毫芒不慎损胎元！",
+      "explanation": "妊娠恶阻首选内关宽胸和胃降逆、足三里健脾和胃，手法宜轻柔平补平泻；严禁触碰合谷、三阴交、肩井、关元等堕胎禁穴！"
+    }
+  ]
+}

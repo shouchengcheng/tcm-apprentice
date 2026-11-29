@@ -1,6 +1,7 @@
 import { chaptersById, curriculumData, skillsById } from '../data';
 import type { RewardSummary } from '../types/engine';
 import { ALL_TRACK_IDS, type SaveDataV2, type TrackId } from '../types/save';
+import { applyGoldSoftCap } from './governance';
 import {
   SKILL_IDS,
   checkChapterUnlockEligibility,
@@ -89,10 +90,11 @@ export function settleRewards(
 
   const totalMultiplier = (1 + classicsBonus) * comboFactor;
   const globalExpGained = Math.max(1, Math.round(rawInput.baseGlobalExp * totalMultiplier));
-  const goldGained = Math.max(
+  const rawGoldGained = Math.max(
     1,
     Math.round(rawInput.baseGold * (1 + classicsBonus) * masterGoldMultiplier)
   );
+  const { effectiveGain: goldGained } = applyGoldSoftCap(save.player.gold, rawGoldGained);
 
   const nextGlobalExp = save.player.globalExp + globalExpGained;
   const nextRank = computeGlobalRankFromExp(nextGlobalExp);

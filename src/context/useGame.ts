@@ -9,7 +9,7 @@ import type {
   RewardSummary,
 } from '../types/engine';
 import type { AuditTicketDef, MiniGameMode } from '../types/knowledge';
-import type { FacilityId, SaveDataV3, TrackId } from '../types/save';
+import type { ConsumablesState, FacilityId, SaveDataV3, TrackId } from '../types/save';
 
 export type NavTabKey =
   | 'home'
@@ -67,6 +67,10 @@ export interface GameContextValue {
   shareModalOpen: boolean;
   openShareModal: () => void;
   closeShareModal: () => void;
+  performCharity: (tier: 'standard' | 'grand') => boolean;
+  purchaseConsumable: (itemKey: keyof ConsumablesState) => boolean;
+  payDeposit: (costGold: number, label: string) => boolean;
+  submitRevivalExam: (correctCount: number, totalCount: number) => boolean;
 }
 
 export const GameContext = createContext<GameContextValue | null>(null);

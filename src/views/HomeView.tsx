@@ -6,6 +6,11 @@ import {
   knowledgeCatalogById,
   tracksById,
 } from '../data';
+import {
+  getCharityCost,
+  getClinicUpkeepRate,
+  getMeritPlaque,
+} from '../engine/governance';
 import { computeClinicYieldReport } from '../engine/idleClinic';
 import { getTrackNextLevelExp } from '../engine/progression';
 import {
@@ -32,6 +37,7 @@ export function HomeView() {
     upgradeFacility,
     upgradeMainClinicHall,
     openShareModal,
+    performCharity,
   } = useGame();
 
   const rankMeta = getGlobalRankMeta(save.player.globalRank);
@@ -39,6 +45,10 @@ export function HomeView() {
   const classicsBonus = getClassicsBonusRate(save);
   const divisionOpen = isDivisionGateOpen(save);
   const clinicReport = computeClinicYieldReport(save, todayStr);
+  const upkeepPct = Math.round(getClinicUpkeepRate(save.clinic.level) * 100);
+  const meritPlaque = getMeritPlaque(save.governance.meritPoints);
+  const standardCharityCost = getCharityCost(save.player.globalRank, 'standard');
+  const grandCharityCost = getCharityCost(save.player.globalRank, 'grand');
 
   const expProgressPct = nextRank
     ? Math.min(
@@ -233,7 +243,7 @@ export function HomeView() {
               杏林医馆经营 · 科室放置账房（Lv.{clinicReport.clinicLevel}）
             </h2>
             <p className="section-subtitle">
-              基于本地时间戳自动累积离线诊金；各科室产出直接绑定对应教材熟练度（荒废复习将触发抓错药折损事件）
+              基于本地时间戳累积离线诊金（结算扣除 {upkeepPct}% 饮片工钱折耗；铜钱满 2000 触发济贫义捐防通胀）
             </p>
           </div>
 
@@ -260,6 +270,56 @@ export function HomeView() {
                 扩建正堂 ({clinicReport.clinicUpgradeCost} 铜钱)
               </button>
             )}
+          </div>
+        </div>
+
+        {/* Reputation, Probation Warning & Charity Clinic Gold Sink */}
+        <div
+          className={`callout-box ${
+            save.governance.probationWarning || save.governance.reputation <= 40
+              ? 'callout-danger'
+              : 'callout-amber'
+          }`}
+          style={{
+            marginBottom: '0.95rem',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '0.75rem',
+          }}
+        >
+          <div style={{ flex: '1 1 280px' }}>
+            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <strong>悬壶声誉：{save.governance.reputation} / 100</strong>
+              <span className="tag tag-sage">济世匾额：{meritPlaque.title}（功德 {save.governance.meritPoints}）</span>
+              {save.governance.probationWarning && (
+                <span className="tag tag-danger">考绩留察警告：再犯误治或荒疏将降级</span>
+              )}
+            </div>
+            <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '0.3rem', marginBottom: 0 }}>
+              临床重大误治（妊娠禁刺/十八反/审方漏毒）将扣声誉与历练，声誉归零触发「太医署封馆整顿（Game Over）」。日常施药义诊可修补声誉并累积济世功德（纯荣誉匾额，绝不替代辨证）。
+            </p>
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+            <button
+              id="btn-charity-standard"
+              type="button"
+              className="btn btn-sm"
+              disabled={save.player.gold < standardCharityCost}
+              onClick={() => performCharity('standard')}
+            >
+              日常义诊 +15声誉 ({standardCharityCost}铜钱)
+            </button>
+            <button
+              id="btn-charity-grand"
+              type="button"
+              className="btn btn-sm btn-indigo"
+              disabled={save.player.gold < grandCharityCost}
+              onClick={() => performCharity('grand')}
+            >
+              大医施粥 +40声誉/功德 ({grandCharityCost}铜钱)
+            </button>
           </div>
         </div>
 

@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { evaluateConsultationSession } from '../engine/consultation';
 import {
+  buyConsumableItem,
+  chargeActivityDeposit,
+  completeRevivalExam,
+  evaluateAcademicNeglectDemotion,
+  performCharityClinic,
+} from '../engine/governance';
+import {
   accrueIdleClinicGold,
   claimClinicPendingGold,
   upgradeClinicHall,
@@ -48,7 +55,7 @@ import type {
   RewardSummary,
 } from '../types/engine';
 import type { AuditTicketDef, MiniGameMode } from '../types/knowledge';
-import type { FacilityId, SaveDataV3, TrackId } from '../types/save';
+import type { ConsumablesState, FacilityId, SaveDataV3, TrackId } from '../types/save';
 import {
   GameContext,
   type ArchiveSubTab,
@@ -59,8 +66,10 @@ import {
 export function GameProvider({ children }: { children: ReactNode }) {
   const [save, setSave] = useState<SaveDataV3>(() => {
     const loaded = loadSaveFromStorage();
-    const { nextSave } = accrueIdleClinicGold(loaded, Date.now(), getTodayDateStr());
-    return nextSave;
+    const today = getTodayDateStr();
+    const { nextSave: accrued } = accrueIdleClinicGold(loaded, Date.now(), today);
+    const { nextSave: evaluated } = evaluateAcademicNeglectDemotion(accrued, today);
+    return evaluated;
   });
   const [theme, setTheme] = useState<ThemeMode>(() => loadThemeFromStorage());
   const [activeTab, setActiveTab] = useState<NavTabKey>('home');
@@ -347,6 +356,54 @@ export function GameProvider({ children }: { children: ReactNode }) {
     notify('已重置本地度牒，回归初入杏林药童之身。');
   }, [notify]);
 
+  const performCharity = useCallback(
+    (tier: 'standard' | 'grand'): boolean => {
+      const res = performCharityClinic(save, tier);
+      notify(res.message);
+      if (res.ok) {
+        setSave(res.nextSave);
+      }
+      return res.ok;
+    },
+    [save, notify]
+  );
+
+  const purchaseConsumable = useCallback(
+    (itemKey: keyof ConsumablesState): boolean => {
+      const res = buyConsumableItem(save, itemKey);
+      notify(res.message);
+      if (res.ok) {
+        setSave(res.nextSave);
+      }
+      return res.ok;
+    },
+    [save, notify]
+  );
+
+  const payDeposit = useCallback(
+    (costGold: number, label: string): boolean => {
+      const res = chargeActivityDeposit(save, costGold, label);
+      if (res.message) notify(res.message);
+      if (res.ok && costGold > 0) {
+        setSave(res.nextSave);
+      }
+      return res.ok;
+    },
+    [save, notify]
+  );
+
+  const submitRevivalExam = useCallback(
+    (correctCount: number, totalCount: number): boolean => {
+      const res = completeRevivalExam(save, correctCount, totalCount);
+      notify(res.message);
+      if (res.passed) {
+        setSave(res.nextSave);
+      }
+      return res.passed;
+    },
+    [save, notify]
+  );
+
   const value = useMemo<GameContextValue>(
     () => ({
       save,
@@ -385,6 +442,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       shareModalOpen,
       openShareModal,
       closeShareModal,
+      performCharity,
+      purchaseConsumable,
+      payDeposit,
+      submitRevivalExam,
     }),
     [
       save,
@@ -420,6 +481,10 @@ export function GameProvider({ children }: { children: ReactNode }) {
       shareModalOpen,
       openShareModal,
       closeShareModal,
+      performCharity,
+      purchaseConsumable,
+      payDeposit,
+      submitRevivalExam,
     ]
   );
 

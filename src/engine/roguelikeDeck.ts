@@ -7,6 +7,7 @@ import type {
   RogueTabooCombo,
 } from '../types/knowledge';
 import type { SaveDataV3, TrackId } from '../types/save';
+import { applyClinicalConsequence } from './governance';
 import { deterministicShuffle } from './miniGames';
 import { settleRewards } from './progression';
 import { SKILL_IDS, hasSkill } from './skills';
@@ -559,11 +560,23 @@ export function settleRoguelikeExpedition(
     acupuncture: workingSave.tracks.acupuncture.unlocked ? acuShare : 0,
   };
 
-  return settleRewards(workingSave, {
+  const { nextSave: rewardedSave, summary } = settleRewards(workingSave, {
     baseGlobalExp,
     baseTrackExp,
     baseGold,
     accuracy: won ? 1 : clearedNodes / expedition.nodes.length,
     maxCombo: expedition.synergiesTriggeredCount + 1,
   });
+
+  const tabooPenaltyRep = expedition.tabooMistakesCount * 10;
+  const repDelta = tabooPenaltyRep > 0 ? -tabooPenaltyRep : won ? 8 : 0;
+  const { nextSave } = applyClinicalConsequence(rewardedSave, {
+    reputationDelta: repDelta,
+    goldFine: expedition.tabooMistakesCount * 15,
+    expPenalty: expedition.tabooMistakesCount >= 2 ? 20 : 0,
+    todayStr,
+    clearProbationOnGoodPerformance: won && expedition.tabooMistakesCount === 0,
+  });
+
+  return { nextSave, summary };
 }

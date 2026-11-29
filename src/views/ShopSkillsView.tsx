@@ -1,5 +1,6 @@
 import { useGame } from '../context/useGame';
 import { curriculumData, tracksById } from '../data';
+import { CONSUMABLE_CATALOG } from '../engine/governance';
 import {
   checkSkillPurchaseEligibility,
   getEffectiveTrackUnlockCost,
@@ -7,13 +8,14 @@ import {
   hasSkill,
   isDivisionGateOpen,
 } from '../engine/skills';
-import { ALL_TRACK_IDS } from '../types/save';
+import { ALL_TRACK_IDS, type ConsumablesState } from '../types/save';
 
 export function ShopSkillsView() {
-  const { save, purchaseSkill, unlockTrack } = useGame();
+  const { save, purchaseSkill, purchaseConsumable, unlockTrack } = useGame();
   const divisionOpen = isDivisionGateOpen(save);
 
   const lockedTracks = ALL_TRACK_IDS.filter((id) => !save.tracks[id].unlocked);
+  const consumableKeys: (keyof ConsumablesState)[] = ['hintScroll', 'demotionShield'];
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -78,6 +80,62 @@ export function ShopSkillsView() {
                         : eligibility.reason}
                   </button>
                 </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Repeatable Consumable Pouches (Gold Sink · Info Hint & Demotion Buffer) */}
+      <section className="folio-panel" aria-labelledby="shop-consumables-heading">
+        <div className="section-header">
+          <div>
+            <h2 id="shop-consumables-heading" className="section-title">
+              行医锦囊 · 单次消耗补给（防通胀日常耗材）
+            </h2>
+            <p className="section-subtitle">
+              仅提供提示或考绩降级缓冲，绝不代判对错；可随时消耗铜钱补购
+            </p>
+          </div>
+        </div>
+
+        <div className="grid-2">
+          {consumableKeys.map((ckey) => {
+            const meta = CONSUMABLE_CATALOG[ckey];
+            const held = save.governance.consumables[ckey];
+            const isFull = held >= meta.maxStack;
+            const canBuy = !isFull && save.player.gold >= meta.costGold;
+
+            return (
+              <div key={ckey} className="track-card">
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                    <span className="tag tag-amber">
+                      现持 {held} / {meta.maxStack} 枚
+                    </span>
+                    <span className="tag tag-cinnabar">{meta.costGold} 铜钱</span>
+                  </div>
+                  <h3 style={{ fontSize: '1.08rem' }}>{meta.name}</h3>
+                  <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                    {meta.description}
+                  </p>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    {meta.usageHint}
+                  </p>
+                </div>
+                <button
+                  id={`btn-buy-consumable-${ckey}`}
+                  type="button"
+                  className={`btn btn-sm ${canBuy ? 'btn-primary' : ''}`}
+                  disabled={!canBuy}
+                  onClick={() => purchaseConsumable(ckey)}
+                >
+                  {isFull
+                    ? '已达携带上限'
+                    : save.player.gold < meta.costGold
+                      ? `铜钱不足 (${meta.costGold})`
+                      : `补购 1 枚 (${meta.costGold} 铜钱)`}
+                </button>
               </div>
             );
           })}

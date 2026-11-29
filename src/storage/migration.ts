@@ -4,6 +4,7 @@ import {
   type ClinicState,
   type FacilityId,
   type FacilityState,
+  type GovernanceState,
   type MasteryRecord,
   type SaveDataV3,
   type TrackId,
@@ -29,6 +30,22 @@ export function createInitialClinicState(): ClinicState {
       apprentice: { level: 0, linkedTrack: 'yangsheng' },
     },
     pendingGold: 0,
+  };
+}
+
+export function createInitialGovernanceState(): GovernanceState {
+  return {
+    reputation: 100,
+    meritPoints: 0,
+    isSuspended: false,
+    suspensionCount: 0,
+    probationWarning: false,
+    probationStartedDate: '',
+    demotionCount: 0,
+    consumables: {
+      hintScroll: 0,
+      demotionShield: 0,
+    },
   };
 }
 
@@ -59,6 +76,7 @@ export function createInitialSaveData(nowMs: number = Date.now()): SaveDataV3 {
       unlockedChapters: ['foundation_basic_1'],
     },
     mastery: {},
+    governance: createInitialGovernanceState(),
   };
 }
 
@@ -210,6 +228,30 @@ export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now())
     mastery[itemId] = { track, correct, wrong, score, nextReview };
   }
 
+  // 7. Governance (reputation, meritPoints, suspension, probation/demotion, consumables; defaults seamlessly for legacy saves)
+  const rawGov = (obj.governance && typeof obj.governance === 'object'
+    ? obj.governance
+    : {}) as Record<string, unknown>;
+  const rawCons = (rawGov.consumables && typeof rawGov.consumables === 'object'
+    ? rawGov.consumables
+    : {}) as Record<string, unknown>;
+
+  const reputation =
+    typeof rawGov.reputation === 'number' && Number.isFinite(rawGov.reputation)
+      ? Math.min(100, Math.max(0, Math.round(rawGov.reputation)))
+      : 100;
+  const meritPoints = clampNonNegInt(rawGov.meritPoints, 0);
+  const isSuspended = Boolean(rawGov.isSuspended);
+  const suspensionCount = clampNonNegInt(rawGov.suspensionCount, 0);
+  const probationWarning = Boolean(rawGov.probationWarning);
+  const probationStartedDate =
+    rawGov.probationStartedDate === '' || isValidDateStr(rawGov.probationStartedDate)
+      ? rawGov.probationStartedDate
+      : '';
+  const demotionCount = clampNonNegInt(rawGov.demotionCount, 0);
+  const hintScroll = Math.min(5, clampNonNegInt(rawCons.hintScroll, 0));
+  const demotionShield = Math.min(2, clampNonNegInt(rawCons.demotionShield, 0));
+
   return {
     version: CURRENT_SAVE_VERSION,
     meta: {
@@ -233,5 +275,18 @@ export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now())
       unlockedChapters,
     },
     mastery,
+    governance: {
+      reputation,
+      meritPoints,
+      isSuspended,
+      suspensionCount,
+      probationWarning,
+      probationStartedDate,
+      demotionCount,
+      consumables: {
+        hintScroll,
+        demotionShield,
+      },
+    },
   };
 }

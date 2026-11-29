@@ -11,6 +11,7 @@ import { PracticeModal } from './views/PracticeModal';
 import { RoguelikeView } from './views/RoguelikeView';
 import { SaveManageModal } from './views/SaveManageModal';
 import { ShopSkillsView } from './views/ShopSkillsView';
+import { SuspensionOverlay } from './views/SuspensionOverlay';
 import { TracksView } from './views/TracksView';
 
 function AppShell() {
@@ -111,6 +112,26 @@ function AppShell() {
                 <span>铜钱</span>
                 <strong>{save.player.gold}</strong>
               </span>
+              <span
+                className="stat-chip"
+                title="悬壶声誉（归零将触发太医署封馆整顿）"
+                style={{
+                  color:
+                    save.governance.reputation <= 30
+                      ? 'var(--danger)'
+                      : save.governance.reputation <= 60
+                        ? 'var(--amber-gold)'
+                        : undefined,
+                }}
+              >
+                <span>声誉</span>
+                <strong>{save.governance.reputation}</strong>
+              </span>
+              {save.governance.probationWarning && (
+                <span className="tag tag-danger" title="考绩留察警告：请及时温习，再犯重大误治将触发降级">
+                  留察
+                </span>
+              )}
               <span className="stat-chip" title="连续晨课打卡天数">
                 <span>连签</span>
                 <strong>{save.player.streakDays}日</strong>
@@ -233,6 +254,9 @@ function AppShell() {
 
       {/* Daily Wisdom Share & Peer WeChat Exchange Modal */}
       <DailyShareModal open={shareModalOpen} onClose={closeShareModal} />
+
+      {/* Clinic Suspension (Game Over) & 5-Question Revival Exam Overlay */}
+      <SuspensionOverlay />
 
       {/* Toast Feedback */}
       {toast && (

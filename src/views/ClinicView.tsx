@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useGame } from '../context/useGame';
 import { casesById, casesData, tracksById } from '../data';
 import { createConsultationSession, getExamEffectiveCost } from '../engine/consultation';
+import { getConsultationDepositCost } from '../engine/governance';
 import { SKILL_IDS, getGlobalRankMeta, hasSkill } from '../engine/skills';
 import type { ConsultationEvaluation, ConsultationSessionState } from '../types/engine';
 import type { FourExamKey } from '../types/knowledge';
@@ -16,7 +17,7 @@ const MODALITY_META = [
 ] as const;
 
 export function ClinicView() {
-  const { save, submitConsultation, setActiveTab } = useGame();
+  const { save, submitConsultation, setActiveTab, payDeposit } = useGame();
 
   const [session, setSession] = useState<ConsultationSessionState | null>(null);
   const [evaluation, setEvaluation] = useState<ConsultationEvaluation | null>(null);
@@ -25,6 +26,11 @@ export function ClinicView() {
   const freePulseOwned = hasSkill(save, SKILL_IDS.FREE_PULSE);
 
   const startCase = (caseId: string) => {
+    const c = casesById[caseId];
+    const deposit = c ? getConsultationDepositCost(c.difficulty) : 0;
+    if (deposit > 0 && !payDeposit(deposit, `坐堂会诊「${c.title}」`)) {
+      return;
+    }
     setEvaluation(null);
     setSession(createConsultationSession(save, caseId));
   };
@@ -147,7 +153,9 @@ export function ClinicView() {
                       disabled={rankLocked}
                       onClick={() => startCase(c.id)}
                     >
-                      升堂接诊
+                      {getConsultationDepositCost(c.difficulty) > 0
+                        ? `升堂接诊 (${getConsultationDepositCost(c.difficulty)}铜钱药资)`
+                        : '升堂接诊'}
                     </button>
                   </div>
                 </div>

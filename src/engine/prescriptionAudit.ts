@@ -2,6 +2,7 @@ import { knowledgeCatalogById, synergiesData } from '../data';
 import type { RewardSummary } from '../types/engine';
 import type { AuditTicketDef } from '../types/knowledge';
 import type { SaveDataV3, TrackId } from '../types/save';
+import { applyClinicalConsequence } from './governance';
 import { deterministicShuffle } from './miniGames';
 import { settleRewards } from './progression';
 import { SKILL_IDS, hasSkill } from './skills';
@@ -106,12 +107,33 @@ export function settlePrescriptionAuditRun(
     acupuncture: workingSave.tracks.acupuncture.unlocked ? specShare : 0,
   };
 
-  const { nextSave, summary } = settleRewards(workingSave, {
+  const { nextSave: rewardedSave, summary } = settleRewards(workingSave, {
     baseGlobalExp,
     baseTrackExp,
     baseGold,
     accuracy,
     maxCombo: passedKnowledgeThreshold ? maxCombo : 1,
+  });
+
+  // Count severe malpractice leaks: approving a contraindicated prescription (!shouldApprove && !isCorrect)
+  const leakedDangerousCount = records.filter(
+    (r) => !r.ticket.shouldApprove && !r.isCorrect
+  ).length;
+  const repDelta =
+    leakedDangerousCount > 0
+      ? -Math.min(36, leakedDangerousCount * 12)
+      : passedKnowledgeThreshold
+        ? 6
+        : 0;
+  const goldFine = leakedDangerousCount * 10;
+  const expPenalty = totalReviewed >= 4 && accuracy < 0.4 ? 25 : 0;
+
+  const { nextSave } = applyClinicalConsequence(rewardedSave, {
+    reputationDelta: repDelta,
+    goldFine,
+    expPenalty,
+    todayStr,
+    clearProbationOnGoodPerformance: passedKnowledgeThreshold && leakedDangerousCount === 0,
   });
 
   return {

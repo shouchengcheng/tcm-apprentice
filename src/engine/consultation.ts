@@ -6,6 +6,7 @@ import type {
 } from '../types/engine';
 import type { FourExamKey } from '../types/knowledge';
 import type { SaveDataV2, TrackId } from '../types/save';
+import { applyClinicalConsequence } from './governance';
 import { settleRewards } from './progression';
 import { SKILL_IDS, getMaxConsultationAp, hasSkill } from './skills';
 import { recordMasteryAttempt } from './srs';
@@ -158,12 +159,37 @@ export function evaluateConsultationSession(
     }
   }
 
-  const { nextSave, summary } = settleRewards(saveAfterMastery, {
+  const { nextSave: rewardedSave, summary } = settleRewards(saveAfterMastery, {
     baseGlobalExp,
     baseTrackExp,
     baseGold,
     accuracy: passed ? 1 : 0,
     maxCombo: triggeredSynergies.length + 1,
+  });
+
+  const repDelta = hasContraindication
+    ? -25
+    : grade === 'C'
+      ? -12
+      : grade === 'S'
+        ? 8
+        : grade === 'A'
+          ? 5
+          : 2;
+  const goldFine = hasContraindication
+    ? 20 + save.player.globalRank * 10
+    : grade === 'C'
+      ? 15
+      : 0;
+  const expPenalty = hasContraindication ? 30 : grade === 'C' ? 15 : 0;
+
+  const { nextSave } = applyClinicalConsequence(rewardedSave, {
+    reputationDelta: repDelta,
+    goldFine,
+    expPenalty,
+    trackPenalties: hasContraindication ? { foundation: 20 } : undefined,
+    todayStr,
+    clearProbationOnGoodPerformance: grade === 'S' || grade === 'A',
   });
 
   return {

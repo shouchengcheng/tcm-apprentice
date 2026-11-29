@@ -43,6 +43,19 @@
     "unlockedSkills": [],
     "unlockedChapters": ["foundation_basic_1"]
   },
+  "governance": {
+    "reputation": 100,
+    "isSuspended": false,
+    "suspensionCount": 0,
+    "probationWarning": false,
+    "probationStartedDate": "",
+    "meritPoints": 0,
+    "consumables": {
+      "hintScroll": 0,
+      "appealParchment": 0
+    },
+    "totalGoldSunk": 0
+  },
   "mastery": {
     "herb_guizhi": {
       "track": "herbal",
@@ -70,8 +83,9 @@
 
 | 存档来源版本 | LocalStorage 键 / 口令头 | 迁移至 `v3.0.0` 时的自动补全与推导策略 |
 | :--- | :--- | :--- |
-| **v1.x 早期原型** | `tcm_apprentice_save_v1` | 将旧字段 `exp` / `coins` 映射至 `player.globalExp` / `player.gold`，初始化六脉、医馆与默认首章 `foundation_basic_1` |
-| **v2.0.0 正式版** | `tcm_apprentice_save_v2` / `TCM_SAVE_V2:` | 1. 完整保留 `player`、`tracks`、`abilities`；<br>2. 自动补全 `meta.lastActiveTimestamp = Date.now()`；<br>3. 自动补全 `clinic` 设施（若原存档已解锁 `herbal` / `acupuncture` 脉，自动赠送 `pharmacy.level = 1` / `acuRoom.level = 1`）；<br>4. 遍历旧 `mastery` 中无 `score` 的记录，通过 `deriveMasteryScoreFromCounts(correct, wrong)` 精确折算 `0~100` 初始熟练分并保留原 `nextReview` 日期 |
+| **v1.x 早期原型** | `tcm_apprentice_save_v1` | 将旧字段 `exp` / `coins` 映射至 `player.globalExp` / `player.gold`，初始化六脉、医馆、医政声誉（默认 `reputation: 100, isSuspended: false`）与默认首章 `foundation_basic_1` |
+| **v2.0.0 正式版** | `tcm_apprentice_save_v2` / `TCM_SAVE_V2:` | 1. 完整保留 `player`、`tracks`、`abilities`；<br>2. 自动补全 `meta.lastActiveTimestamp = Date.now()` 与 `governance` 默认态（声誉 `100`、未封馆、消耗品归零）；<br>3. 自动补全 `clinic` 设施（若原存档已解锁 `herbal` / `acupuncture` 脉，自动赠送 `pharmacy.level = 1` / `acuRoom.level = 1`）；<br>4. 遍历旧 `mastery` 中无 `score` 的记录，通过 `deriveMasteryScoreFromCounts(correct, wrong)` 精确折算 `0~100` 初始熟练分并保留原 `nextReview` 日期 |
+| **早期 v3.0.0 存档** | `tcm_apprentice_save_v3` / `TCM_SAVE_V3:` | 无损保留全部原有进度，对缺失 `governance` 的存档自动补全默认医政结构（`reputation: 100`, `isSuspended: false`, `meritPoints: 0`） |
 | **未来 v3.x / v4.x** | 新增键名或字段 | 必须遵循根目录 [`AGENTS.md`](../AGENTS.md) 第 2 节规范，将 `tcm_apprentice_save_v3` 与 `TCM_SAVE_V3:` 纳入向下兼容回退链 |
 
 ---

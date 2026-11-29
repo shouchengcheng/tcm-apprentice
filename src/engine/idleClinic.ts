@@ -1,6 +1,7 @@
 import { tracksById } from '../data';
 import { getTodayDateStr } from '../storage/dateUtils';
 import { ALL_FACILITY_IDS, type FacilityId, type SaveDataV3, type TrackId } from '../types/save';
+import { applyGoldSoftCap, getClinicUpkeepRate } from './governance';
 import { getClassicsBonusRate } from './skills';
 import { computeTrackProficiency } from './srs';
 
@@ -170,6 +171,9 @@ export function accrueIdleClinicGold(
   nowMs: number = Date.now(),
   todayStr: string = getTodayDateStr()
 ): { nextSave: SaveDataV3; newlyAccrued: number } {
+  if (save.governance.isSuspended) {
+    return { nextSave: save, newlyAccrued: 0 };
+  }
   const prevTs = save.meta.lastActiveTimestamp || nowMs;
   const rawDeltaMs = Math.max(0, nowMs - prevTs);
   if (rawDeltaMs < 60_000) {
@@ -208,8 +212,16 @@ export function claimClinicPendingGold(
   save: SaveDataV3,
   nowMs: number = Date.now()
 ): { ok: boolean; nextSave: SaveDataV3; claimed: number; message: string } {
-  const claimed = save.clinic.pendingGold;
-  if (claimed <= 0) {
+  if (save.governance.isSuspended) {
+    return {
+      ok: false,
+      nextSave: save,
+      claimed: 0,
+      message: '医馆正值太医署封馆整顿期间，账房暂封，须先通过「复业考核」揭封！',
+    };
+  }
+  const gross = save.clinic.pendingGold;
+  if (gross <= 0) {
     return {
       ok: false,
       nextSave: save,
@@ -218,9 +230,14 @@ export function claimClinicPendingGold(
     };
   }
 
+  const upkeepRate = getClinicUpkeepRate(save.clinic.level);
+  const upkeepFee = Math.round(gross * upkeepRate);
+  const afterUpkeep = Math.max(1, gross - upkeepFee);
+  const { effectiveGain, taxedAmount } = applyGoldSoftCap(save.player.gold, afterUpkeep);
+
   return {
     ok: true,
-    claimed,
+    claimed: effectiveGain,
     nextSave: {
       ...save,
       meta: {
@@ -229,14 +246,17 @@ export function claimClinicPendingGold(
       },
       player: {
         ...save.player,
-        gold: save.player.gold + claimed,
+        gold: save.player.gold + effectiveGain,
       },
       clinic: {
         ...save.clinic,
         pendingGold: 0,
       },
     },
-    message: `已从医馆账房入库诊金 +${claimed} 铜钱！`,
+    message:
+      taxedAmount > 0
+        ? `已结算诊金 ${gross} 铜钱，扣除饮片工钱折耗 -${upkeepFee} 及济贫义捐 -${taxedAmount}，净入库 +${effectiveGain} 铜钱！`
+        : `已结算诊金 ${gross} 铜钱，扣除饮片工钱折耗 -${upkeepFee}（${Math.round(upkeepRate * 100)}%），净入库 +${effectiveGain} 铜钱！`,
   };
 }
 

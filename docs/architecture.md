@@ -100,6 +100,7 @@ tcm-apprentice/
     │   ├── roguelikeDeck.ts         # 五驿游方卡牌战斗、羁绊预览、十八反与寒热误治引擎
     │   ├── consultation.ts          # 坐堂问诊 AP 采集、定证与多科复合施治协同评分
     │   ├── dailyShare.ts            # 每日随机《伤寒论》经文抽取与公开游戏分享链接解析器
+    │   ├── governance.ts            # 反通胀金币回收、医馆声誉封馆整顿（Game Over）与两段缓冲降级引擎
     │   └── libraryService.ts        # 全量古籍库（本草纲目 1690 / 经方 282 / 伤寒论 398）分页与检索纯函数
     ├── assets/
     │   └── wechat-exchange-qr.jpg   # 同行学术交流与问题建议微信二维码静态资源
@@ -111,15 +112,16 @@ tcm-apprentice/
     │   ├── base.css                 # 排版骨架、安全区顶栏与桌面/手机双态导航栏
     │   └── components.css           # 古籍双线框、处方笺、底部抽屉弹窗与防溢出流式网格
     └── views/                       # 【第1层：表现层视图】
-        ├── HomeView.tsx             # 医馆大堂（晨课打卡 + 医馆放置账房 + 错题预警 + 六脉榜）
+        ├── HomeView.tsx             # 医馆大堂（晨课打卡 + 医馆放置账房 + 声誉义诊 + 错题预警 + 六脉榜）
         ├── TracksView.tsx           # 杏林分科修习馆
         ├── PracticeModal.tsx        # 五合一主动回忆小游戏沙盒弹窗
         ├── AuditGameView.tsx        # 极速审方官视图
         ├── RoguelikeView.tsx        # 游方平乱卡牌构筑视图
         ├── ClinicView.tsx           # 坐堂问诊室视图
         ├── CompendiumView.tsx       # 万卷藏书（精编图鉴 + 本草纲目 16 部 + 标准经方大全 + 伤寒论 398 条）
-        ├── ShopSkillsView.tsx       # 杏林百宝阁
+        ├── ShopSkillsView.tsx       # 杏林百宝阁（辅助秘技 + 可重复消耗锦囊）
         ├── SaveManageModal.tsx      # 度牒存档导入导出弹窗
+        ├── SuspensionOverlay.tsx    # 太医署封馆整顿令（Game Over）与 5 题安全红线复馆考核弹窗
         └── DailyShareModal.tsx      # 每日《伤寒论》398条全本随机日签、游戏地址分享与同行交流二维码弹窗
 ```
 

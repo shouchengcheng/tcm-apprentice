@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useGame } from '../context/useGame';
 import { rogueCardsById, synergiesData } from '../data';
+import { ROGUELIKE_DEPOSIT_GOLD } from '../engine/governance';
 import {
   createRoguelikeExpedition,
   endPlayerTurnInBattle,
@@ -15,7 +16,7 @@ import { isDivisionGateOpen } from '../engine/skills';
 import type { RewardSummary } from '../types/engine';
 
 export function RoguelikeView() {
-  const { save, commitRogueSettlement, setActiveTab } = useGame();
+  const { save, commitRogueSettlement, setActiveTab, payDeposit } = useGame();
 
   const rogueUnlocked =
     isDivisionGateOpen(save) &&
@@ -27,6 +28,9 @@ export function RoguelikeView() {
   const [finalReward, setFinalReward] = useState<RewardSummary | null>(null);
 
   const startNewExpedition = () => {
+    if (!payDeposit(ROGUELIKE_DEPOSIT_GOLD, '游方五驿药囊补给')) {
+      return;
+    }
     const fresh = createRoguelikeExpedition();
     const entered = startNodeEncounter(fresh, save);
     setExpedition(entered);
@@ -175,7 +179,7 @@ export function RoguelikeView() {
             className="btn btn-primary btn-mobile-full"
             onClick={startNewExpedition}
           >
-            背负药囊 · 启程游方五驿
+            背负药囊 · 启程游方五驿（需 {ROGUELIKE_DEPOSIT_GOLD} 铜钱路费）
           </button>
         )}
       </section>

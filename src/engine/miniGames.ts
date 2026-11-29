@@ -387,9 +387,9 @@ export function detectHerbIncompatibilities(selectedHerbIds: string[]): string[]
 
 export function evaluateHerbPrescription(
   challenge: HerbPrescriptionChallenge,
-  roleAssignments: Record<FormulaRole, string | null>
+  roleAssignments: Record<FormulaRole, string[]>
 ): ChallengeAttemptResult {
-  const pickedIds = Object.values(roleAssignments).filter((x): x is string => Boolean(x));
+  const pickedIds = Object.values(roleAssignments).flat();
   const warnings = detectHerbIncompatibilities(pickedIds);
 
   if (warnings.length > 0) {
@@ -403,19 +403,20 @@ export function evaluateHerbPrescription(
     };
   }
 
-  const expectedByRole = new Map<FormulaRole, string>();
-  for (const comp of challenge.formula.composition) {
-    expectedByRole.set(comp.role, comp.herbId);
-  }
-
   const roles: FormulaRole[] = ['君', '臣', '佐', '使'];
   const mismatches: string[] = [];
+
   for (const r of roles) {
-    const expectedId = expectedByRole.get(r);
-    const actualId = roleAssignments[r];
-    if (expectedId !== actualId) {
-      const expectedComp = challenge.formula.composition.find((c) => c.role === r);
-      mismatches.push(`${r}药应为「${expectedComp?.herbName ?? expectedId}」`);
+    const expectedComps = challenge.formula.composition.filter((c) => c.role === r);
+    const expectedIds = new Set(expectedComps.map((c) => c.herbId));
+    const actualIds = new Set(roleAssignments[r] ?? []);
+
+    const sameSize = expectedIds.size === actualIds.size;
+    const allMatch = sameSize && Array.from(expectedIds).every((id) => actualIds.has(id));
+
+    if (!allMatch) {
+      const expectedLabel = expectedComps.map((c) => c.herbName).join('、');
+      mismatches.push(`${r}药应为「${expectedLabel}」`);
     }
   }
 
@@ -427,7 +428,7 @@ export function evaluateHerbPrescription(
     feedbackTitle: isCorrect
       ? `遣方精准 · 《${challenge.formula.name}》配伍合度！`
       : `君臣失序 · 尚差毫厘（${mismatches.join('；')}）`,
-    feedbackDetail: `${challenge.formula.analysis} 【方歌】${challenge.formula.songMnemonic}`,
+    feedbackDetail: `${challenge.formula.analysis}\n${challenge.formula.songMnemonic}`,
   };
 }
 

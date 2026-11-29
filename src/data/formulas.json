@@ -5,39 +5,45 @@
       "chapterId": "herbal_formula_3",
       "name": "桂枝汤",
       "category": "解表剂 · 辛温解表",
-      "source": "《伤寒论》群方之冠",
-      "songMnemonic": "桂枝汤治太阳风，芍药甘草姜枣同，解肌发表调营卫，表虚有汗此为功。",
+      "source": "《伤寒论》（群方之冠）",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「桂枝汤治太阳风，芍药甘草姜枣同。桂麻相合名各半，太阳如疟此为功。」（规划教材方歌：「桂枝汤治太阳风，芍药甘草姜枣同，解肌发表调营卫，表虚自汗正宜用。」）",
       "actions": "解肌发表，调和营卫",
       "indications": "外感风寒表虚证",
-      "syndromePrompt": "患者头痛发热，汗出恶风，鼻鸣干呕，苔白不渴，脉浮缓。当拟群方之冠解肌调营卫。",
+      "syndromePrompt": "患者头痛发热，汗出恶风，鼻鸣干呕，苔白不渴，脉浮缓。请按《方剂学》原方五味配齐君、臣、佐（二味）、使：",
       "composition": [
         {
           "herbId": "herb_guizhi",
           "herbName": "桂枝",
           "role": "君",
-          "note": "解肌发表，外散风寒温通卫阳"
+          "note": "辛温解肌发表，外散风寒、温通卫阳"
         },
         {
           "herbId": "herb_baishao",
           "herbName": "白芍",
           "role": "臣",
-          "note": "益阴敛营，与桂枝等量相须相制，散中有收"
+          "note": "酸寒益阴敛营，与桂枝等量相须相制，散中有收、汗中寓补"
         },
         {
-          "herbId": "herb_ganjiang",
-          "herbName": "生姜(代以姜温散)",
+          "herbId": "herb_shengjiang",
+          "herbName": "生姜",
           "role": "佐",
-          "note": "助桂枝辛散表邪，和胃止干呕"
+          "note": "辛温助桂枝解肌散邪，兼温胃降逆止干呕"
+        },
+        {
+          "herbId": "herb_dazao",
+          "herbName": "大枣",
+          "role": "佐",
+          "note": "甘平益脾和胃、资生营血，助白芍和营卫（姜枣相配调补脾胃营卫之源）"
         },
         {
           "herbId": "herb_gancao",
           "herbName": "炙甘草",
           "role": "使",
-          "note": "合桂枝辛甘化阳，合芍药酸甘化阴，调和诸药"
+          "note": "调和诸药，合桂枝辛甘化阳以实卫，合芍药酸甘化阴以和营（佐兼使）"
         }
       ],
-      "distractorHerbIds": ["herb_mahuang", "herb_gansui", "herb_shigao"],
-      "analysis": "桂枝汤证病机为卫强营弱、营卫不和，已有汗出故忌用麻黄纯散伤津，更严禁误入甘遂触犯「遂战甘草」十八反！"
+      "distractorHerbIds": ["herb_mahuang", "herb_ganjiang", "herb_gansui", "herb_shigao"],
+      "analysis": "桂枝汤原方由桂枝、芍药、生姜、大枣、炙甘草五味组成。注意佐药必用走表和胃之【生姜】配【大枣】，不可误作守中温里之干姜；已有汗出忌用麻黄峻散，更严禁混入甘遂触犯「藻戟遂芫俱战草」十八反！"
     },
     {
       "id": "form_mahuangtang",
@@ -45,38 +51,38 @@
       "name": "麻黄汤",
       "category": "解表剂 · 辛温解表",
       "source": "《伤寒论》",
-      "songMnemonic": "麻黄汤中用桂枝，杏仁甘草四般施，发热恶寒头项痛，伤寒服此汗淋漓。",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「麻黄汤中用桂枝，杏仁甘草四般施。发热恶寒头项痛，伤寒服此汗淋漓。」",
       "actions": "发汗解表，宣肺平喘",
       "indications": "外感风寒表实证",
-      "syndromePrompt": "患者恶寒重发热轻，头身疼痛，无汗而喘，舌苔薄白，脉浮紧。当峻发其汗、开宣肺气。",
+      "syndromePrompt": "患者恶寒重发热轻，头身疼痛，无汗而喘，舌苔薄白，脉浮紧。请按《方剂学》原方四味配齐君、臣、佐、使：",
       "composition": [
         {
           "herbId": "herb_mahuang",
           "herbName": "麻黄",
           "role": "君",
-          "note": "开腠理发汗散寒，宣肺气以平喘"
+          "note": "苦辛温开腠理、透毛窍发汗散寒，开宣肺气以平喘"
         },
         {
           "herbId": "herb_guizhi",
           "herbName": "桂枝",
           "role": "臣",
-          "note": "解肌温经，助麻黄发汗散寒止身痛"
+          "note": "解肌发表温通经脉，助麻黄发汗散寒而除头身疼痛（麻桂相须）"
         },
         {
-          "herbId": "herb_fuling",
-          "herbName": "杏仁(宣降肺气)",
+          "herbId": "herb_xingren",
+          "herbName": "苦杏仁",
           "role": "佐",
-          "note": "降利肺气，与麻黄一宣一降平喘功著"
+          "note": "苦微温降利肺气，与麻黄一宣一降以增强宣肺平喘之功"
         },
         {
           "herbId": "herb_gancao",
           "herbName": "炙甘草",
           "role": "使",
-          "note": "调和宣降，缓麻桂峻烈之性以防汗多伤正"
+          "note": "调和宣降之性，并缓麻桂峻烈发汗之力以防汗多伤正（佐使兼备）"
         }
       ],
-      "distractorHerbIds": ["herb_baishao", "herb_gansui", "herb_huanglian"],
-      "analysis": "风寒束表、毛窍闭塞无汗而喘，以麻桂相须为君臣峻发其汗；若误用白芍酸收则恋邪，误投甘遂则犯甘草十八反。"
+      "distractorHerbIds": ["herb_baishao", "herb_fuling", "herb_gansui", "herb_huanglian"],
+      "analysis": "麻黄汤由麻黄、桂枝、杏仁、炙甘草四味组成。麻桂相须峻发其汗，麻杏一宣一降平喘；表实无汗忌用白芍酸收恋邪，严禁混入甘遂触犯甘草十八反。"
     },
     {
       "id": "form_sijunzitang",
@@ -84,10 +90,10 @@
       "name": "四君子汤",
       "category": "补益剂 · 补气",
       "source": "《太平惠民和剂局方》",
-      "songMnemonic": "四君子汤中和义，参术茯苓甘草比，益以夏陈名六君，祛痰补气诚相宜。",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「四君子汤中和义，参术茯苓甘草比。益以夏陈名六君，祛痰补气阳虚饵。」",
       "actions": "益气健脾",
       "indications": "脾胃气虚证",
-      "syndromePrompt": "患者面色萎白，语声低微，气短乏力，食少便溏，舌淡苔白，脉虚缓。乃补气诸方之祖。",
+      "syndromePrompt": "患者面色萎白，语声低微，气短乏力，食少便溏，舌淡苔白，脉虚缓。请按《方剂学》补气祖方四味配齐君、臣、佐、使：",
       "composition": [
         {
           "herbId": "herb_renshen",
@@ -99,13 +105,13 @@
           "herbId": "herb_baizhu",
           "herbName": "白术",
           "role": "臣",
-          "note": "苦温健脾燥湿，助君药益气助运"
+          "note": "苦温健脾燥湿，助君药益气助运以绝湿源"
         },
         {
           "herbId": "herb_fuling",
           "herbName": "茯苓",
           "role": "佐",
-          "note": "甘淡渗湿健脾，苓术相配健脾祛湿力宏"
+          "note": "甘淡渗湿健脾，苓术相配健脾祛湿止泻力宏"
         },
         {
           "herbId": "herb_gancao",
@@ -115,7 +121,7 @@
         }
       ],
       "distractorHerbIds": ["herb_gansui", "herb_shigao", "herb_mahuang"],
-      "analysis": "参、术、苓、草四药中和温润不偏不倚，如君子致中和平正之道，为一切补脾益气方剂之根本。"
+      "analysis": "人参、白术、茯苓、炙甘草四药皆甘温平中和之品，不偏不倚，犹君子致中和平正之道，为补脾益气诸方之基础。"
     },
     {
       "id": "form_xiaochaihutang",
@@ -123,77 +129,95 @@
       "name": "小柴胡汤",
       "category": "和解剂 · 和解少阳",
       "source": "《伤寒论》",
-      "songMnemonic": "小柴胡汤和解供，半夏人参甘草从，更用黄芩生姜枣，少阳百病此为宗。",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「小柴胡汤和解供，半夏人参甘草从。更用黄芩加姜枣，少阳百病此为宗。」",
       "actions": "和解少阳",
       "indications": "伤寒少阳证",
-      "syndromePrompt": "患者往来寒热，胸胁苦满，默默不欲饮食，心烦喜呕，口苦咽干目眩，苔薄白，脉弦。",
+      "syndromePrompt": "患者往来寒热，胸胁苦满，默默不欲饮食，心烦喜呕，口苦咽干目眩，苔薄白，脉弦。请按《伤寒论》原方七味配齐君、臣、佐（四味）、使：",
       "composition": [
         {
           "herbId": "herb_chaihu",
           "herbName": "柴胡",
           "role": "君",
-          "note": "轻清升散疏透少阳半表之邪，疏泄气机"
+          "note": "苦平微寒专入少阳，轻清升散疏透少阳半表之邪，条达枢机"
         },
         {
-          "herbId": "herb_huanglian",
-          "herbName": "黄芩(清少阳胆热)",
+          "herbId": "herb_huangqin",
+          "herbName": "黄芩",
           "role": "臣",
-          "note": "苦寒清泄少阳半里之热，柴芩合用外透内清"
+          "note": "苦寒清泄少阳胆腑半里郁热，与柴胡一散一清共奏和解少阳之功"
         },
         {
           "herbId": "herb_banxia",
-          "herbName": "法半夏(配参姜)",
+          "herbName": "半夏",
           "role": "佐",
-          "note": "和胃降逆止呕散结，人参扶正防邪内传"
+          "note": "辛温化痰散结、和胃降逆以止喜呕"
+        },
+        {
+          "herbId": "herb_shengjiang",
+          "herbName": "生姜",
+          "role": "佐",
+          "note": "助半夏温胃降逆止呕，且制半夏之毒"
+        },
+        {
+          "herbId": "herb_renshen",
+          "herbName": "人参",
+          "role": "佐",
+          "note": "扶正益气实里，既助正祛邪，又预固太阴脾胃防少阳之邪内传"
+        },
+        {
+          "herbId": "herb_dazao",
+          "herbName": "大枣",
+          "role": "佐",
+          "note": "与人参甘温益气扶正，与生姜调和营卫中州"
         },
         {
           "herbId": "herb_gancao",
           "herbName": "炙甘草",
           "role": "使",
-          "note": "助参枣扶正和中，调和寒温升降"
+          "note": "助参枣扶正和中，调和寒温升降诸药"
         }
       ],
-      "distractorHerbIds": ["herb_fuzi", "herb_wutou", "herb_gansui"],
-      "analysis": "少阳枢机不利、正邪分争，禁汗禁吐禁下，唯宜和解。注意方中有半夏，绝对禁止混入附子或川乌（触犯「半蒌贝蔹及攻乌」十八反）！"
+      "distractorHerbIds": ["herb_huanglian", "herb_fuzi", "herb_wutou", "herb_gansui"],
+      "analysis": "小柴胡汤原方七味：柴胡为君、黄芩为臣（切勿误选黄连，柴胡配黄连乃黄连汤法），半夏配生姜降逆止呕、人参配大枣扶正防传共为四味佐药，炙甘草为使。方中含半夏，严禁混入附子、川乌触犯「半蒌贝蔹及攻乌」十八反！"
     },
     {
       "id": "form_lizhongwan",
       "chapterId": "herbal_formula_3",
-      "name": "理中丸（附子理中汤基方）",
+      "name": "理中丸（又名人参汤）",
       "category": "温里剂 · 温中祛寒",
       "source": "《伤寒论》",
-      "songMnemonic": "理中丸主理中乡，甘草人参术干姜，呕利腹痛阴寒盛，或加附子总扶阳。",
+      "songMnemonic": "清·汪昂《汤头歌诀》：「理中汤主理中乡，甘草人参术黑姜。呕利腹痛阴寒盛，或加附子总回阳。」（注：《伤寒论》原方用干姜，丸剂名理中丸，汤剂名人参汤）",
       "actions": "温中祛寒，补气健脾",
-      "indications": "中焦虚寒证（脾胃阳虚）",
-      "syndromePrompt": "患者脘腹绵绵冷痛喜温喜按，自利不渴，呕吐清涎，舌淡苔白润，脉沉迟无力。",
+      "indications": "脾胃虚寒证、阳虚失血证、脾胃虚寒胸痹及病后喜唾涎沫",
+      "syndromePrompt": "患者脘腹绵绵冷痛喜温喜按，自利不渴，呕吐清涎，舌淡苔白润，脉沉迟无力。请按《方剂学》原方四味配齐君、臣、佐、使：",
       "composition": [
         {
           "herbId": "herb_ganjiang",
           "herbName": "干姜",
           "role": "君",
-          "note": "辛热守中，大温中焦脾胃阳气以祛沉寒"
+          "note": "辛热守中，专温中焦脾胃之阳以祛里寒"
         },
         {
           "herbId": "herb_renshen",
           "herbName": "人参",
           "role": "臣",
-          "note": "大补元气健脾助运，与干姜温补并行"
+          "note": "大补元气健脾助运，与干姜温补并行以复升降"
         },
         {
           "herbId": "herb_baizhu",
           "herbName": "白术",
           "role": "佐",
-          "note": "健脾燥湿，断寒湿下利之源"
+          "note": "甘苦温健脾燥湿，断寒湿下利之源"
         },
         {
           "herbId": "herb_gancao",
           "herbName": "炙甘草",
           "role": "使",
-          "note": "益气缓急止腹痛，调和诸药"
+          "note": "益气和中缓急止腹痛，调和诸药"
         }
       ],
-      "distractorHerbIds": ["herb_shigao", "herb_huanglian", "herb_gansui"],
-      "analysis": "治太阴虚寒之祖方，一温一补，重振中州阳气；若脾肾阳虚甚可加附子成附子理中丸，切忌误投石膏黄连苦寒败胃。"
+      "distractorHerbIds": ["herb_shengjiang", "herb_shigao", "herb_huanglian", "herb_gansui"],
+      "analysis": "理中丸治太阴虚寒之祖方，君药必取守而不走之【干姜】（而非走表之生姜），臣以人参益气，佐以白术燥湿，使以炙甘草缓急和中；切忌误投石膏黄连苦寒败胃。"
     }
   ]
 }

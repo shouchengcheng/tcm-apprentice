@@ -250,6 +250,14 @@ export function upgradeFacilityLevel(
     linkedTrack: meta.linkedTrack,
   };
 
+  if (!save.tracks[current.linkedTrack].unlocked) {
+    return {
+      ok: false,
+      nextSave: save,
+      message: `请先在「杏林分科」拜入《${tracksById[current.linkedTrack].name}》，习得医理后再开设「${meta.name}」！`,
+    };
+  }
+
   if (current.level >= 5) {
     return { ok: false, nextSave: save, message: `「${meta.name}」已扩建至最高规制（Lv.5）！` };
   }

@@ -40,12 +40,26 @@ for (const ch of curr.chapters) {
 }
 
 const herbIds = new Set(herbs.herbs.map((x) => x.id));
+for (const h of herbs.herbs) {
+  for (const inc of h.incompatibilities ?? []) {
+    for (const tid of inc.targetHerbIds) {
+      assert(
+        herbIds.has(tid),
+        `Herb ${h.id} incompatibility references missing targetHerbId: ${tid}`
+      );
+    }
+  }
+}
 for (const f of formulas.formulas) {
+  const seenComp = new Set();
   for (const c of f.composition) {
     assert(herbIds.has(c.herbId), `Formula ${f.id} references missing herbId: ${c.herbId}`);
+    assert(!seenComp.has(c.herbId), `Formula ${f.id} has duplicate composition herbId: ${c.herbId}`);
+    seenComp.add(c.herbId);
   }
   for (const d of f.distractorHerbIds) {
     assert(herbIds.has(d), `Formula ${f.id} references missing distractor herbId: ${d}`);
+    assert(!seenComp.has(d), `Formula ${f.id} distractor ${d} overlaps with composition!`);
   }
 }
 
@@ -62,6 +76,13 @@ for (const card of syn.cards) {
     allKnowledgeIds.has(card.knowledgeId),
     `RogueCard ${card.id} references missing knowledgeId: ${card.knowledgeId}`
   );
+  if (card.track === 'acupuncture') {
+    assert.equal(
+      card.thermalNature,
+      'neutral',
+      `Acupoint card ${card.id} must have neutral thermalNature (bidirectional regulation)`
+    );
+  }
 }
 for (const rule of syn.synergies) {
   for (const cid of rule.cardIds) {
@@ -88,7 +109,7 @@ for (const c of cases.cases) {
 }
 
 console.log(
-  `[verify] Static JSON OK: ${allKnowledgeIds.size} knowledge items, ${syn.cards.length} cards, ${syn.synergies.length} synergies, ${syn.auditTickets.length} audit slips, ${cases.cases.length} cases.`
+  `[verify] Static JSON OK: ${allKnowledgeIds.size} knowledge items, ${herbs.herbs.length} herbs, ${formulas.formulas.length} formulas, ${acus.acupoints.length} acupoints, ${syn.cards.length} cards, ${syn.synergies.length} synergies, ${syn.auditTickets.length} audit slips, ${cases.cases.length} cases.`
 );
 
 // 2. Compile Storage Layer & Execute Backward-Compatibility Save Migration Regression Tests
@@ -173,8 +194,10 @@ assert.deepEqual(migratedFromV2Base64.abilities.unlockedSkills, [
   'skill_free_pulse',
 ]);
 
-// Test C: v3.0.0 Base64 round-trip & filename format check
+// Test C: v3.0.0 Base64 round-trip, fresh clinic facilities, & filename format check
 const v3Fresh = migMod.createInitialSaveData(fixedNow);
+assert.equal(v3Fresh.clinic.facilities.herbGarden.level, 1);
+assert.equal(v3Fresh.clinic.facilities.pharmacy.level, 0);
 const v3Encoded = codecMod.exportSaveToBase64(v3Fresh);
 assert(v3Encoded.startsWith('TCM_SAVE_V3:'));
 const v3Decoded = codecMod.parseImportedSave(v3Encoded, fixedNow);

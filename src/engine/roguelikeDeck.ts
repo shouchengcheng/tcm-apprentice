@@ -1,4 +1,4 @@
-import { rogueCardsById, rogueEnemiesById, synergiesData } from '../data';
+import { knowledgeCatalogById, rogueCardsById, rogueEnemiesById, synergiesData } from '../data';
 import type { RewardSummary } from '../types/engine';
 import type {
   RogueCardDef,
@@ -305,18 +305,21 @@ export function playSelectedCardsInBattle(
     newLogs.unshift(`【配伍犯禁】${taboo.warning}`);
   } else {
     // 2. Check Hot/Cold mistreatment against pure Cold/Hot syndromes!
-    const playedDefs = playedCardIds.map((id) => rogueCardsById[id]).filter(Boolean);
+    const playedDefs = playedCardIds
+      .map((id) => rogueCardsById[id])
+      .filter((c): c is RogueCardDef => Boolean(c));
     const allMistreat =
-      battle.enemy.mistreatNature &&
+      Boolean(battle.enemy.mistreatNature) &&
       playedDefs.length > 0 &&
-      playedDefs.every((c) => c.thermalNature === battle.enemy.mistreatNature) &&
-      playedDefs.some((c) => c.apCost >= 2 || c.quxie >= 12);
+      playedDefs.every(
+        (c) => c.track === 'herbal' && c.thermalNature === battle.enemy.mistreatNature
+      );
 
     if (allMistreat) {
-      const healEnemy = 9;
+      const healEnemy = battle.enemy.mistreatHeal ?? 8;
       nextEnemyHp = Math.min(battle.enemy.maxHp, nextEnemyHp + healEnemy);
       newLogs.unshift(
-        `【寒热误治】对「${battle.enemy.name}」纯投相反寒热猛药，反助病邪回血 +${healEnemy}！`
+        `【寒热误治】对「${battle.enemy.name}」纯投相反寒热中药，反助病邪回血 +${healEnemy}！`
       );
     } else {
       let damage = preview.totalQuxie;
@@ -526,14 +529,17 @@ export function settleRoguelikeExpedition(
   const clearedNodes = won ? expedition.nodes.length : expedition.currentNodeIdx;
 
   let workingSave = save;
-  if (expedition.touchedKnowledgeIds.length > 0) {
-    workingSave = recordMasteryAttempt(
-      workingSave,
-      expedition.touchedKnowledgeIds.slice(0, 8),
-      'herbal',
-      won || clearedNodes >= 2,
-      todayStr
-    );
+  for (const kid of expedition.touchedKnowledgeIds.slice(0, 8)) {
+    const itemTrack = knowledgeCatalogById[kid]?.track ?? 'foundation';
+    if (workingSave.tracks[itemTrack].unlocked) {
+      workingSave = recordMasteryAttempt(
+        workingSave,
+        [kid],
+        itemTrack,
+        won || clearedNodes >= 2,
+        todayStr
+      );
+    }
   }
 
   const baseGlobalExp =
@@ -541,10 +547,16 @@ export function settleRoguelikeExpedition(
   const baseGold =
     (won ? 68 : Math.max(8, clearedNodes * 10)) + expedition.synergiesTriggeredCount * 7;
 
+  const herbalShare = won ? 45 : 15;
+  const acuShare = won ? 45 : 15;
+  const fallbackToFoundation =
+    (workingSave.tracks.herbal.unlocked ? 0 : Math.round(herbalShare * 0.5)) +
+    (workingSave.tracks.acupuncture.unlocked ? 0 : Math.round(acuShare * 0.5));
+
   const baseTrackExp: Partial<Record<TrackId, number>> = {
-    foundation: won ? 30 : 10,
-    herbal: won ? 45 : 15,
-    acupuncture: won ? 45 : 15,
+    foundation: (won ? 30 : 10) + fallbackToFoundation,
+    herbal: workingSave.tracks.herbal.unlocked ? herbalShare : 0,
+    acupuncture: workingSave.tracks.acupuncture.unlocked ? acuShare : 0,
   };
 
   return settleRewards(workingSave, {

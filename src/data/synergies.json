@@ -75,15 +75,15 @@
       "id": "card_st36",
       "knowledgeId": "acu_st36",
       "track": "acupuncture",
-      "name": "针灸 · 足三里",
+      "name": "针刺 · 足三里",
       "categoryLabel": "腧穴 · 胃下合穴",
-      "thermalNature": "warm",
+      "thermalNature": "neutral",
       "apCost": 1,
       "quxie": 6,
       "fuzheng": 10,
       "cleanse": false,
       "starter": true,
-      "desc": "肚腹三里留，培补后天脾胃正气。可配内关或干姜触发羁绊。"
+      "desc": "肚腹三里留，健脾和胃扶正培元（双向良性调节，寒热虚实皆宜）。可配内关或干姜触发羁绊。"
     },
     {
       "id": "card_li4",
@@ -105,13 +105,13 @@
       "track": "acupuncture",
       "name": "针刺 · 太冲",
       "categoryLabel": "腧穴 · 肝经原穴",
-      "thermalNature": "cold",
+      "thermalNature": "neutral",
       "apCost": 1,
       "quxie": 9,
       "fuzheng": 4,
       "cleanse": true,
       "starter": true,
-      "desc": "疏肝理气平肝熄风。配合谷触发【开四关】涤荡周身郁滞负面状态！"
+      "desc": "疏肝理气平肝熄风（经穴双向良性调节）。配合谷触发【开四关】涤荡周身郁滞负面状态！"
     },
     {
       "id": "card_lu7",
@@ -167,7 +167,21 @@
       "fuzheng": 4,
       "cleanse": true,
       "starter": false,
-      "desc": "和解少阳枢机，疏肝解郁。配黄连或太冲穴触发高阶疏泄羁绊。"
+      "desc": "和解少阳枢机，疏肝解郁。配黄芩触发【柴芩和解少阳】，配太冲穴触发【针药疏泄肝胆】。"
+    },
+    {
+      "id": "card_huangqin",
+      "knowledgeId": "herb_huangqin",
+      "track": "herbal",
+      "name": "黄芩",
+      "categoryLabel": "中药 · 苦寒清胆",
+      "thermalNature": "cold",
+      "apCost": 1,
+      "quxie": 12,
+      "fuzheng": 2,
+      "cleanse": false,
+      "starter": false,
+      "desc": "清上焦肺火与少阳胆热。配柴胡激发《伤寒论》小柴胡汤核心药对【柴芩和解】；纯寒证慎用。"
     },
     {
       "id": "card_huanglian",
@@ -181,7 +195,7 @@
       "fuzheng": 0,
       "cleanse": false,
       "starter": false,
-      "desc": "清热燥湿泻心胃实火。注意：对纯虚寒病机慎用防苦寒败胃！"
+      "desc": "清热燥湿泻心胃实火。注意：对纯虚寒病机禁用防苦寒败胃！"
     },
     {
       "id": "card_shigao",
@@ -362,6 +376,16 @@
       "description": "干姜守中温脾阳，温灸足三里引胃气下行，表里温通大振中州。"
     },
     {
+      "id": "syn_chaiqin",
+      "name": "柴芩合用 · 和解少阳",
+      "cardIds": ["card_chaihu", "card_huangqin"],
+      "bonusQuxie": 17,
+      "bonusFuzheng": 6,
+      "cleanseDebuff": true,
+      "tag": "少阳祖方",
+      "description": "柴胡轻清升散透少阳半表之邪，黄芩苦寒清泄少阳半里郁热，一散一清和解枢机（《伤寒论》小柴胡汤君臣药对）。"
+    },
+    {
       "id": "syn_zhenyao_shaoyang",
       "name": "针药并用 · 柴胡太冲疏泄肝胆",
       "cardIds": ["card_chaihu", "card_lr3"],
@@ -369,7 +393,7 @@
       "bonusFuzheng": 7,
       "cleanseDebuff": true,
       "tag": "针药并用",
-      "description": "柴胡疏透少阳半表，太冲平泻厥阴郁火，表里同经枢机豁然贯通！"
+      "description": "柴胡疏透少阳半表，太冲平泻厥阴郁火，肝胆表里同调枢机豁然贯通！"
     }
   ],
   "tabooCombos": [
@@ -397,8 +421,9 @@
       "maxHp": 44,
       "attack": 9,
       "debuffName": "恶寒腠闭",
-      "traitDesc": "属纯寒表邪：畏辛温解表与针药宣散；若误投大寒【生石膏/黄连】将触发寒凉冰伏，反令病邪回血 +8！",
-      "mistreatNature": "cold"
+      "traitDesc": "属纯寒表邪：畏辛温解表与针药宣散；若纯投苦寒大寒中药（如生石膏/黄芩/黄连）将冰伏表邪，反令病邪回血 +8！",
+      "mistreatNature": "cold",
+      "mistreatHeal": 8
     },
     {
       "id": "enemy_qizhi",
@@ -419,8 +444,9 @@
       "maxHp": 64,
       "attack": 12,
       "debuffName": "中阳不振",
-      "traitDesc": "里虚寒盛：极畏姜附温阳与足三里培土；若误打大寒药将败伤胃阳令病邪恢复 +10！",
-      "mistreatNature": "cold"
+      "traitDesc": "里虚寒盛：极畏姜附温阳与足三里培土；若纯打寒凉中药将败伤胃阳，反令病邪恢复 +10！",
+      "mistreatNature": "cold",
+      "mistreatHeal": 10
     },
     {
       "id": "enemy_yangming_re",
@@ -430,8 +456,9 @@
       "maxHp": 66,
       "attack": 13,
       "debuffName": "壮热伤津",
-      "traitDesc": "里实燥热：喜生石膏、黄连清泻；若误投大热【附子/干姜/麻黄】无异火上浇油，病邪暴涨回血 +10！",
-      "mistreatNature": "warm"
+      "traitDesc": "里实燥热：喜生石膏、黄芩、黄连清泻；若纯投辛温大热中药（如附子/干姜/麻黄/桂枝）无异火上浇油，病邪暴涨回血 +10！",
+      "mistreatNature": "warm",
+      "mistreatHeal": 10
     },
     {
       "id": "boss_jueyin_shaoyang",

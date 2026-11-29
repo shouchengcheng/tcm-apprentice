@@ -1,4 +1,4 @@
-import { synergiesData } from '../data';
+import { knowledgeCatalogById, synergiesData } from '../data';
 import type { RewardSummary } from '../types/engine';
 import type { AuditTicketDef } from '../types/knowledge';
 import type { SaveDataV3, TrackId } from '../types/save';
@@ -66,16 +66,18 @@ export function settlePrescriptionAuditRun(
     if (entry.isCorrect) correctCount++;
     else wrongCount++;
 
-    const primaryTrack: TrackId = entry.ticket.rxType.includes('针灸')
-      ? 'acupuncture'
-      : 'herbal';
-    workingSave = recordMasteryAttempt(
-      workingSave,
-      entry.ticket.relatedKnowledgeIds,
-      primaryTrack,
-      entry.isCorrect,
-      todayStr
-    );
+    for (const kid of entry.ticket.relatedKnowledgeIds) {
+      const itemTrack = knowledgeCatalogById[kid]?.track ?? 'foundation';
+      if (workingSave.tracks[itemTrack].unlocked) {
+        workingSave = recordMasteryAttempt(
+          workingSave,
+          [kid],
+          itemTrack,
+          entry.isCorrect,
+          todayStr
+        );
+      }
+    }
   }
 
   const totalReviewed = records.length;
@@ -93,10 +95,15 @@ export function settlePrescriptionAuditRun(
     ? correctCount * 8 + maxCombo * 5
     : Math.max(2, correctCount * 2);
 
+  const specShare = passedKnowledgeThreshold ? correctCount * 9 : 4;
+  const fallbackBonus =
+    (workingSave.tracks.herbal.unlocked ? 0 : Math.round(specShare * 0.5)) +
+    (workingSave.tracks.acupuncture.unlocked ? 0 : Math.round(specShare * 0.5));
+
   const baseTrackExp: Partial<Record<TrackId, number>> = {
-    foundation: passedKnowledgeThreshold ? correctCount * 6 : 4,
-    herbal: passedKnowledgeThreshold ? correctCount * 9 : 4,
-    acupuncture: passedKnowledgeThreshold ? correctCount * 9 : 4,
+    foundation: (passedKnowledgeThreshold ? correctCount * 6 : 4) + fallbackBonus,
+    herbal: workingSave.tracks.herbal.unlocked ? specShare : 0,
+    acupuncture: workingSave.tracks.acupuncture.unlocked ? specShare : 0,
   };
 
   const { nextSave, summary } = settleRewards(workingSave, {

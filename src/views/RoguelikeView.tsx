@@ -11,10 +11,15 @@ import {
   startNodeEncounter,
   type RogueExpeditionState,
 } from '../engine/roguelikeDeck';
+import { isDivisionGateOpen } from '../engine/skills';
 import type { RewardSummary } from '../types/engine';
 
 export function RoguelikeView() {
-  const { save, commitRogueSettlement } = useGame();
+  const { save, commitRogueSettlement, setActiveTab } = useGame();
+
+  const rogueUnlocked =
+    isDivisionGateOpen(save) &&
+    (save.tracks.herbal.unlocked || save.tracks.acupuncture.unlocked);
 
   const [expedition, setExpedition] = useState<RogueExpeditionState | null>(null);
   const [selectedHandIndices, setSelectedHandIndices] = useState<number[]>([]);
@@ -103,7 +108,7 @@ export function RoguelikeView() {
             className="btn btn-sm"
             onClick={() => setShowSynergyCodex((v) => !v)}
           >
-            {showSynergyCodex ? '收起羁绊谱' : '查阅十种羁绊谱'}
+            {showSynergyCodex ? '收起羁绊谱' : `查阅 ${synergiesData.synergies.length} 种羁绊谱`}
           </button>
         </div>
 
@@ -131,7 +136,7 @@ export function RoguelikeView() {
           <div className="callout-box">
             <strong style={{ fontFamily: 'var(--font-serif)' }}>出牌制胜法则：</strong>
             <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.2rem', fontSize: '0.88rem' }}>
-              <li>单打散牌收益有限；<strong>同回合勾选特定药对或配穴一齐打出</strong>即可激发经方/配穴羁绊倍增威力！</li>
+              <li>单打散牌收益有限；<strong>同回合勾选特定药对或配穴一齐打出</strong>即可激发经方/配穴羁绊倍增威力（如<strong>柴胡 + 黄芩</strong>和解少阳）！</li>
               <li><strong>合谷 + 太冲（开四关）</strong>可清空自身气机郁结负面状态；<strong>桂枝 + 风池</strong>、<strong>干姜 + 足三里</strong>可触发跨科「针药并用」！</li>
             </ul>
           </div>
@@ -139,19 +144,40 @@ export function RoguelikeView() {
             <strong style={{ fontFamily: 'var(--font-serif)' }}>配伍与辨证铁律：</strong>
             <ul style={{ margin: '0.35rem 0 0', paddingLeft: '1.2rem', fontSize: '0.88rem' }}>
               <li>同回合误出<strong>甘草 + 甘遂</strong>或<strong>附子 + 半夏</strong>将触发十八反剧毒，重创自身正气！</li>
-              <li>对纯寒病机纯打生石膏、或对燥热病机纯打附子，将触发<strong>寒热误治</strong>反给病邪回血！</li>
+              <li>对纯寒病机误投寒凉中药、或对阳明燥热误投温热中药，将触发<strong>寒热误治</strong>反给病邪回血！</li>
             </ul>
           </div>
         </div>
 
-        <button
-          id="btn-start-roguelike"
-          type="button"
-          className="btn btn-primary btn-mobile-full"
-          onClick={startNewExpedition}
-        >
-          背负药囊 · 启程游方五驿
-        </button>
+        {!rogueUnlocked ? (
+          <div className="callout-box callout-amber">
+            <strong style={{ fontFamily: 'var(--font-serif)' }}>
+              脚手架准入提示（先习方穴，再出山游历）：
+            </strong>
+            <p style={{ marginTop: '0.4rem', fontSize: '0.9rem' }}>
+              游方平乱需运用经方药对、十四经特定穴及「针药并用」羁绊对治病机。请先完成《通识底座脉》开启「医馆分科」，并至少拜入<strong>「本草方药脉」</strong>或<strong>「经络针灸脉」</strong>其一后再下山历练！
+            </p>
+            <div style={{ marginTop: '0.75rem' }}>
+              <button
+                id="btn-rogue-goto-tracks"
+                type="button"
+                className="btn btn-primary btn-mobile-full"
+                onClick={() => setActiveTab('tracks')}
+              >
+                前往杏林分科修习馆筑基拜师
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            id="btn-start-roguelike"
+            type="button"
+            className="btn btn-primary btn-mobile-full"
+            onClick={startNewExpedition}
+          >
+            背负药囊 · 启程游方五驿
+          </button>
+        )}
       </section>
     );
   }

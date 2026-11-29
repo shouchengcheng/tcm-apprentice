@@ -350,10 +350,12 @@ export function HomeView() {
                       id={`btn-upgrade-facility-${f.id}`}
                       type="button"
                       className="btn btn-sm"
-                      disabled={save.player.gold < f.upgradeCost}
+                      disabled={!f.trackUnlocked || save.player.gold < f.upgradeCost}
                       onClick={() => upgradeFacility(f.id)}
                     >
-                      {f.level === 0 ? '营建科室' : '扩建升级'} ({f.upgradeCost} 铜钱)
+                      {!f.trackUnlocked
+                        ? `需先拜入${trackName}`
+                        : `${f.level === 0 ? '营建科室' : '扩建升级'} (${f.upgradeCost} 铜钱)`}
                     </button>
                   ) : (
                     <span className="tag tag-amber">最高规制</span>

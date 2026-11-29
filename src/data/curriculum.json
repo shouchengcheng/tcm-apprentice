@@ -166,16 +166,20 @@
       "itemIds": [
         "herb_mahuang",
         "herb_guizhi",
+        "herb_shengjiang",
         "herb_gegen",
         "herb_chaihu",
         "herb_shigao",
+        "herb_huangqin",
         "herb_huanglian",
+        "herb_xingren",
         "herb_renshen",
         "herb_baizhu",
         "herb_fuling",
+        "herb_dazao",
         "herb_gancao"
       ],
-      "summary": "熟记麻桂葛柴、石膏黄连、四君诸药之四气五味、归经与临床专长。"
+      "summary": "熟记麻桂姜葛柴、石膏芩连、杏仁及四君大枣诸药之四气五味、归经与临床专长。"
     },
     {
       "id": "herbal_taboo_2",
@@ -223,7 +227,7 @@
       "track": "acupuncture",
       "order": 1,
       "title": "卷一 · 十四经要穴与特定穴精微",
-      "subtitle": "定位 · 归经 · 四总穴原络合穴",
+      "subtitle": "定位 · 归经 · 四总穴原络合募",
       "requiredTrackLevel": 1,
       "unlockCostGold": 0,
       "supportedModes": ["quiz"],
@@ -231,13 +235,14 @@
         "acu_li4",
         "acu_lu7",
         "acu_st36",
+        "acu_cv12",
         "acu_sp6",
         "acu_gb20",
         "acu_gv14",
         "acu_pc6",
         "acu_lr3"
       ],
-      "summary": "精准掌握合谷、列缺、足三里、三阴交、内关、太冲等临床核心要穴定位与特定穴属性。"
+      "summary": "精准掌握合谷、列缺、足三里、中脘、三阴交、内关、太冲等临床核心要穴定位与特定穴属性。"
     },
     {
       "id": "acu_safety_2",

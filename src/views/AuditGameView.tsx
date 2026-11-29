@@ -7,14 +7,17 @@ import {
   type AuditFeedbackRecord,
   type AuditSettlementResult,
 } from '../engine/prescriptionAudit';
-import { SKILL_IDS, hasSkill } from '../engine/skills';
+import { SKILL_IDS, hasSkill, isDivisionGateOpen } from '../engine/skills';
 import type { AuditTicketDef } from '../types/knowledge';
 
 export function AuditGameView() {
-  const { save, commitAuditSettlement } = useGame();
+  const { save, commitAuditSettlement, setActiveTab } = useGame();
 
   const initialSeconds = getAuditInitialSeconds(save);
   const hasHourglass = hasSkill(save, SKILL_IDS.AUDIT_HOURGLASS);
+  const auditUnlocked =
+    isDivisionGateOpen(save) &&
+    (save.tracks.herbal.unlocked || save.tracks.acupuncture.unlocked);
 
   const [phase, setPhase] = useState<'briefing' | 'running' | 'settled'>('briefing');
   const [secondsLeft, setSecondsLeft] = useState(initialSeconds);
@@ -127,14 +130,35 @@ export function AuditGameView() {
           </div>
         </div>
 
-        <button
-          id="btn-start-audit-run"
-          type="button"
-          className="btn btn-primary btn-mobile-full"
-          onClick={startRun}
-        >
-          升座执印 · 开启 {initialSeconds} 秒极速审方
-        </button>
+        {!auditUnlocked ? (
+          <div className="callout-box callout-amber">
+            <strong style={{ fontFamily: 'var(--font-serif)' }}>
+              脚手架准入提示（先筑通识，再司审方）：
+            </strong>
+            <p style={{ marginTop: '0.4rem', fontSize: '0.9rem' }}>
+              审方核验涉及《中药学》十八反十九畏、《方剂学》寒热配伍及《针灸学》禁针与妊娠禁忌。请先修习《通识底座脉》开启「医馆分科」，并至少拜入<strong>「本草方药脉」</strong>或<strong>「经络针灸脉」</strong>其一后，方可升座执印审方！
+            </p>
+            <div style={{ marginTop: '0.75rem' }}>
+              <button
+                id="btn-audit-goto-tracks"
+                type="button"
+                className="btn btn-primary btn-mobile-full"
+                onClick={() => setActiveTab('tracks')}
+              >
+                前往杏林分科修习馆筑基拜师
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            id="btn-start-audit-run"
+            type="button"
+            className="btn btn-primary btn-mobile-full"
+            onClick={startRun}
+          >
+            升座执印 · 开启 {initialSeconds} 秒极速审方
+          </button>
+        )}
       </section>
     );
   }

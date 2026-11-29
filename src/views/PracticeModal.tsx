@@ -51,13 +51,13 @@ function ChallengeStepView({
   const [matchedLeftIndices, setMatchedLeftIndices] = useState<number[]>([]);
   const [matchingMistakes, setMatchingMistakes] = useState(0);
 
-  // Mode 3: Herbal Prescription state
+  // Mode 3: Herbal Prescription state (supports multiple herbs per role, e.g. Guizhi Tang / Xiao Chaihu Tang)
   const [activeRole, setActiveRole] = useState<FormulaRole>('君');
-  const [roleSlots, setRoleSlots] = useState<Record<FormulaRole, string | null>>({
-    君: null,
-    臣: null,
-    佐: null,
-    使: null,
+  const [roleSlots, setRoleSlots] = useState<Record<FormulaRole, string[]>>({
+    君: [],
+    臣: [],
+    佐: [],
+    使: [],
   });
 
   // Mode 4: Acupuncture Prescription state
@@ -83,7 +83,7 @@ function ChallengeStepView({
   }, [challenge, stepIdx]);
 
   const liveHerbWarnings = useMemo(() => {
-    const ids = Object.values(roleSlots).filter((x): x is string => Boolean(x));
+    const ids = Object.values(roleSlots).flat();
     return detectHerbIncompatibilities(ids);
   }, [roleSlots]);
 
@@ -150,19 +150,38 @@ function ChallengeStepView({
   };
 
   const handleHerbPick = (herbId: string) => {
-    if (attemptResult) return;
-    setRoleSlots((prev) => {
-      const updated = { ...prev };
-      for (const r of ROLES) {
-        if (updated[r] === herbId && r !== activeRole) {
-          updated[r] = null;
-        }
+    if (attemptResult || challenge.kind !== 'prescription_herb') return;
+    const reqForActive = challenge.formula.composition.filter(
+      (c) => c.role === activeRole
+    ).length;
+
+    const currentInActive = roleSlots[activeRole];
+    const isRemoving = currentInActive.includes(herbId);
+
+    const updated: Record<FormulaRole, string[]> = {
+      君: roleSlots.君.filter((id) => id !== herbId),
+      臣: roleSlots.臣.filter((id) => id !== herbId),
+      佐: roleSlots.佐.filter((id) => id !== herbId),
+      使: roleSlots.使.filter((id) => id !== herbId),
+    };
+
+    if (!isRemoving) {
+      if (reqForActive === 1) {
+        updated[activeRole] = [herbId];
+      } else {
+        updated[activeRole] = [...updated[activeRole], herbId];
       }
-      updated[activeRole] = updated[activeRole] === herbId ? null : herbId;
-      return updated;
-    });
-    const nextEmpty = ROLES.find((r) => r !== activeRole && !roleSlots[r]);
-    if (nextEmpty) setActiveRole(nextEmpty);
+    }
+
+    setRoleSlots(updated);
+
+    if (!isRemoving && updated[activeRole].length >= reqForActive) {
+      const nextIncomplete = ROLES.find((r) => {
+        const req = challenge.formula.composition.filter((c) => c.role === r).length;
+        return updated[r].length < req;
+      });
+      if (nextIncomplete) setActiveRole(nextIncomplete);
+    }
   };
 
   const moveSequenceItem = (idx: number, dir: -1 | 1) => {
@@ -332,8 +351,13 @@ function ChallengeStepView({
 
           <div className="role-slots-grid">
             {ROLES.map((role) => {
-              const assignedHerbId = roleSlots[role];
-              const herb = assignedHerbId ? herbsById[assignedHerbId] : null;
+              const assignedIds = roleSlots[role];
+              const reqCount = challenge.formula.composition.filter(
+                (c) => c.role === role
+              ).length;
+              const assignedNames = assignedIds
+                .map((id) => herbsById[id]?.name ?? id)
+                .join('、');
               return (
                 <button
                   key={role}
@@ -343,14 +367,16 @@ function ChallengeStepView({
                   disabled={Boolean(attemptResult)}
                   onClick={() => setActiveRole(role)}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
-                    <span className="tag tag-cinnabar">{role}药槽</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', gap: '0.25rem' }}>
+                    <span className="tag tag-cinnabar">
+                      {role}药 ({assignedIds.length}/{reqCount})
+                    </span>
                     {activeRole === role && !attemptResult && (
-                      <span style={{ fontSize: '0.74rem', color: 'var(--cinnabar)' }}>当前拣入</span>
+                      <span style={{ fontSize: '0.72rem', color: 'var(--cinnabar)' }}>当前拣入</span>
                     )}
                   </div>
-                  <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 700, fontSize: '1rem' }}>
-                    {herb ? herb.name : '点击下方药斗装入'}
+                  <div style={{ fontFamily: 'var(--font-serif)', fontWeight: 700, fontSize: '0.96rem' }}>
+                    {assignedNames || `需拣入 ${reqCount} 味`}
                   </div>
                 </button>
               );
@@ -366,12 +392,12 @@ function ChallengeStepView({
 
           <div>
             <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: '0.4rem' }}>
-              百子药斗（先点上方君/臣/佐/使槽，再点饮片装入）：
+              百子药斗（先点选上方君/臣/佐/使槽，再点选饮片装入或移除）：
             </div>
             <div className="herb-drawer-grid">
               {challenge.candidateHerbIds.map((hid) => {
                 const h = herbsById[hid];
-                const assignedRole = ROLES.find((r) => roleSlots[r] === hid);
+                const assignedRole = ROLES.find((r) => roleSlots[r].includes(hid));
                 return (
                   <button
                     key={hid}
@@ -393,7 +419,7 @@ function ChallengeStepView({
               <button
                 type="button"
                 className="btn btn-primary btn-mobile-full"
-                disabled={ROLES.some((r) => !roleSlots[r])}
+                disabled={ROLES.some((r) => roleSlots[r].length === 0)}
                 onClick={() => submitResult(evaluateHerbPrescription(challenge, roleSlots))}
               >
                 落印核验处方

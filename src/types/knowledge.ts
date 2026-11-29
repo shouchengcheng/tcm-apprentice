@@ -248,7 +248,7 @@ export interface YangshengData {
 export interface ClassicsPassageItem {
   id: string;
   chapterId: string;
-  book: '《黄帝内经》' | '《伤寒论》' | '《金匮要略》' | '《温病条辨》';
+  book: '《黄帝内经》' | '《伤寒论》' | '《金匮要略》' | '《温热论》' | '《温病条辨》';
   system: string;
   originalText: string;
   interpretation: string;
@@ -373,6 +373,7 @@ export interface RogueEnemyDef {
   debuffName: string;
   traitDesc: string;
   mistreatNature?: 'warm' | 'cold';
+  mistreatHeal?: number;
   apDrainEvery?: number;
 }
 

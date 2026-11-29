@@ -23,7 +23,7 @@ export function createInitialClinicState(): ClinicState {
   return {
     level: 1,
     facilities: {
-      pharmacy: { level: 1, linkedTrack: 'herbal' },
+      pharmacy: { level: 0, linkedTrack: 'herbal' },
       acuRoom: { level: 0, linkedTrack: 'acupuncture' },
       herbGarden: { level: 1, linkedTrack: 'foundation' },
       apprentice: { level: 0, linkedTrack: 'yangsheng' },
@@ -162,6 +162,8 @@ export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now())
         ? rec.linkedTrack
         : DEFAULT_FACILITY_TRACK_MAP[fid];
       facilities[fid] = { level, linkedTrack };
+    } else if (fid === 'pharmacy' && tracks.herbal.unlocked && !obj.clinic) {
+      facilities[fid] = { level: 1, linkedTrack: 'herbal' };
     } else if (fid === 'acuRoom' && tracks.acupuncture.unlocked && !obj.clinic) {
       // Bonus convenience when migrating an advanced v2 save that already unlocked acupuncture
       facilities[fid] = { level: 1, linkedTrack: 'acupuncture' };

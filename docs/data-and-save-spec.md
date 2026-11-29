@@ -88,7 +88,7 @@
 6. **`acu_prescriptions.json`**：针灸处方词条（含 `isPregnantCase`, `mainPointIds`, `auxPointIds`, `distractorPointIds`, `recommendedTechnique`, 经典针灸歌赋原典 `songMnemonic`）。
 7. **`tuina.json`**：包含 `manipulations`（推拿基本手法要领禁忌）与 `sequences`（伤科理筋整复标准步骤数组）。
 8. **`yangsheng.json`**：九种体质、药食同源与二十四节气调摄词条。
-9. **`classics.json`**：《黄帝内经》《伤寒论》《金匮要略》《温热论》《温病条辨》原典条文及 `sequenceChallenge` 卫气营血顺传排序。
+9. **`classics.json`**：`passages`（《黄帝内经》《伤寒论》《金匮要略》《温热论》《温病条辨》原典条文及 `sequenceChallenge` 卫气营血顺传排序）与 `shanghanQuotes`（供每日分享随机抽取的宋本《伤寒论》核心原文条文与经义按语）。
 10. **`synergies.json`**：
     - `cards`：游方行医单味中药/单穴卡牌属性（腧穴卡统一 `thermalNature: "neutral"` 体现经穴双向良性调节）；
     - `synergies`：药对、配穴及跨科「针药并用」羁绊加成规则；

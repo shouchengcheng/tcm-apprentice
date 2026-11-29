@@ -31,6 +31,7 @@ export function HomeView() {
     claimIdleGold,
     upgradeFacility,
     upgradeMainClinicHall,
+    openShareModal,
   } = useGame();
 
   const rankMeta = getGlobalRankMeta(save.player.globalRank);
@@ -154,6 +155,14 @@ export function HomeView() {
                 }}
               >
                 百宝阁秘技
+              </button>
+              <button
+                id="btn-home-daily-share"
+                type="button"
+                className="btn btn-sm"
+                onClick={openShareModal}
+              >
+                每日分享 · 同行交流
               </button>
             </div>
           </div>

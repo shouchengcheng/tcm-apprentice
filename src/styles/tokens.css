@@ -98,4 +98,7 @@
 
   --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
   --transition-med: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fixed pure-white backing for QR codes so Night theme preserves 100% scan contrast */
+  --qr-paper-bg: hsl(0, 0%, 100%);
 }

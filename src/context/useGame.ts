@@ -64,6 +64,9 @@ export interface GameContextValue {
   resetAllProgress: () => void;
   toast: string | null;
   notify: (msg: string) => void;
+  shareModalOpen: boolean;
+  openShareModal: () => void;
+  closeShareModal: () => void;
 }
 
 export const GameContext = createContext<GameContextValue | null>(null);

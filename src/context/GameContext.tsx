@@ -69,6 +69,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [activePractice, setActivePractice] = useState<PracticeSessionConfig | null>(null);
   const [practiceSessionNonce, setPracticeSessionNonce] = useState(0);
   const [toast, setToast] = useState<string | null>(null);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
 
   const todayStr = getTodayDateStr();
 
@@ -97,6 +98,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
+  }, []);
+
+  const openShareModal = useCallback(() => {
+    setShareModalOpen(true);
+  }, []);
+
+  const closeShareModal = useCallback(() => {
+    setShareModalOpen(false);
   }, []);
 
   useEffect(() => {
@@ -373,6 +382,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       resetAllProgress,
       toast,
       notify,
+      shareModalOpen,
+      openShareModal,
+      closeShareModal,
     }),
     [
       save,
@@ -405,6 +417,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       resetAllProgress,
       toast,
       notify,
+      shareModalOpen,
+      openShareModal,
+      closeShareModal,
     ]
   );
 

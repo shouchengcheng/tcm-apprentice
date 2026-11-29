@@ -97,7 +97,10 @@ tcm-apprentice/
     │   ├── miniGames.ts             # 五类基础实训题目组装与实时配伍/针刺禁忌检测
     │   ├── prescriptionAudit.ts     # 120 秒极速审方官洗牌判定与 70% 防盲猜结算
     │   ├── roguelikeDeck.ts         # 五驿游方卡牌战斗、羁绊预览、十八反与寒热误治引擎
-    │   └── consultation.ts          # 坐堂问诊 AP 采集、定证与多科复合施治协同评分
+    │   ├── consultation.ts          # 坐堂问诊 AP 采集、定证与多科复合施治协同评分
+    │   └── dailyShare.ts            # 每日随机中医原典/知识点抽取与公开游戏分享链接解析器
+    ├── assets/
+    │   └── wechat-exchange-qr.jpg   # 同行学术交流与问题建议微信二维码静态资源
     ├── context/
     │   ├── useGame.ts               # 全局状态 Context 接口与自定义 Hook
     │   └── GameContext.tsx          # 连接 Storage、60s 放置轮询与各引擎动作的状态容器
@@ -114,7 +117,8 @@ tcm-apprentice/
         ├── ClinicView.tsx           # 坐堂问诊室视图
         ├── CompendiumView.tsx       # 万卷藏书全科图鉴
         ├── ShopSkillsView.tsx       # 杏林百宝阁
-        └── SaveManageModal.tsx      # 度牒存档导入导出弹窗
+        ├── SaveManageModal.tsx      # 度牒存档导入导出弹窗
+        └── DailyShareModal.tsx      # 每日杏林日签、游戏地址分享与同行交流二维码弹窗
 ```
 
 ---
@@ -122,7 +126,7 @@ tcm-apprentice/
 ## 3. 响应式与移动端适配架构
 
 - **导航自适应**：桌面端（`> 768px`）渲染古籍书签式横排主导航；手机端（`<= 768px`）自动切换为固定底栏（6 枚篆印字标按钮），配合 `env(safe-area-inset-bottom)` 避开全面屏手势条。
-- **底部抽屉沙盒（Bottom Sheet）**：`PracticeModal` 与 `SaveManageModal` 在 `<= 680px` 视口下贴底展开（`max-height: 92dvh`），君臣佐使四药槽自适应重排为 `2 × 2` 网格，单屏即可同时观察药槽与百子药斗。
+- **底部抽屉沙盒（Bottom Sheet）**：`PracticeModal`、`SaveManageModal` 与 `DailyShareModal` 在 `<= 680px` 视口下贴底展开（`max-height: 92dvh`），君臣佐使四药槽自适应重排为 `2 × 2` 网格，单屏即可同时观察药槽与百子药斗；二维码容器固定白底内衬确保暗黑夜读模式下扫码识别率 100%。
 - **防溢出与防误缩放**：网格采用 `minmax(min(100%, 300px), 1fr)` 杜绝窄屏横向滚动条；输入框在小屏统一 `font-size: 16px` 阻止 iOS Safari 自动放大页面。
 
 ---

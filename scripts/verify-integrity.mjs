@@ -206,6 +206,28 @@ assert.deepEqual(v3Decoded, v3Fresh);
 const fname = codecMod.getDefaultSaveFilename(new Date(2026, 10, 29));
 assert.equal(fname, 'tcm-apprentice-save-20261129.json');
 
+// 3. Verify Daily Share Shanghan Lun Quotes & WeChat QR Asset
+assert(
+  Array.isArray(cls.shanghanQuotes) && cls.shanghanQuotes.length >= 15,
+  'classics.json must provide at least 15 authentic Shanghan Lun daily quotes'
+);
+const seenShanghanIds = new Set();
+for (const sq of cls.shanghanQuotes) {
+  assert(sq.id && !seenShanghanIds.has(sq.id), `Duplicate or missing shanghanQuote id: ${sq.id}`);
+  seenShanghanIds.add(sq.id);
+  assert(sq.clauseLabel && sq.quote && sq.commentary, `Incomplete shanghanQuote entry: ${sq.id}`);
+}
+
+const qrAssetPath = path.join(rootDir, 'src', 'assets', 'wechat-exchange-qr.jpg');
+assert(fs.existsSync(qrAssetPath), 'Missing WeChat exchange QR asset: src/assets/wechat-exchange-qr.jpg');
+assert(fs.statSync(qrAssetPath).size > 10_000, 'WeChat QR asset file appears truncated or empty');
+
+const dailyShareSrc = fs.readFileSync(path.join(rootDir, 'src', 'engine', 'dailyShare.ts'), 'utf8');
+assert(
+  dailyShareSrc.includes('https://shouchengcheng.github.io/tcm-apprentice/'),
+  'dailyShare.ts must define canonical OFFICIAL_GAME_URL fallback'
+);
+
 console.log(
-  '[verify] Backward-compatibility migration OK: v2.0.0 JSON, TCM_SAVE_V2 Base64, v3.0.0 round-trip, and YYYYMMDD filename verified!'
+  `[verify] Backward-compatibility migration & Daily Share OK: ${cls.shanghanQuotes.length}《伤寒论》clauses, v2.0.0 JSON, TCM_SAVE_V2 Base64, v3.0.0 round-trip, and WeChat QR verified!`
 );

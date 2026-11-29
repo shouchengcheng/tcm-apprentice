@@ -621,3 +621,101 @@
     justify-content: flex-end;
   }
 }
+
+/* Daily Share & Peer Exchange Modal */
+.daily-wisdom-card {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas-subtle);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 0 0 2px var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.daily-wisdom-quote {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.68;
+  color: var(--text-primary);
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--cinnabar);
+  background: var(--bg-surface);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+.share-url-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.share-url-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 0.48rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-canvas-subtle);
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.wechat-exchange-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.wechat-qr-frame {
+  flex: 0 0 auto;
+  width: 176px;
+  padding: 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--qr-paper-bg);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-paper);
+  margin: 0 auto;
+}
+
+.wechat-qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xs);
+}
+
+.wechat-exchange-info {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+@media (max-width: 680px) {
+  .daily-wisdom-card {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .daily-wisdom-quote {
+    font-size: 0.95rem;
+  }
+
+  .wechat-exchange-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.9rem;
+  }
+
+  .wechat-qr-frame {
+    width: 168px;
+  }
+}

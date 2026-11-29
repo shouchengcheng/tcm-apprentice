@@ -5,6 +5,7 @@ import { getGlobalRankMeta } from './engine/skills';
 import { AuditGameView } from './views/AuditGameView';
 import { ClinicView } from './views/ClinicView';
 import { CompendiumView } from './views/CompendiumView';
+import { DailyShareModal } from './views/DailyShareModal';
 import { HomeView } from './views/HomeView';
 import { PracticeModal } from './views/PracticeModal';
 import { RoguelikeView } from './views/RoguelikeView';
@@ -23,6 +24,9 @@ function AppShell() {
     setArchiveSubTab,
     dueReviewCount,
     toast,
+    shareModalOpen,
+    openShareModal,
+    closeShareModal,
   } = useGame();
 
   const [saveModalOpen, setSaveModalOpen] = useState(false);
@@ -70,6 +74,15 @@ function AppShell() {
             {/* Mobile Quick Action Buttons */}
             <div className="header-actions-mobile">
               <button
+                id="btn-share-mobile"
+                type="button"
+                className="btn btn-sm"
+                onClick={openShareModal}
+                aria-label="每日分享与同行交流"
+              >
+                分享
+              </button>
+              <button
                 type="button"
                 className="btn btn-sm"
                 onClick={toggleTheme}
@@ -106,6 +119,16 @@ function AppShell() {
 
             {/* Desktop Action Buttons */}
             <div className="header-actions header-actions-desktop">
+              <button
+                id="btn-open-share-modal"
+                type="button"
+                className="btn btn-sm"
+                onClick={openShareModal}
+                title="查看今日中医日签、快速分享游戏地址及同行微信交流"
+              >
+                每日分享
+              </button>
+
               <button
                 id="btn-theme-toggle"
                 type="button"
@@ -207,6 +230,9 @@ function AppShell() {
 
       {/* Save / Load Archive Modal */}
       <SaveManageModal open={saveModalOpen} onClose={() => setSaveModalOpen(false)} />
+
+      {/* Daily Wisdom Share & Peer WeChat Exchange Modal */}
+      <DailyShareModal open={shareModalOpen} onClose={closeShareModal} />
 
       {/* Toast Feedback */}
       {toast && (

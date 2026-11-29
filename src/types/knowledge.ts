@@ -261,8 +261,17 @@ export interface ClassicsPassageItem {
   };
 }
 
+export interface ShanghanQuoteItem {
+  id: string;
+  clauseLabel: string;
+  category: string;
+  quote: string;
+  commentary: string;
+}
+
 export interface ClassicsData {
   passages: ClassicsPassageItem[];
+  shanghanQuotes: ShanghanQuoteItem[];
 }
 
 export type FourExamKey = 'inspection' | 'auscultation' | 'inquiry' | 'palpation';

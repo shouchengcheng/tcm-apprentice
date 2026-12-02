@@ -96,7 +96,7 @@
 所有静态题库位于 `src/data/`，严格对齐高等中医药院校规划教材与经典原著，无需改动任何 TypeScript 逻辑即可按 Schema 增补内容：
 
 1. **`curriculum.json`**：配置 `globalRanks`（5 阶医衔）、`trackLevelExpThresholds`、`divisionGate`（分科门槛）、`tracksMeta`（六脉描述）、`chapters`（章节树及包含的 `itemIds` 数组）与 `skills`（百宝阁辅助秘技）。
-2. **`foundation.json`**：通识概念词条（含 `term`, `definition`, `clinicalPearl`, `pairLeft`, `pairRight`, `quiz`）。
+2. **`foundation.json`**：通识、临床三基与中医执医高频理论词条（覆盖《中医基础理论》《中医诊断学》《中医临床“三基”训练·医师分册》及《中医执业医师资格考试通关题库》考纲，含 `term`, `definition`, `clinicalPearl`, `pairLeft`, `pairRight`, `quiz`）。
 3. **`herbs.json`**：中药词条（含 `nature`, `flavors`, `meridians`, `efficacy`, `dosage`, `incompatibilities` 十八反/十九畏目标药 ID 列表与 `quiz`）。
 4. **`formulas.json`**：方剂词条（含清·汪昂《汤头歌诀》原句 `songMnemonic`、`composition` 完整原方君臣佐使映射——支持同一君/臣/佐/使角色配置多味 `herbId`，以及 `distractorHerbIds` 干扰药 ID）。
 5. **`acupoints.json`**：腧穴词条（含 `code`, `meridian`, `location`, `specialTags` 特定穴标签、`contraindication` 禁针/禁深刺/孕妇禁刺原因与 `quiz`）。

@@ -770,6 +770,60 @@
       "shouldApprove": true,
       "explanation": "合规祖方！四物汤补血调血、动静相宜（熟地白芍静守养血，当归川芎动行活血），无十八反冲突，准予发药。",
       "relatedKnowledgeIds": ["herb_shudihuang", "herb_chuanxiong", "form_siwutang"]
+    },
+    {
+      "id": "audit_21",
+      "patient": "赵大叔 · 男 · 44岁",
+      "diagnosis": "大肠湿热痢疾初起（腹痛剧烈、下痢赤白脓血、里急后重、肛门灼热、苔黄腻）",
+      "rxType": "汤液内服方",
+      "itemsText": "赤石脂 18g、禹余粮 18g、诃子 12g、罂粟壳 9g（重用涩肠固脱止泻）",
+      "shouldApprove": false,
+      "violationCategory": "实证误补涩（闭门留寇）",
+      "explanation": "立即驳回！湿热痢疾初起属实邪壅滞大肠，须清热化湿、调气行血导邪外出；过早重用涩肠止泻药将致湿热邪毒留恋肠腑，犯「闭门留寇」大忌！",
+      "relatedKnowledgeIds": ["found_sj_kn_02"]
+    },
+    {
+      "id": "audit_22",
+      "patient": "钱老太 · 女 · 71岁",
+      "diagnosis": "中风中脏腑·阳闭危候（突发昏仆、牙关紧闭、两手握固、面赤气粗、苔黄腻脉弦滑数）",
+      "rxType": "急症汤液方",
+      "itemsText": "大剂参附汤：红参 30g、炮附子 15g（先煎）、干姜 12g、炙甘草 9g（温阳固脱）",
+      "shouldApprove": false,
+      "violationCategory": "急症闭脱误治红线",
+      "explanation": "必须驳回！患者牙关紧闭、两手握固、面赤苔黄腻属痰热内闭之「阳闭证」，急当安宫牛黄丸辛凉开窍；误投参附温补无异助火闭邪，酿成大祸！",
+      "relatedKnowledgeIds": ["found_sj_sk_09", "found_sj_kn_07"]
+    },
+    {
+      "id": "audit_23",
+      "patient": "孙先生 · 男 · 52岁",
+      "diagnosis": "肾阳虚衰五更泄泻（黎明前腹痛肠鸣即泻、泻后痛减、畏寒肢冷、腰膝酸软）",
+      "rxType": "汤液内服方",
+      "itemsText": "四神丸加减：补骨脂 12g、肉豆蔻 9g、吴茱萸 6g、五味子 6g、生姜大枣为引",
+      "shouldApprove": true,
+      "explanation": "合规对证名方！黎明前五更泄泻属命门火衰、脾失温煦，四神丸温肾暖脾、固肠止泻切中病机，剂量配伍无禁忌，准予发药。",
+      "relatedKnowledgeIds": ["found_ex_cl_03"]
+    },
+    {
+      "id": "audit_24",
+      "patient": "李女士 · 女 · 30岁（孕十二周）",
+      "diagnosis": "妊娠早期偶发腹胀便秘",
+      "rxType": "汤液内服方",
+      "itemsText": "三棱 9g、莪术 9g、水蛭 6g、甘遂 3g（破血逐水通便）",
+      "shouldApprove": false,
+      "violationCategory": "妊娠禁用破血峻下药红线",
+      "explanation": "严厉驳回！三棱、莪术、水蛭为破血逐瘀猛药，甘遂为峻下逐水剧毒药，四味均属《中药学》与妇科三基明确「妊娠禁用」红线，极易导致堕胎流产！",
+      "relatedKnowledgeIds": ["found_sj_kn_08", "herb_gansui"]
+    },
+    {
+      "id": "audit_25",
+      "patient": "周伯父 · 男 · 63岁",
+      "diagnosis": "痛痹寒湿痹阻（双膝关节冷痛剧烈、遇寒加重、得热痛减）",
+      "rxType": "汤液内服方",
+      "itemsText": "制川乌 6g、生草乌 6g（未标先煎久煎，与其他药同煎 15 分钟即服）",
+      "shouldApprove": false,
+      "violationCategory": "有毒中药煎服法安全红线",
+      "explanation": "必须驳回！川乌、草乌含剧毒乌头碱，不仅生品严禁轻率内服，且炮制品必须明确标注「先煎 30~60 分钟至口尝无麻舌感」，同煎 15 分钟极易引发致死性心律失常！",
+      "relatedKnowledgeIds": ["found_sj_sk_06", "found_sj_sk_10", "herb_wutou"]
     }
   ]
 }

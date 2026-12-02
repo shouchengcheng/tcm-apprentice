@@ -279,6 +279,35 @@
       "summary": "涵盖常见热型、心肺听诊、血钾危急值、房颤与心梗心电图、高血压糖尿病标准、法定传染病、《中医药法》与《医师法》。"
     },
     {
+      "id": "foundation_pitfalls_8",
+      "track": "foundation",
+      "order": 8,
+      "title": "卷八 · 临床高频易错易混案例辨析",
+      "subtitle": "同名异方 · 真假寒热 · 虚实陷阱专项突破",
+      "requiredTrackLevel": 3,
+      "prerequisiteChapterId": "foundation_sanji_skills_5",
+      "unlockCostGold": 35,
+      "supportedModes": ["quiz", "matching"],
+      "itemIds": [
+        "found_pit_01",
+        "found_pit_02",
+        "found_pit_03",
+        "found_pit_04",
+        "found_pit_05",
+        "found_pit_06",
+        "found_pit_07",
+        "found_pit_08",
+        "found_pit_09",
+        "found_pit_10",
+        "found_pit_11",
+        "found_pit_12",
+        "found_pit_13",
+        "found_pit_14",
+        "found_pit_15"
+      ],
+      "summary": "专攻三四逆方、太阳四方、白虎承气、真寒假热与血虚发热、蓄水蓄血、虚秘实秘、闭脱三证、乳痈乳癖与生熟炮制十五大临床易混陷阱。"
+    },
+    {
       "id": "herbal_bencao_1",
       "track": "herbal",
       "order": 1,

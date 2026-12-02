@@ -952,6 +952,396 @@
       ],
       "masterComment": "四逆汤与四逆散仅一字之差，前者治少阴阴寒内盛之「寒厥」（脉微细、下利清谷），后者治肝脾阳气内郁之「郁厥」（脉弦、胸腹温），学医者不可不察！",
       "relatedKnowledgeIds": ["herb_chaihu", "herb_baishao", "herb_zhishi", "form_sinisan", "acu_li4", "acu_lr3", "ys_qiyu"]
+    },
+    {
+      "id": "case_zhenhan_jiare",
+      "title": "寒极似热 · 阴盛格阳真寒假热陷阱案",
+      "difficulty": 3,
+      "requiredRank": 3,
+      "patientProfile": {
+        "name": "陆老翁",
+        "gender": "男",
+        "age": 66,
+        "occupation": "冬日渡船夫",
+        "solarTerm": "大寒"
+      },
+      "chiefComplaint": "久病脾肾虚寒，昨起忽觉身热躁扰、两颧潮红、口渴欲饮，家人疑其「高热上火」急请清热。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "虽两颧泛红如涂脂妆（戴阳），但神情萎靡蜷卧；舌质淡胖水滑，苔白润而不燥。",
+          "keyClues": ["颧红如妆却神萎蜷卧（戴阳假热）", "舌淡胖苔白滑（内无真热）"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "语声低微无力，偶有微喘，口中无秽臭气味。",
+          "keyClues": ["声低气息微弱（阳气衰微）", "无实热口臭"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问寒热二便",
+          "summary": "虽自觉身热躁扰，却反欲厚盖衣被；口渴却只喜热饮且每次仅呷一两口；下利清谷、小便清长。",
+          "keyClues": ["身热反欲盖衣被、渴喜热饮不多饮", "下利清谷、小便清长（真寒铁证）"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切寸口脉象",
+          "summary": "寸口脉初按似浮大，重按豁然空虚无根（浮大无根）；触其四肢厥冷、腹凉喜温。",
+          "keyClues": ["脉浮大而重按无根（虚阳浮越）", "四肢厥冷"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_8_correct",
+          "name": "阴盛格阳 · 真寒假热危候（戴阳证）",
+          "isCorrect": true,
+          "analysis": "身热颧红烦渴乃阴寒内盛格拒虚阳于外之假热象；欲盖衣被、渴喜热饮、尿清长、舌淡白滑、脉浮大无根皆为真寒铁证！"
+        },
+        {
+          "id": "syn_8_w1",
+          "name": "阳明气分大热炽盛证",
+          "isCorrect": false,
+          "analysis": "经典临床大坑！阳明大热必恶热喜冷饮、尿短赤、舌红苔黄燥、脉洪大有力，本案四诊全系真寒，误投白虎汤必致亡阳危候！"
+        },
+        {
+          "id": "syn_8_w2",
+          "name": "阳明腑实燥结证",
+          "isCorrect": false,
+          "analysis": "患者下利清谷而非大便燥结，腹凉喜温而非硬满拒按。"
+        },
+        {
+          "id": "syn_8_w3",
+          "name": "肝火上炎面红目赤证",
+          "isCorrect": false,
+          "analysis": "肝火上炎脉必弦数有力、口苦急躁，与本案脉浮大无根、神萎蜷卧完全相反。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h8_good",
+            "label": "通脉四逆汤意（炮附子先煎、干姜、炙甘草，冷服反佐）",
+            "sublabel": "破阴回阳、热因热用，反佐冷服防格拒呕吐",
+            "score": 70,
+            "feedback": "明察秋毫！真寒假热须以「热因热用」破阴回阳，重用姜附温复少阴真阳，且汤药放温/微凉频服以防寒热格拒，堪称国手！"
+          },
+          {
+            "id": "rx_h8_bad",
+            "label": "白虎汤（生石膏、知母、粳米、炙甘草）辛寒直折",
+            "sublabel": "被假热迷惑，苦寒大凉直折残阳",
+            "score": -35,
+            "isContraindicated": true,
+            "feedback": "致命误治！阴盛格阳真寒假热误投生石膏知母大寒直折，瞬间熄灭一线残阳，立生亡阳险象！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a8_good",
+            "label": "重灸关元、气海、神阙（隔盐/隔姜灸）配足三里温针灸",
+            "sublabel": "大艾壮温补元阳、引火归元（神阙仅灸不针）",
+            "score": 64,
+            "feedback": "外治神来之笔！隔盐灸神阙合重灸关元、气海大回元阳，恪守神阙禁针仅灸之铁律，引浮越虚阳归于下焦命门！"
+          },
+          {
+            "id": "rx_a8_bad",
+            "label": "大椎三棱针点刺放血泻热 + 深刺神阙",
+            "sublabel": "误作实热刺血且犯禁针红线",
+            "score": -35,
+            "isContraindicated": true,
+            "feedback": "双重医疗红线！真寒假热严禁放血泻热，且神阙穴绝对禁针！"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t8_good",
+            "label": "掌擦涌泉、摩关元命门至透热",
+            "sublabel": "温煦下元，引浮阳下行归根",
+            "score": 48,
+            "feedback": "擦涌泉、命门温通肾阳，配合内服回阳药相得益彰。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y8_good",
+            "label": "阳虚质危后调护：绝对避寒保暖、温粥生姜汤频呷，忌生冷寒凉水果",
+            "sublabel": "固护阳气，防复感寒邪",
+            "score": 40,
+            "feedback": "瘥后温养脾肾阳气，切合阳虚质调摄要领。"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_8_master",
+          "name": "热因热用 · 姜附灸关回阳",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h8_good", "rx_a8_good"],
+          "bonusScore": 30,
+          "bonusGold": 45,
+          "rationale": "通脉四逆内破沉阴，重灸关元神阙外固元阳，内外合攻引火归元，化险为夷！"
+        }
+      ],
+      "masterComment": "真寒假热乃临床最凶险的「白虎汤陷阱」：宁凭舌淡苔白滑、尿清长、渴喜热饮、脉浮大无根之真寒，绝不被颧红身热之假象迷惑！",
+      "relatedKnowledgeIds": ["found_sj_th_05", "found_pit_04", "herb_fuzi", "herb_ganjiang", "acu_cv8", "acu_cv4", "ys_yangxu"]
+    },
+    {
+      "id": "case_xuxue_xushui",
+      "title": "少腹急结 · 太阳蓄血与蓄水辨析案",
+      "difficulty": 3,
+      "requiredRank": 3,
+      "patientProfile": {
+        "name": "沈镖师",
+        "gender": "男",
+        "age": 38,
+        "occupation": "走镖护院",
+        "solarTerm": "立秋"
+      },
+      "chiefComplaint": "外感发热五日未愈，昨夜起突发少腹急结拘急、烦躁不安几欲狂乱，自疑「小便不通水停下焦」。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "神情烦躁不安、坐卧不宁、目光躁动；舌质紫黯、边尖可见明显瘀点，苔薄黄。",
+          "keyClues": ["神躁如狂", "舌质紫黯有瘀点（瘀热内结血分）"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "语声高亢急促、偶发谵语烦骂，无咳嗽痰鸣。",
+          "keyClues": ["烦躁语亢偶谵（瘀热上扰心神）"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问二便寒热",
+          "summary": "入夜发热更甚，少腹拘急疼痛拒按；**细问小便却清长通利无阻**，大便色黑如漆。",
+          "keyClues": ["小便自利清长（排除蓄水证铁证！）", "少腹急结、大便色黑、入夜热甚"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切脉按腹",
+          "summary": "按其少腹部拘急硬满拒按；寸口脉沉涩而数。",
+          "keyClues": ["脉沉涩数（瘀热互结）", "少腹急结拒按"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_9_correct",
+          "name": "太阳下焦蓄血证（瘀热互结）",
+          "isCorrect": true,
+          "analysis": "太阳表邪化热与瘀血互结下焦：少腹急结、其人如狂、舌紫黯、大便色黑，且最关键为「小便自利」，乃典型桃核承气汤证！"
+        },
+        {
+          "id": "syn_9_w1",
+          "name": "太阳膀胱蓄水证（五苓散证）",
+          "isCorrect": false,
+          "analysis": "最易混淆项！膀胱蓄水证必见「小便不利、口渴水入则吐」且神志清，本案小便自利且其人如狂，绝非蓄水！"
+        },
+        {
+          "id": "syn_9_w2",
+          "name": "阳明气分无形热盛证",
+          "isCorrect": false,
+          "analysis": "阳明气分热盛无少腹急结、舌紫黯瘀点及便黑之瘀血征象。"
+        },
+        {
+          "id": "syn_9_w3",
+          "name": "心脾两虚心悸失眠证",
+          "isCorrect": false,
+          "analysis": "患者外感热病起病急、少腹急结脉沉涩数，属实证瘀热而非心脾两虚。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h9_good",
+            "label": "桃核承气汤（桃仁、大黄、桂枝、芒硝、炙甘草）",
+            "sublabel": "破血下瘀、泻热通腑，导下焦瘀热下行",
+            "score": 68,
+            "feedback": "直击要害！《伤寒论》第 106 条「太阳病不解，热结膀胱，其人如狂……少腹急结者，乃可攻之，宜桃核承气汤」，辨清蓄血非蓄水，堪称精准！"
+          },
+          {
+            "id": "rx_h9_mid",
+            "label": "五苓散（猪苓、茯苓、泽泻、白术、桂枝）淡渗利水",
+            "sublabel": "误将蓄血作蓄水，利水无功反耗津液",
+            "score": 8,
+            "feedback": "辨证失误！患者小便本自利，误用五苓散淡渗利水不仅不除下焦瘀热，反耗伤阴液加重烦狂！"
+          },
+          {
+            "id": "rx_h9_bad",
+            "label": "理中丸合四逆汤大辛大热温补",
+            "sublabel": "实热瘀结误投温热，火上浇油",
+            "score": -25,
+            "isContraindicated": true,
+            "feedback": "大谬！下焦瘀热如狂误投姜附大热，必致热炽血溢、发狂加重！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a9_good",
+            "label": "针刺三阴交、太冲、内关、血海（泻法活血宁心）",
+            "sublabel": "清热活血散瘀，宁神定志解狂躁",
+            "score": 60,
+            "feedback": "三阴交、血海、太冲活血化瘀通下焦，配内关清心定志，与桃核承气汤协同起效！"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t9_good",
+            "label": "轻点按内关、神门安神（少腹拒按处严禁重力按揉）",
+            "sublabel": "宁心稳神，避开实证拒按痛点防伤络",
+            "score": 44,
+            "feedback": "审慎得法！实瘀少腹拒按不妄施重压，取远端心包经穴宁神辅助。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y9_good",
+            "label": "血瘀质善后：清淡温软饮食，瘥后山楂丹参代茶饮，忌辛辣炙煿",
+            "sublabel": "活血防瘀，清热防复",
+            "score": 38,
+            "feedback": "切合血瘀质与热病善后调摄原则。"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_9_master",
+          "name": "逐瘀定狂 · 针药清下焦",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h9_good", "rx_a9_good"],
+          "bonusScore": 28,
+          "bonusGold": 42,
+          "rationale": "桃核承气汤破血逐瘀于内，太冲三阴交内关活血定志于外，瘀热既下则狂躁立平！"
+        }
+      ],
+      "masterComment": "《伤寒论》太阳蓄水与蓄血仅一问之差：问小便——小便不利为蓄水（五苓散），小便自利为蓄血（桃核承气汤）！",
+      "relatedKnowledgeIds": ["found_pit_05", "herb_dahuang", "herb_guizhi", "acu_sp6", "acu_lr3", "acu_pc6", "ys_xueyu"]
+    },
+    {
+      "id": "case_qixu_bianmi",
+      "title": "临厕努挣 · 老年气虚便秘防误下案",
+      "difficulty": 2,
+      "requiredRank": 2,
+      "patientProfile": {
+        "name": "宋老伯",
+        "gender": "男",
+        "age": 72,
+        "occupation": "退休账房",
+        "solarTerm": "寒露"
+      },
+      "chiefComplaint": "大便五日未解，自觉有便意却排解困难，恳请医师开具「泻药大黄」速通大便。",
+      "fourExams": {
+        "inspection": {
+          "cost": 1,
+          "label": "望神色舌象",
+          "summary": "面色白光白少华、神疲乏力；舌质淡嫩胖大、边有齿痕，苔薄白。",
+          "keyClues": ["舌淡胖嫩有齿痕（气虚典型舌象）", "无舌红苔黄燥热象"]
+        },
+        "auscultation": {
+          "cost": 1,
+          "label": "闻声息气味",
+          "summary": "语声低怯、少气懒言，动则微喘，无口臭酸腐气味。",
+          "keyClues": ["少气懒言声低（肺脾气虚）"]
+        },
+        "inquiry": {
+          "cost": 1,
+          "label": "问大便与兼症",
+          "summary": "虽有便意，但临厕努挣乏力、**稍用力即大汗淋漓、气短心慌**，便后疲惫不堪；偶解出粪便**质地并不干硬**。",
+          "keyClues": ["临厕努挣汗出短气", "便质并不干硬（排除热秘铁证！）"]
+        },
+        "palpation": {
+          "cost": 1,
+          "label": "切脉按腹",
+          "summary": "腹部柔软不硬、无拒按压痛；寸口脉虚弱无力。",
+          "keyClues": ["脉虚弱、腹软不拒按（属虚非实）"]
+        }
+      },
+      "syndromeOptions": [
+        {
+          "id": "syn_10_correct",
+          "name": "肺脾气虚 · 大肠传送无力便秘证",
+          "isCorrect": true,
+          "analysis": "虽有便意却努挣汗出短气、便质并不干硬、舌淡胖齿痕、脉虚弱，属典型气虚便秘，治宜益气润肠，切忌苦寒攻下！"
+        },
+        {
+          "id": "syn_10_w1",
+          "name": "阳明热结实秘证",
+          "isCorrect": false,
+          "analysis": "高发误诊陷阱！阳明实秘必见大便干硬如羊屎、腹硬拒按、苔黄燥、脉滑实，与本案便质不干、努挣汗出截然相反。"
+        },
+        {
+          "id": "syn_10_w2",
+          "name": "肝郁气滞秘结证",
+          "isCorrect": false,
+          "analysis": "气秘多伴嗳气频作、胸胁痞满、脉弦，而非气短自汗、舌淡胖脉虚。"
+        },
+        {
+          "id": "syn_10_w3",
+          "name": "大肠湿热痢疾证",
+          "isCorrect": false,
+          "analysis": "患者无下痢赤白脓血、肛门灼热与苔黄腻。"
+        }
+      ],
+      "modalities": {
+        "herbal": [
+          {
+            "id": "rx_h10_good",
+            "label": "黄芪汤（炙黄芪、陈皮、火麻仁、白蜜）加白术",
+            "sublabel": "大补脾肺之气以行舟，佐润肠通便而不伤正",
+            "score": 66,
+            "feedback": "深得塞因塞用之妙！重用黄芪、白术补气托送，陈皮理气防壅，火麻仁白蜜润肠，气足则大便自通！"
+          },
+          {
+            "id": "rx_h10_bad",
+            "label": "大承气汤（生大黄、芒硝、枳实、厚朴）峻下通便",
+            "sublabel": "不辨虚实见秘即下，苦寒峻下重伤老年元气",
+            "score": -30,
+            "isContraindicated": true,
+            "feedback": "严厉警示！高龄气虚便秘误投大承气汤苦寒峻下，不仅越下越秘，更易致大汗虚脱！"
+          }
+        ],
+        "acupuncture": [
+          {
+            "id": "rx_a10_good",
+            "label": "针刺足三里、天枢、脾俞、气海（毫针补法，可配艾灸）",
+            "sublabel": "健脾益气、调畅大肠腑气（非孕安全）",
+            "score": 60,
+            "feedback": "足三里、气海、脾俞补中益气，配大肠募穴天枢调理传导，补而不滞！"
+          }
+        ],
+        "tuina": [
+          {
+            "id": "rx_t10_good",
+            "label": "顺时针柔和摩腹 + 轻揉中脘、天枢、足三里",
+            "sublabel": "顺大肠走向温和助运，扶助脾胃推动之气",
+            "score": 52,
+            "feedback": "顺时针摩腹温和导滞助运，最适合高龄气虚便秘患者日常调护。"
+          }
+        ],
+        "yangsheng": [
+          {
+            "id": "rx_y10_good",
+            "label": "气虚质调摄：山药红枣粥温补脾气，养成晨起定时如厕习惯，忌自行滥服番泻叶",
+            "sublabel": "培补后天，戒除刺激性泻药依赖",
+            "score": 42,
+            "feedback": "切中老年人滥用番泻叶/大黄导致结肠黑变病与气虚加重的临床痛点！"
+          }
+        ]
+      },
+      "synergyRules": [
+        {
+          "id": "syn_10_master",
+          "name": "以补开塞 · 益气通腑协同",
+          "requiredTracks": ["herbal", "acupuncture"],
+          "requiredOptionIds": ["rx_h10_good", "rx_a10_good"],
+          "bonusScore": 26,
+          "bonusGold": 36,
+          "rationale": "黄芪汤内益脾肺之气，足三里天枢外鼓大肠腑气，完美践行「塞因塞用」治法！"
+        }
+      ],
+      "masterComment": "临床见便秘切莫反射性开大黄！凡「虽有便意、努挣汗出短气、便质不干」者属气虚秘，当用黄芪汤「塞因塞用」益气行舟。",
+      "relatedKnowledgeIds": ["found_pit_11", "found_sj_th_08", "herb_huangqi", "herb_baizhu", "acu_st36", "acu_st25", "ys_qixu"]
     }
   ]
 }

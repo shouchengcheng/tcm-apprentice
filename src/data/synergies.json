@@ -824,6 +824,60 @@
       "violationCategory": "有毒中药煎服法安全红线",
       "explanation": "必须驳回！川乌、草乌含剧毒乌头碱，不仅生品严禁轻率内服，且炮制品必须明确标注「先煎 30~60 分钟至口尝无麻舌感」，同煎 15 分钟极易引发致死性心律失常！",
       "relatedKnowledgeIds": ["found_sj_sk_06", "found_sj_sk_10", "herb_wutou"]
+    },
+    {
+      "id": "audit_26",
+      "patient": "吴姑娘 · 女 · 24岁（未孕）",
+      "diagnosis": "血虚寒凝经脉厥冷（冬日手足厥寒、指端冻疮麻木、面色淡白、脉细欲绝、无胁痛）",
+      "rxType": "汤液内服方",
+      "itemsText": "四逆散：柴胡 9g、白芍 9g、枳实 9g、炙甘草 6g（疏肝透郁）",
+      "shouldApprove": false,
+      "violationCategory": "同名异方混淆（四逆散误代当归四逆汤）",
+      "explanation": "立即驳回！患者手足厥寒、脉细欲绝、冻疮麻木属血虚寒凝经脉，应投「当归四逆汤」养血温经散寒；误开「四逆散」柴胡枳实疏肝破气不仅无温经之效，反耗营血！",
+      "relatedKnowledgeIds": ["found_pit_01", "form_sinisan"]
+    },
+    {
+      "id": "audit_27",
+      "patient": "宋老伯 · 男 · 72岁",
+      "diagnosis": "脾肺气虚便秘（虽有便意、临厕努挣汗出短气、便质并不干硬、舌淡胖脉虚）",
+      "rxType": "汤液内服方",
+      "itemsText": "大承气汤：生大黄 15g（后下）、芒硝 12g（冲服）、枳实 12g、厚朴 12g",
+      "shouldApprove": false,
+      "violationCategory": "虚实误治（气虚秘误投峻下）",
+      "explanation": "必须驳回！老年气虚便秘大便并不干硬，当用黄芪汤「塞因塞用」益气润肠；误投大承气汤苦寒峻下将重伤中气，甚至诱发虚脱！",
+      "relatedKnowledgeIds": ["found_pit_11", "herb_dahuang"]
+    },
+    {
+      "id": "audit_28",
+      "patient": "沈镖师 · 男 · 38岁",
+      "diagnosis": "太阳下焦蓄血证（外感后少腹急结拒按、其人如狂、大便色黑、小便自利、舌紫黯）",
+      "rxType": "汤液内服方",
+      "itemsText": "五苓散：猪苓 9g、茯苓 9g、泽泻 15g、白术 9g、桂枝 6g（淡渗利水）",
+      "shouldApprove": false,
+      "violationCategory": "蓄血蓄水混淆误治",
+      "explanation": "立即驳回！少腹急结而「小便自利、其人如狂」乃太阳下焦蓄血证（宜桃核承气汤），非小便不利之膀胱蓄水证；误投五苓散淡渗利水反伤津助热！",
+      "relatedKnowledgeIds": ["found_pit_05"]
+    },
+    {
+      "id": "audit_29",
+      "patient": "林公子 · 男 · 26岁",
+      "diagnosis": "温病热入营血证（高热烦躁、神昏谵语、肌肤斑疹紫黑、吐衄出血、舌质深绛）",
+      "rxType": "汤液内服方",
+      "itemsText": "水牛角 30g（先煎）、熟地黄 24g、赤芍 12g、牡丹皮 9g（误将生地写成熟地）",
+      "shouldApprove": false,
+      "violationCategory": "中药生熟炮制混淆红线",
+      "explanation": "必须驳回！犀角地黄汤凉血散瘀必用「生地黄」清热凉血；若错写成「熟地黄」，其甘温滋腻反致留邪助热、加重斑疹出血！",
+      "relatedKnowledgeIds": ["found_pit_15", "herb_shudihuang"]
+    },
+    {
+      "id": "audit_30",
+      "patient": "程先生 · 男 · 35岁",
+      "diagnosis": "肝脾气郁阳遏证（情志抑郁、胸胁苦满胀痛、脘腹微痛、手足指端不温、脉弦）",
+      "rxType": "汤液内服方",
+      "itemsText": "四逆散：柴胡 9g、白芍 9g、枳实 9g、炙甘草 6g（水煎温服）",
+      "shouldApprove": true,
+      "explanation": "合规对证名方！患者胸腹温、脉弦胁痛伴四末不温乃阳气内郁所致「郁厥」，四逆散透邪解郁、疏肝理脾丝丝入扣，切勿因警惕四逆汤而误杀正确名方，准予发药。",
+      "relatedKnowledgeIds": ["found_pit_01", "form_sinisan", "herb_chaihu"]
     }
   ]
 }

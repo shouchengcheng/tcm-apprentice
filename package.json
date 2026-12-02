@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "docs:sync": "node scripts/generate-study-guide.mjs",
     "verify": "node scripts/verify-integrity.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",

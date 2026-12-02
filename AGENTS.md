@@ -81,8 +81,9 @@
 - [`docs/gameplay-and-systems.md`](./docs/gameplay-and-systems.md)：六脉成长、极速审方官、医馆放置经营、游方卡牌羁绊与坐堂问诊机制详解。
 - [`docs/data-and-save-spec.md`](./docs/data-and-save-spec.md)：`v3.0.0` 存档规范、向下兼容迁移表及 11 个静态 JSON 题库扩展指南。
 - [`docs/content-authoring-rules.md`](./docs/content-authoring-rules.md)：**游戏文本与中医知识内容生产规范**（教材依据、零杜撰红线、ID 前缀契约、移动端字数与题目解析标准及自动化门禁）。
+- [`docs/study-guide-compendium.md`](./docs/study-guide-compendium.md)：**学生教材与三基执医核心知识复习总纲**（由 `npm run docs:sync` 从 `src/data/` 实时同步生成，方便学生系统学习与考前复习）。
 
-**规则**：每当新增玩法模块、调整经济公式或扩展存档/题库字段时，**必须在同一次提交中同步更新 `docs/` 下对应文档**；扩写题库与游戏文本前必须严格遵守 [`docs/content-authoring-rules.md`](./docs/content-authoring-rules.md)。
+**规则**：每当新增玩法模块、调整经济公式或扩展存档/题库字段时，**必须在同一次提交中同步更新 `docs/` 下对应文档**；**每当向 `src/data/*.json` 新增或修改任何教材知识点、方剂、腧穴、审方单或医案时，必须立即运行 `npm run docs:sync` 实时同步 [`docs/study-guide-compendium.md`](./docs/study-guide-compendium.md)**（`npm run verify` 已内置强制防漂移门禁）；扩写题库与游戏文本前必须严格遵守 [`docs/content-authoring-rules.md`](./docs/content-authoring-rules.md)。
 
 ---
 
@@ -91,7 +92,8 @@
 ```bash
 npm install          # 安装依赖
 npm run dev          # 启动本地开发服务器
-npm run verify       # 运行静态题库引用完整性 & v2->v3 存档迁移回归测试
+npm run docs:sync    # 实时同步 src/data/ 全部教材知识到 docs/study-guide-compendium.md
+npm run verify       # 运行静态题库引用完整性、复习总纲同步校验 & v2->v3 存档迁移回归测试
 npm run lint         # 运行 oxlint 静态检查（要求 0 warnings, 0 errors）
 npm run build        # 运行 tsc -b 严格类型检查与生产静态构建（输出至 dist/）
 ```

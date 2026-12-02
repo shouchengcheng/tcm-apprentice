@@ -58,6 +58,7 @@
 - 核心玩法与数值系统说明：[`docs/gameplay-and-systems.md`](./docs/gameplay-and-systems.md)
 - `v3.0` 存档结构与静态 JSON 规范：[`docs/data-and-save-spec.md`](./docs/data-and-save-spec.md)
 - 游戏文本与中医知识内容生产规范：[`docs/content-authoring-rules.md`](./docs/content-authoring-rules.md)
+- **学生教材与三基执医核心知识复习总纲（实时同步讲义）**：[`docs/study-guide-compendium.md`](./docs/study-guide-compendium.md)
 
 ## 本地运行与校验
 

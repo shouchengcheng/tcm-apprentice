@@ -386,3 +386,6 @@ assert.equal(chunkSum, bcIdx.total, 'Sum of 16 Bencao department chunks must equ
 console.log(
   `[verify] Lazy-Loaded Classics Library OK: 伤寒论 ${sh398.total} 条 | 标准经方 ${jfFull.total} 首 | 本草纲目 ${bcIdx.total} 味 (16 部全分片).`
 );
+
+// 5. Verify Student Study Guide Compendium is 100% synced with src/data/
+execSync('node scripts/generate-study-guide.mjs --check', { cwd: rootDir, stdio: 'inherit' });

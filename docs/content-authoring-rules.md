@@ -69,6 +69,7 @@
    - `clauseLabel` 标注准确宋本《伤寒论》条号及篇目（或《伤寒杂病论·自序》）；
    - `quote` 为逐字核对的原典文字；
    - `commentary` 为精炼严谨的经义按语（`40~90` 字）。
+3. **复习总纲实时同步铁律**：凡向 `src/data/*.json` 新增、修订或扩充任何教材知识点、中药、方剂、腧穴、推拿、养生、经典、审方单或临床医案，**必须立即运行 `npm run docs:sync`** 将最新内容实时同步输出至 [`docs/study-guide-compendium.md`](./study-guide-compendium.md)，方便学生随时查阅复习。
 
 ---
 
@@ -77,7 +78,7 @@
 [`scripts/verify-integrity.mjs`](../scripts/verify-integrity.mjs) 已将上述可机检规则固化为 CI 阻断门禁，每次扩写内容后必须运行：
 
 ```bash
-npm run verify && npm run lint && npm run build
+npm run docs:sync && npm run verify && npm run lint && npm run build
 ```
 
 自动校验项包括：
@@ -87,4 +88,5 @@ npm run verify && npm run lint && npm run build
 - 妊娠安全针灸方（`isPregnantCase: true`）严禁含「孕妇禁刺」穴位校验；
 - 全部腧穴游方卡 `thermalNature === 'neutral'` 校验；
 - `curriculum.json` 章节 `itemIds` 无断链、无重复校验；
-- 宋本《伤寒论》日签池、`synergies.json`、`cases.json` 全外键闭环与旧版存档迁移回归测试。
+- 宋本《伤寒论》日签池、`synergies.json`、`cases.json` 全外键闭环与旧版存档迁移回归测试；
+- [`docs/study-guide-compendium.md`](./study-guide-compendium.md) 与 `src/data/` 100% 实时同步校验（`generate-study-guide.mjs --check`）。

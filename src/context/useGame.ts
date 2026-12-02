@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { AuditSettlementResult } from '../engine/prescriptionAudit';
+import type { AuditRunOptions, AuditSettlementResult } from '../engine/prescriptionAudit';
 import type { RogueExpeditionState } from '../engine/roguelikeDeck';
 import type { TimeIntegrityReport, TrustedTimeSnapshot } from '../engine/timeGuard';
 import type { ThemeMode } from '../storage/saveManager';
@@ -60,7 +60,8 @@ export interface GameContextValue {
   upgradeMainClinicHall: () => boolean;
   commitAuditSettlement: (
     records: { ticket: AuditTicketDef; isCorrect: boolean }[],
-    maxCombo: number
+    maxCombo: number,
+    options?: AuditRunOptions
   ) => AuditSettlementResult;
   commitRogueSettlement: (expedition: RogueExpeditionState) => RewardSummary;
   submitConsultation: (session: ConsultationSessionState) => ConsultationEvaluation;

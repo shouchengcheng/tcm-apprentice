@@ -20,6 +20,7 @@ import {
 } from '../engine/miniGames';
 import {
   settlePrescriptionAuditRun,
+  type AuditRunOptions,
   type AuditSettlementResult,
 } from '../engine/prescriptionAudit';
 import {
@@ -431,14 +432,16 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const commitAuditSettlement = useCallback(
     (
       records: { ticket: AuditTicketDef; isCorrect: boolean }[],
-      maxCombo: number
+      maxCombo: number,
+      options?: AuditRunOptions
     ): AuditSettlementResult => {
       const liveSnap = getTrustedTimeSnapshot();
       const { nextSave, result } = settlePrescriptionAuditRun(
         save,
         records,
         maxCombo,
-        liveSnap.todayStr
+        liveSnap.todayStr,
+        options
       );
       setSave(stampTrustedMeta(nextSave, liveSnap));
       return result;

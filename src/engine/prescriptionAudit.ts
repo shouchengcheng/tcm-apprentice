@@ -10,6 +10,27 @@ import { recordMasteryAttempt } from './srs';
 
 export const BASE_AUDIT_DURATION_SEC = 120;
 export const HOURGLASS_BONUS_SEC = 25;
+export const AUDIT_WAVE_SIZE = 5;
+
+export type AuditGameMode = 'wave' | 'classic';
+
+export interface AuditRunOptions {
+  mode?: AuditGameMode;
+  wavesCleared?: number;
+  riskMultiplier?: number;
+  bustedByLeak?: boolean;
+}
+
+export function getWaveTimeLimitPerSlip(wave: number, hasHourglass: boolean): number {
+  const baseTable = [18, 14, 11, 8];
+  const base = baseTable[Math.min(baseTable.length - 1, Math.max(0, wave - 1))];
+  return hasHourglass ? base + 3 : base;
+}
+
+export function getWaveRiskMultiplier(wave: number): number {
+  const multTable = [1.0, 1.5, 2.2, 3.0];
+  return multTable[Math.min(multTable.length - 1, Math.max(0, wave - 1))];
+}
 
 export interface AuditFeedbackRecord {
   ticketId: string;
@@ -20,6 +41,10 @@ export interface AuditFeedbackRecord {
 }
 
 export interface AuditSettlementResult {
+  mode: AuditGameMode;
+  wavesCleared: number;
+  riskMultiplier: number;
+  bustedByLeak: boolean;
   totalReviewed: number;
   correctCount: number;
   wrongCount: number;
@@ -57,8 +82,18 @@ export function settlePrescriptionAuditRun(
   save: SaveDataV3,
   records: { ticket: AuditTicketDef; isCorrect: boolean }[],
   maxCombo: number,
-  todayStr: string
+  todayStr: string,
+  options: AuditRunOptions = {}
 ): { nextSave: SaveDataV3; result: AuditSettlementResult } {
+  const mode: AuditGameMode = options.mode ?? 'classic';
+  const wavesCleared = Math.max(0, options.wavesCleared ?? 0);
+  const bustedByLeak = Boolean(options.bustedByLeak);
+  const effectiveMultiplier = bustedByLeak
+    ? 0
+    : mode === 'wave'
+      ? Math.max(1, options.riskMultiplier ?? getWaveRiskMultiplier(Math.max(1, wavesCleared)))
+      : 1;
+
   let workingSave = save;
   let correctCount = 0;
   let wrongCount = 0;
@@ -86,15 +121,20 @@ export function settlePrescriptionAuditRun(
 
   // Anti-blind-mashing educational redline:
   // Random 50/50 guessing yields minimal consolation EXP/gold; true accuracy >= 70% unlocks combo bounty!
-  const passedKnowledgeThreshold = totalReviewed >= 4 && accuracy >= 0.7;
+  const passedKnowledgeThreshold =
+    !bustedByLeak && totalReviewed >= 4 && accuracy >= 0.7;
 
-  const baseGlobalExp = passedKnowledgeThreshold
+  const rawGlobalExp = passedKnowledgeThreshold
     ? correctCount * 11 + maxCombo * 4
     : Math.max(4, correctCount * 3);
+  const baseGlobalExp = Math.round(
+    rawGlobalExp * (mode === 'wave' && !bustedByLeak ? Math.min(2.2, 1 + wavesCleared * 0.25) : 1)
+  );
 
-  const baseGold = passedKnowledgeThreshold
+  const rawGold = passedKnowledgeThreshold
     ? correctCount * 8 + maxCombo * 5
     : Math.max(2, correctCount * 2);
+  const baseGold = bustedByLeak ? 0 : Math.round(rawGold * effectiveMultiplier);
 
   const specShare = passedKnowledgeThreshold ? correctCount * 9 : 4;
   const fallbackBonus =
@@ -123,7 +163,9 @@ export function settlePrescriptionAuditRun(
     leakedDangerousCount > 0
       ? -Math.min(36, leakedDangerousCount * 12)
       : passedKnowledgeThreshold
-        ? 6
+        ? mode === 'wave' && wavesCleared >= 2
+          ? 8
+          : 6
         : 0;
   const goldFine = leakedDangerousCount * 10;
   const expPenalty = totalReviewed >= 4 && accuracy < 0.4 ? 25 : 0;
@@ -139,6 +181,10 @@ export function settlePrescriptionAuditRun(
   return {
     nextSave,
     result: {
+      mode,
+      wavesCleared,
+      riskMultiplier: effectiveMultiplier,
+      bustedByLeak,
       totalReviewed,
       correctCount,
       wrongCount,

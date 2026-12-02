@@ -9,6 +9,7 @@ import {
   pickDraftCardAndAdvance,
   playSelectedCardsInBattle,
   previewSelectedCombo,
+  purgeDeckCardAndAdvance,
   startNodeEncounter,
   type RogueExpeditionState,
 } from '../engine/roguelikeDeck';
@@ -25,6 +26,7 @@ export function RoguelikeView() {
   const [expedition, setExpedition] = useState<RogueExpeditionState | null>(null);
   const [selectedHandIndices, setSelectedHandIndices] = useState<number[]>([]);
   const [showSynergyCodex, setShowSynergyCodex] = useState(false);
+  const [showPurgeMode, setShowPurgeMode] = useState(false);
   const [finalReward, setFinalReward] = useState<RewardSummary | null>(null);
 
   const startNewExpedition = () => {
@@ -352,9 +354,52 @@ export function RoguelikeView() {
             })}
           </div>
 
-          <button type="button" className="btn btn-sm" onClick={() => handleDraftPick(null)}>
-            不添新牌，精简牌组直接前行 →
-          </button>
+          <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => {
+                setShowPurgeMode(false);
+                handleDraftPick(null);
+              }}
+            >
+              不添新牌，直接前行 →
+            </button>
+            {currentNode.type === 'camp_rest' && expedition.deck.length > 6 && (
+              <button
+                type="button"
+                className="btn btn-sm btn-indigo"
+                onClick={() => setShowPurgeMode((v) => !v)}
+              >
+                {showPurgeMode ? '收起精炼药囊' : `精炼药囊：剔除 1 张旧牌（当前 ${expedition.deck.length} 张）`}
+              </button>
+            )}
+          </div>
+
+          {showPurgeMode && currentNode.type === 'camp_rest' && (
+            <div className="callout-box callout-amber" style={{ marginTop: '0.85rem' }}>
+              <strong>精炼药囊（点击剔除 1 张冗余旧牌以提高核心羁绊抽牌率，最低保留 6 张）：</strong>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.55rem' }}>
+                {expedition.deck.map((cid, idx) => {
+                  const c = rogueCardsById[cid];
+                  if (!c) return null;
+                  return (
+                    <button
+                      key={`${cid}-${idx}`}
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => {
+                        setShowPurgeMode(false);
+                        setExpedition(purgeDeckCardAndAdvance(expedition, idx));
+                      }}
+                    >
+                      ✕ {c.name}（{c.categoryLabel}）
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -389,9 +434,35 @@ export function RoguelikeView() {
                   {activeBattle.enemy.name}
                 </strong>
               </div>
-              <span className="tag tag-cinnabar">
-                下回合冲击：{activeBattle.enemy.attack} 点
+              <span className={`tag ${activeBattle.enemyIntent.disrupted ? 'tag-sage' : 'tag-cinnabar'}`}>
+                下回合冲击：
+                {activeBattle.enemyIntent.disrupted
+                  ? `${Math.floor(activeBattle.enemyIntent.damage * 0.5)} 点（已截断减半）`
+                  : `${activeBattle.enemyIntent.damage} 点`}
               </span>
+            </div>
+
+            {/* Deterministic Enemy Intent Telegraph */}
+            <div
+              className={`callout-box ${
+                activeBattle.enemyIntent.disrupted
+                  ? 'callout-success'
+                  : activeBattle.enemyIntent.isCharged
+                    ? 'callout-danger'
+                    : 'callout-amber'
+              }`}
+              style={{ padding: '0.55rem 0.75rem', fontSize: '0.84rem' }}
+            >
+              <strong>
+                【明牌意图】{activeBattle.enemyIntent.label}
+                {activeBattle.enemyIntent.appliesDebuff && !activeBattle.enemyIntent.disrupted
+                  ? `（附加：${activeBattle.enemy.debuffName} -1 AP）`
+                  : ''}
+                ：
+              </strong>
+              {activeBattle.enemyIntent.disrupted
+                ? '✓ 蓄力传变已被成功截断，本回合冲击减半且免疫郁滞！'
+                : activeBattle.enemyIntent.counterHint}
             </div>
 
             <div>
@@ -425,12 +496,17 @@ export function RoguelikeView() {
               marginBottom: '0.85rem',
             }}
           >
-            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', alignItems: 'center' }}>
               <span className="stat-chip stat-chip-rank">
                 本回合精力：<strong>{activeBattle.playerAp} / {activeBattle.playerMaxAp} AP</strong>
               </span>
               <span className="stat-chip">
                 卫气护盾：<strong>{activeBattle.playerShield}</strong>
+              </span>
+              <span className={`tag ${activeBattle.oneMoreUsedThisTurn ? '' : 'tag-sage'}`}>
+                {activeBattle.oneMoreUsedThisTurn
+                  ? '✓ 已触发 1 More'
+                  : '★ 1 More 就绪（截断/羁绊 +1AP 抽1牌）'}
               </span>
               {activeBattle.activeDebuff && (
                 <span className="tag tag-danger">受困：{activeBattle.activeDebuff} (-1 AP)</span>

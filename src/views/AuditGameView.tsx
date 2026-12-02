@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useGame } from '../context/useGame';
 import {
+  AUDIT_WAVE_SIZE,
   buildShuffledAuditDeck,
   evaluateAuditChoice,
   getAuditInitialSeconds,
+  getWaveRiskMultiplier,
+  getWaveTimeLimitPerSlip,
   type AuditFeedbackRecord,
+  type AuditGameMode,
+  type AuditRunOptions,
   type AuditSettlementResult,
 } from '../engine/prescriptionAudit';
 import { SKILL_IDS, hasSkill, isDivisionGateOpen } from '../engine/skills';
@@ -19,8 +24,12 @@ export function AuditGameView() {
     isDivisionGateOpen(save) &&
     (save.tracks.herbal.unlocked || save.tracks.acupuncture.unlocked);
 
-  const [phase, setPhase] = useState<'briefing' | 'running' | 'settled'>('briefing');
+  const [mode, setMode] = useState<AuditGameMode>('wave');
+  const [phase, setPhase] = useState<'briefing' | 'running' | 'wave_decision' | 'settled'>('briefing');
   const [secondsLeft, setSecondsLeft] = useState(initialSeconds);
+  const [slipMaxSec, setSlipMaxSec] = useState(getWaveTimeLimitPerSlip(1, hasHourglass));
+  const [wave, setWave] = useState(1);
+  const [waveProgress, setWaveProgress] = useState(0);
   const [deck, setDeck] = useState<AuditTicketDef[]>([]);
   const [cursor, setCursor] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -29,16 +38,26 @@ export function AuditGameView() {
   const [lastFeedback, setLastFeedback] = useState<AuditFeedbackRecord | null>(null);
   const [settlement, setSettlement] = useState<AuditSettlementResult | null>(null);
 
-  const startRun = () => {
-    const totalSec = getAuditInitialSeconds(save);
-    setDeck(buildShuffledAuditDeck(Date.now()));
+  const startRun = (selectedMode: AuditGameMode = mode) => {
+    setMode(selectedMode);
+    setDeck(buildShuffledAuditDeck());
     setCursor(0);
     setCombo(0);
     setMaxCombo(0);
     setHistory([]);
     setLastFeedback(null);
     setSettlement(null);
-    setSecondsLeft(totalSec);
+    setWave(1);
+    setWaveProgress(0);
+    if (selectedMode === 'wave') {
+      const firstLimit = getWaveTimeLimitPerSlip(1, hasHourglass);
+      setSlipMaxSec(firstLimit);
+      setSecondsLeft(firstLimit);
+    } else {
+      const totalSec = getAuditInitialSeconds(save);
+      setSlipMaxSec(totalSec);
+      setSecondsLeft(totalSec);
+    }
     setPhase('running');
   };
 
@@ -58,17 +77,40 @@ export function AuditGameView() {
 
   const finishAuditRun = (
     finalHistory: { ticket: AuditTicketDef; isCorrect: boolean }[],
-    finalMaxCombo: number
+    finalMaxCombo: number,
+    options?: AuditRunOptions
   ) => {
-    const res = commitAuditSettlement(finalHistory, finalMaxCombo);
+    const res = commitAuditSettlement(finalHistory, finalMaxCombo, options);
     setSettlement(res);
     setPhase('settled');
   };
 
   // Trigger settlement cleanly when countdown hits 0
   if (phase === 'running' && secondsLeft === 0) {
-    finishAuditRun(history, maxCombo);
+    if (mode === 'wave') {
+      const currentTicket = deck[cursor % Math.max(1, deck.length)];
+      const timeoutHistory = currentTicket
+        ? [...history, { ticket: currentTicket, isCorrect: false }]
+        : history;
+      finishAuditRun(timeoutHistory, maxCombo, {
+        mode: 'wave',
+        wavesCleared: Math.max(0, wave - 1),
+        riskMultiplier: 0,
+        bustedByLeak: true,
+      });
+    } else {
+      finishAuditRun(history, maxCombo, { mode: 'classic' });
+    }
   }
+
+  const advanceDeckCursor = (nextHistLen: number) => {
+    if (cursor + 1 >= deck.length) {
+      setDeck(buildShuffledAuditDeck(nextHistLen * 37 + 19));
+      setCursor(0);
+    } else {
+      setCursor((c) => c + 1);
+    }
+  };
 
   const handleDecision = (approve: boolean) => {
     if (phase !== 'running' || secondsLeft <= 0) return;
@@ -84,13 +126,53 @@ export function AuditGameView() {
     setHistory(nextHistory);
     setLastFeedback(feedback);
 
-    // Reshuffle seamlessly if player clears entire deck within time limit
-    if (cursor + 1 >= deck.length) {
-      setDeck(buildShuffledAuditDeck(Date.now() + nextHistory.length));
-      setCursor(0);
-    } else {
-      setCursor((c) => c + 1);
+    if (mode === 'wave') {
+      const leakedDanger = !currentTicket.shouldApprove && !feedback.isCorrect;
+      if (leakedDanger) {
+        finishAuditRun(nextHistory, nextMaxCombo, {
+          mode: 'wave',
+          wavesCleared: Math.max(0, wave - 1),
+          riskMultiplier: 0,
+          bustedByLeak: true,
+        });
+        return;
+      }
+
+      const nextProgress = waveProgress + 1;
+      advanceDeckCursor(nextHistory.length);
+      if (nextProgress >= AUDIT_WAVE_SIZE) {
+        setWaveProgress(AUDIT_WAVE_SIZE);
+        setPhase('wave_decision');
+      } else {
+        setWaveProgress(nextProgress);
+        const limit = getWaveTimeLimitPerSlip(wave, hasHourglass);
+        setSlipMaxSec(limit);
+        setSecondsLeft(limit);
+      }
+      return;
     }
+
+    // Classic 120s mode
+    advanceDeckCursor(nextHistory.length);
+  };
+
+  const handleContinueNextWave = () => {
+    const nextWave = wave + 1;
+    const nextLimit = getWaveTimeLimitPerSlip(nextWave, hasHourglass);
+    setWave(nextWave);
+    setWaveProgress(0);
+    setSlipMaxSec(nextLimit);
+    setSecondsLeft(nextLimit);
+    setPhase('running');
+  };
+
+  const handleCashOutWave = () => {
+    finishAuditRun(history, maxCombo, {
+      mode: 'wave',
+      wavesCleared: wave,
+      riskMultiplier: getWaveRiskMultiplier(wave),
+      bustedByLeak: false,
+    });
   };
 
   if (phase === 'briefing') {
@@ -102,30 +184,28 @@ export function AuditGameView() {
               极速审方官 · 高压处方核验台
             </h1>
             <p className="section-subtitle">
-              限时流水线审阅汤剂与针灸处方，专克「十八反十九畏、妊娠禁忌、神阙禁针、寒热误治、乌附超量」死记痛点
+              限时审阅汤剂与针灸处方，专克「十八反十九畏、妊娠禁忌、同名异方、生熟炮制、寒热误治」高危红线
             </p>
           </div>
           <span className="tag tag-cinnabar">
-            单局时限：{initialSeconds} 秒 {hasHourglass ? '(延刻审方漏已加成)' : ''}
+            {hasHourglass ? '延刻审方漏已生效' : '标准审方沙漏'}
           </span>
         </div>
 
         <div className="grid-2" style={{ marginBottom: '1.1rem' }}>
           <div className="callout-box">
-            <strong style={{ fontFamily: 'var(--font-serif)' }}>五大核心审方红线：</strong>
+            <strong style={{ fontFamily: 'var(--font-serif)' }}>急诊波次押注模式（推荐）：</strong>
             <ul style={{ margin: '0.4rem 0 0', paddingLeft: '1.2rem', fontSize: '0.88rem' }}>
-              <li><strong>十八反十九畏</strong>：半夏反乌附、甘遂大戟战甘草、参芍叛藜芦。</li>
-              <li><strong>妊娠禁刺禁药</strong>：怀妊妇女严禁针合谷、三阴交、肩井、关元及投乌附峻药。</li>
-              <li><strong>禁针与危险深刺</strong>：神阙禁针，肩井深刺致气胸，风池严禁向内上深刺伤延髓。</li>
-              <li><strong>寒热虚实误治</strong>：风寒表实误投生石膏苦寒，阴虚火旺误投姜附纯燥。</li>
-              <li><strong>剧毒超量短煎</strong>：生附子、生川乌超量且不先煎久煎。</li>
+              <li>每波 <strong>{AUDIT_WAVE_SIZE} 张处方</strong>，随波次推进显性压缩单张限时（18s → 14s → 11s → 8s{hasHourglass ? '，沙漏 +3s' : ''}）。</li>
+              <li>每波清零后自主抉择：<strong>封单稳收</strong>（锁定 ×1.0 / ×1.5 / ×2.2 / ×3.0 倍率）或<strong>加注下波</strong>。</li>
+              <li>若加注波次中<strong>漏放违禁危方或单张超时</strong>，本局押注赏金即刻归零并扣声誉！</li>
             </ul>
           </div>
 
           <div className="callout-box callout-amber">
-            <strong style={{ fontFamily: 'var(--font-serif)' }}>防盲猜教育红线：</strong>
+            <strong style={{ fontFamily: 'var(--font-serif)' }}>经典 120 秒模式 & 防盲猜红线：</strong>
             <p style={{ marginTop: '0.4rem', fontSize: '0.88rem' }}>
-              严禁无脑乱点混取铜钱！单局需至少审阅 <strong>4 张处方且正判率 ≥ 70%</strong> 方可解锁连击高额赏金与专精经验；盲目乱按仅得微薄辛苦费，错判词条将直接记入今日艾宾浩斯错题本！
+              经典模式限时 <strong>{initialSeconds} 秒</strong> 连续审单。无论何种模式，均严禁盲点混钱：需审满 <strong>4 单且正判率 ≥ 70%</strong> 方解锁高额赏金；错判词条将直接记入今日艾宾浩斯错题本！
             </p>
           </div>
         </div>
@@ -150,15 +230,71 @@ export function AuditGameView() {
             </div>
           </div>
         ) : (
+          <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <button
+              id="btn-start-audit-wave"
+              type="button"
+              className="btn btn-primary btn-mobile-full"
+              onClick={() => startRun('wave')}
+            >
+              开启「急诊波次押注」审方（推荐）
+            </button>
+            <button
+              id="btn-start-audit-run"
+              type="button"
+              className="btn btn-indigo btn-mobile-full"
+              onClick={() => startRun('classic')}
+            >
+              开启经典 {initialSeconds} 秒连续审方
+            </button>
+          </div>
+        )}
+      </section>
+    );
+  }
+
+  if (phase === 'wave_decision') {
+    const curMult = getWaveRiskMultiplier(wave);
+    const nextMult = getWaveRiskMultiplier(wave + 1);
+    const nextLimit = getWaveTimeLimitPerSlip(wave + 1, hasHourglass);
+
+    return (
+      <section className="folio-panel folio-panel-classic" aria-labelledby="audit-wave-decision-title">
+        <div className="callout-box callout-success" style={{ marginBottom: '1rem' }}>
+          <h2 id="audit-wave-decision-title" style={{ fontSize: '1.3rem' }}>
+            第 {wave} 波急诊处方全部安全过关！
+          </h2>
+          <p style={{ marginTop: '0.35rem', fontSize: '0.9rem' }}>
+            当前已审 {history.length} 单（正判 {history.filter((h) => h.isCorrect).length} 单，最高连击 ×
+            {maxCombo}）｜ 当前锁定赏金倍率：<strong>×{curMult.toFixed(1)}</strong>
+          </p>
+        </div>
+
+        <div className="callout-box callout-amber" style={{ marginBottom: '1rem' }}>
+          <strong>风险收益抉择（见好就收，还是乘胜加注？）：</strong>
+          <p style={{ marginTop: '0.35rem', fontSize: '0.88rem' }}>
+            若继续挑战<strong>第 {wave + 1} 波</strong>，单张审方时限将压缩至 <strong>{nextLimit} 秒/单</strong>，通关后总诊金倍率跃升至 <strong>×{nextMult.toFixed(1)}</strong>；但若新波次中漏放 1 张违禁危方或超时，本局押注诊金将直接归零！
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
           <button
-            id="btn-start-audit-run"
+            id="btn-audit-cashout"
+            type="button"
+            className="btn btn-indigo btn-mobile-full"
+            onClick={handleCashOutWave}
+          >
+            封单稳收（按 ×{curMult.toFixed(1)} 倍率安全领赏）
+          </button>
+          <button
+            id="btn-audit-next-wave"
             type="button"
             className="btn btn-primary btn-mobile-full"
-            onClick={startRun}
+            onClick={handleContinueNextWave}
           >
-            升座执印 · 开启 {initialSeconds} 秒极速审方
+            加注第 {wave + 1} 波（{nextLimit}s/单 · 冲 ×{nextMult.toFixed(1)} 倍率）→
           </button>
-        )}
+        </div>
       </section>
     );
   }
@@ -173,14 +309,18 @@ export function AuditGameView() {
           style={{ marginBottom: '1rem' }}
         >
           <h1 id="audit-settle-title" style={{ fontSize: '1.32rem' }}>
-            {settlement.passedKnowledgeThreshold
-              ? '审方严谨 · 悬壶守门人！'
-              : '审方失察 · 未达七成准入红线'}
+            {settlement.bustedByLeak
+              ? '急诊爆单 · 危方漏放/超时，本局押注归零！'
+              : settlement.passedKnowledgeThreshold
+                ? '审方严谨 · 悬壶守门人！'
+                : '审方失察 · 未达七成准入红线'}
           </h1>
           <p style={{ marginTop: '0.35rem', fontSize: '0.9rem' }}>
             共审阅 {settlement.totalReviewed} 单 ｜ 准确 {settlement.correctCount} 单 ｜ 失察{' '}
             {settlement.wrongCount} 单（正判率 {Math.round(settlement.accuracy * 100)}%）｜ 最高连击 ×
             {settlement.maxCombo}
+            {settlement.mode === 'wave' &&
+              ` ｜ 过关 ${settlement.wavesCleared} 波（倍率 ×${settlement.riskMultiplier.toFixed(1)}）`}
           </p>
         </div>
 
@@ -198,9 +338,15 @@ export function AuditGameView() {
             </strong>
           </div>
           <div className="role-slot">
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>连击评定</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>结算评定</span>
             <strong style={{ fontSize: '1.05rem' }}>
-              {settlement.passedKnowledgeThreshold ? '达标全额发放' : '未满 70% 已折减'}
+              {settlement.bustedByLeak
+                ? '押注爆单归零'
+                : settlement.passedKnowledgeThreshold
+                  ? settlement.mode === 'wave'
+                    ? `×${settlement.riskMultiplier.toFixed(1)} 倍封单领赏`
+                    : '达标全额发放'
+                  : '未满 70% 已折减'}
             </strong>
           </div>
         </div>
@@ -230,16 +376,16 @@ export function AuditGameView() {
           <button
             type="button"
             className="btn btn-primary btn-mobile-full"
-            onClick={startRun}
+            onClick={() => startRun(mode)}
           >
-            再开一局极速审方
+            再开一局（{mode === 'wave' ? '波次押注' : '经典 120s'}）
           </button>
           <button
             type="button"
             className="btn btn-mobile-full"
             onClick={() => setPhase('briefing')}
           >
-            返回审方说明
+            返回模式选择
           </button>
         </div>
       </section>
@@ -248,7 +394,7 @@ export function AuditGameView() {
 
   // Active Running View
   const currentTicket = deck[cursor % Math.max(1, deck.length)];
-  const timePct = Math.max(0, Math.round((secondsLeft / initialSeconds) * 100));
+  const timePct = Math.max(0, Math.round((secondsLeft / Math.max(1, slipMaxSec)) * 100));
   const isPregnantHighlight = currentTicket?.patient.includes('妊') || currentTicket?.patient.includes('孕');
 
   return (
@@ -266,20 +412,35 @@ export function AuditGameView() {
           }}
         >
           <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
-            <span className={`tag ${secondsLeft <= 20 ? 'tag-danger' : 'tag-cinnabar'}`}>
-              更漏剩余：{secondsLeft} 秒
+            {mode === 'wave' && (
+              <span className="tag tag-indigo">
+                第 {wave} 波（{waveProgress + 1}/{AUDIT_WAVE_SIZE} 单 · ×{getWaveRiskMultiplier(wave).toFixed(1)}）
+              </span>
+            )}
+            <span
+              className={`tag ${
+                secondsLeft <= (mode === 'wave' ? 4 : 20) ? 'tag-danger' : 'tag-cinnabar'
+              }`}
+            >
+              {mode === 'wave' ? `本单倒计时：${secondsLeft} 秒` : `更漏剩余：${secondsLeft} 秒`}
             </span>
             <span className="tag tag-amber">连击 ×{combo}</span>
             <span className="tag">
-              已审 {history.length} 单（正判{' '}
-              {history.filter((h) => h.isCorrect).length}）
+              已审 {history.length} 单（正判 {history.filter((h) => h.isCorrect).length}）
             </span>
           </div>
 
           <button
             type="button"
             className="btn btn-sm btn-ghost"
-            onClick={() => finishAuditRun(history, maxCombo)}
+            onClick={() =>
+              finishAuditRun(history, maxCombo, {
+                mode,
+                wavesCleared: Math.max(0, wave - 1),
+                riskMultiplier: mode === 'wave' ? getWaveRiskMultiplier(Math.max(1, wave - 1)) : 1,
+                bustedByLeak: false,
+              })
+            }
           >
             提前交卷结算
           </button>

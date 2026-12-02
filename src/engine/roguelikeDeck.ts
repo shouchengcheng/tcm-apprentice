@@ -23,6 +23,16 @@ export interface RogueMapNode {
   enemyId?: string;
 }
 
+export interface RogueEnemyIntent {
+  label: string;
+  isCharged: boolean;
+  damage: number;
+  appliesDebuff: boolean;
+  counterType: 'warm' | 'cold' | 'cleanse' | 'synergy';
+  counterHint: string;
+  disrupted: boolean;
+}
+
 export interface RogueBattleState {
   enemy: RogueEnemyDef;
   enemyHp: number;
@@ -31,6 +41,8 @@ export interface RogueBattleState {
   playerMaxAp: number;
   playerShield: number;
   activeDebuff: string | null;
+  enemyIntent: RogueEnemyIntent;
+  oneMoreUsedThisTurn: boolean;
   drawPile: string[];
   hand: string[];
   discardPile: string[];
@@ -165,6 +177,40 @@ function drawCardsFromPiles(
   return { hand, nextDraw: currentDraw, nextDiscard: currentDiscard };
 }
 
+export function buildEnemyIntent(enemy: RogueEnemyDef, turn: number): RogueEnemyIntent {
+  const isCharged = turn % 2 === 0;
+  const appliesDebuff = Boolean(enemy.apDrainEvery && turn % enemy.apDrainEvery === 0);
+  const damage = isCharged ? Math.round(enemy.attack * 1.4) : enemy.attack;
+
+  let counterType: RogueEnemyIntent['counterType'] = 'synergy';
+  let counterHint = '激发任意药对或针药羁绊可截断蓄力（伤害减半 + 1 More）';
+  let label = isCharged ? `蓄力传变 · ${enemy.debuffName}` : '常规病势侵袭';
+
+  if (enemy.syndromeType === 'cold') {
+    counterType = 'warm';
+    counterHint = '本回合打出辛温牌或激发羁绊可截断蓄力（伤害减半 + 1 More）';
+    label = isCharged ? '寒邪直中 · 蓄力猛击' : '寒邪侵袭';
+  } else if (enemy.syndromeType === 'hot') {
+    counterType = 'cold';
+    counterHint = '本回合打出清热寒凉牌或激发羁绊可截断蓄力（伤害减半 + 1 More）';
+    label = isCharged ? '热邪炽盛 · 蓄力灼津' : '热邪熏蒸';
+  } else if (enemy.syndromeType === 'stagnation') {
+    counterType = 'cleanse';
+    counterHint = '本回合打出涤荡/理气牌或激发羁绊可截断蓄力（免受郁滞 + 1 More）';
+    label = isCharged ? '气机逆乱 · 蓄力郁闭' : '气滞阻络';
+  }
+
+  return {
+    label,
+    isCharged,
+    damage,
+    appliesDebuff,
+    counterType,
+    counterHint: isCharged ? counterHint : '激发任意药对/针药羁绊可触发「1 More」额外精力与抽牌',
+    disrupted: false,
+  };
+}
+
 export function startNodeEncounter(
   state: RogueExpeditionState,
   save: SaveDataV3
@@ -205,6 +251,8 @@ export function startNodeEncounter(
       playerMaxAp: 3,
       playerShield: 0,
       activeDebuff: null,
+      enemyIntent: buildEnemyIntent(enemy, 1),
+      oneMoreUsedThisTurn: false,
       drawPile: nextDraw,
       hand,
       discardPile: nextDiscard,
@@ -281,15 +329,18 @@ export function playSelectedCardsInBattle(
   const preview = previewSelectedCombo(playedCardIds);
   if (preview.totalApCost > battle.playerAp) return state;
 
-  const remainingHand = battle.hand.filter((_, idx) => !uniqueSortedIndices.includes(idx));
-  const nextDiscard = [...battle.discardPile, ...playedCardIds];
-  const nextAp = battle.playerAp - preview.totalApCost;
+  let remainingHand = battle.hand.filter((_, idx) => !uniqueSortedIndices.includes(idx));
+  let nextDrawPile = [...battle.drawPile];
+  let nextDiscard = [...battle.discardPile, ...playedCardIds];
+  let nextAp = battle.playerAp - preview.totalApCost;
   const newLogs = [...battle.battleLogs];
 
   let nextPlayerHp = state.playerHp;
   let nextEnemyHp = battle.enemyHp;
   let nextShield = battle.playerShield;
   let nextDebuff = battle.activeDebuff;
+  let nextIntent: RogueEnemyIntent = { ...battle.enemyIntent };
+  let nextOneMoreUsed = battle.oneMoreUsedThisTurn;
   let nextSynergyCount = state.synergiesTriggeredCount;
   let nextTabooCount = state.tabooMistakesCount;
 
@@ -361,6 +412,34 @@ export function playSelectedCardsInBattle(
           }。`
         );
       }
+
+      // 3. Deterministic Enemy Intent Disruption check
+      let justDisrupted = false;
+      if (nextIntent.isCharged && !nextIntent.disrupted) {
+        const matchedCounter =
+          preview.matchedSynergies.length > 0 ||
+          (nextIntent.counterType === 'warm' && playedDefs.some((c) => c.thermalNature === 'warm')) ||
+          (nextIntent.counterType === 'cold' && playedDefs.some((c) => c.thermalNature === 'cold')) ||
+          (nextIntent.counterType === 'cleanse' && preview.willCleanse);
+        if (matchedCounter) {
+          nextIntent = { ...nextIntent, disrupted: true };
+          justDisrupted = true;
+          newLogs.unshift(
+            `【截断传变】成功瓦解敌方蓄力「${nextIntent.label}」，下回合冲击减半并免受郁滞！`
+          );
+        }
+      }
+
+      // 4. 1 More (乘势追击): Once per turn on disrupting charged intent or triggering synergy
+      if (!nextOneMoreUsed && nextEnemyHp > 0 && (justDisrupted || preview.matchedSynergies.length > 0)) {
+        nextOneMoreUsed = true;
+        nextAp += 1;
+        const drawn = drawCardsFromPiles(nextDrawPile, nextDiscard, 1);
+        remainingHand = [...remainingHand, ...drawn.hand];
+        nextDrawPile = drawn.nextDraw;
+        nextDiscard = drawn.nextDiscard;
+        newLogs.unshift('★ 乘势追击 (1 More)！精妙对证赢得额外节奏：行医精力 +1，补抽 1 张牌！');
+      }
     }
   }
 
@@ -375,6 +454,9 @@ export function playSelectedCardsInBattle(
       activeBattle: {
         ...battle,
         playerAp: nextAp,
+        enemyIntent: nextIntent,
+        oneMoreUsedThisTurn: nextOneMoreUsed,
+        drawPile: nextDrawPile,
         hand: remainingHand,
         discardPile: nextDiscard,
         battleLogs: newLogs.slice(0, 6),
@@ -420,6 +502,9 @@ export function playSelectedCardsInBattle(
       playerAp: nextAp,
       playerShield: nextShield,
       activeDebuff: nextDebuff,
+      enemyIntent: nextIntent,
+      oneMoreUsedThisTurn: nextOneMoreUsed,
+      drawPile: nextDrawPile,
       hand: remainingHand,
       discardPile: nextDiscard,
       battleLogs: newLogs.slice(0, 6),
@@ -431,7 +516,9 @@ export function endPlayerTurnInBattle(state: RogueExpeditionState): RogueExpedit
   const battle = state.activeBattle;
   if (!battle) return state;
 
-  const incomingDamage = battle.enemy.attack;
+  const incomingDamage = battle.enemyIntent.disrupted
+    ? Math.floor(battle.enemyIntent.damage * 0.5)
+    : battle.enemyIntent.damage;
   const blocked = Math.min(battle.playerShield, incomingDamage);
   const netDamage = Math.max(0, incomingDamage - blocked);
   const nextPlayerHp = Math.max(0, state.playerHp - netDamage);
@@ -441,10 +528,12 @@ export function endPlayerTurnInBattle(state: RogueExpeditionState): RogueExpedit
   const newLogs = [...battle.battleLogs];
 
   newLogs.unshift(
-    `「${battle.enemy.name}」病势发作冲击 ${incomingDamage} 点（护卫抵御 ${blocked}，正气受损 -${netDamage}）。`
+    `「${battle.enemy.name}」发动【${battle.enemyIntent.label}】${
+      battle.enemyIntent.disrupted ? '（已被截断减半）' : ''
+    }冲击 ${incomingDamage} 点（护卫抵御 ${blocked}，正气受损 -${netDamage}）。`
   );
 
-  if (battle.enemy.apDrainEvery && nextTurn % battle.enemy.apDrainEvery === 0) {
+  if (battle.enemyIntent.appliesDebuff && !battle.enemyIntent.disrupted) {
     nextDebuff = battle.enemy.debuffName;
     newLogs.unshift(
       `病邪施加「${battle.enemy.debuffName}」：未净化前每回合行医精力 -1！`
@@ -476,6 +565,8 @@ export function endPlayerTurnInBattle(state: RogueExpeditionState): RogueExpedit
       playerAp: nextTurnAp,
       playerShield: 0,
       activeDebuff: nextDebuff,
+      enemyIntent: buildEnemyIntent(battle.enemy, nextTurn),
+      oneMoreUsedThisTurn: false,
       drawPile: nextDraw,
       hand,
       discardPile: nextDiscard,
@@ -510,6 +601,28 @@ export function pickDraftCardAndAdvance(
   pickedCardId: string | null
 ): RogueExpeditionState {
   const updatedDeck = pickedCardId ? [...state.deck, pickedCardId] : state.deck;
+  const isLast = state.currentNodeIdx >= state.nodes.length - 1;
+
+  return {
+    ...state,
+    deck: updatedDeck,
+    draftOptions: [],
+    currentNodeIdx: isLast ? state.currentNodeIdx : state.currentNodeIdx + 1,
+    status: isLast ? 'victory' : 'in_progress',
+  };
+}
+
+/**
+ * Camp rest deck-thinning option: purge 1 redundant card to tighten draw consistency (min 6 cards).
+ */
+export function purgeDeckCardAndAdvance(
+  state: RogueExpeditionState,
+  deckIndexToRemove: number
+): RogueExpeditionState {
+  if (state.deck.length <= 6 || deckIndexToRemove < 0 || deckIndexToRemove >= state.deck.length) {
+    return pickDraftCardAndAdvance(state, null);
+  }
+  const updatedDeck = state.deck.filter((_, idx) => idx !== deckIndexToRemove);
   const isLast = state.currentNodeIdx >= state.nodes.length - 1;
 
   return {

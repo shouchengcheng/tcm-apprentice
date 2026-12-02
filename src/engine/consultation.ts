@@ -21,6 +21,8 @@ export function createConsultationSession(
     apRemaining: maxAp,
     apMax: maxAp,
     revealedExams: [],
+    contradictionChoiceId: null,
+    contradictionResolved: false,
     selectedSyndromeId: null,
     syndromeConfirmed: false,
     selectedTreatments: {},
@@ -56,6 +58,34 @@ export function evaluateConsultationSession(
   );
   const syndromeCorrect = Boolean(chosenSyndrome?.isCorrect);
   let totalScore = syndromeCorrect ? 40 : 0;
+
+  // Contradiction Aha-loop evaluation (if case has contradictionChallenge and player resolved it)
+  let contradictionResult: ConsultationEvaluation['contradictionResult'];
+  let contradictionGoldBonus = 0;
+  if (clinicalCase.contradictionChallenge && session.contradictionChoiceId) {
+    const ch = clinicalCase.contradictionChallenge;
+    const picked = ch.evidenceOptions.find((e) => e.id === session.contradictionChoiceId);
+    if (picked) {
+      if (picked.isCorrect) {
+        totalScore += ch.bonusScore;
+        contradictionGoldBonus = ch.bonusGold;
+        contradictionResult = {
+          hit: true,
+          bonusScore: ch.bonusScore,
+          bonusGold: ch.bonusGold,
+          feedback: picked.feedback,
+          ahaReveal: ch.ahaReveal,
+        };
+      } else {
+        contradictionResult = {
+          hit: false,
+          bonusScore: 0,
+          bonusGold: 0,
+          feedback: picked.feedback,
+        };
+      }
+    }
+  }
 
   const modalityFeedbacks: ConsultationEvaluation['modalityFeedbacks'] = [];
   const selectedOptionIdSet = new Set<string>();
@@ -93,6 +123,19 @@ export function evaluateConsultationSession(
   if (!anySpecialtyUnlocked && syndromeCorrect && session.revealedExams.length >= 3) {
     totalScore += 45;
   }
+
+  // AP-saving "见微知著" risk-reward leverage:
+  // - Conserving AP while accurately differentiating & avoiding contraindications grants insight bonus.
+  // - Rushing diagnosis (< 2 exams) and getting the syndrome wrong incurs extra malpractice penalty.
+  const apSaved = Math.max(0, session.apRemaining);
+  let apSavedBonusScore = 0;
+  let apSavedBonusGold = 0;
+  if (syndromeCorrect && !hasContraindication && session.revealedExams.length >= 1 && apSaved > 0) {
+    apSavedBonusScore = Math.min(18, apSaved * 6);
+    apSavedBonusGold = Math.min(18, apSaved * 6);
+    totalScore += apSavedBonusScore;
+  }
+  const rushedWrongPenalty = !syndromeCorrect && session.revealedExams.length < 2;
 
   const triggeredSynergies: ConsultationEvaluation['triggeredSynergies'] = [];
   let synergyGoldBonus = 0;
@@ -147,7 +190,10 @@ export function evaluateConsultationSession(
     ? (grade === 'S' ? 48 : grade === 'A' ? 34 : 24) * difficultyFactor
     : 8;
   const baseGold = passed
-    ? (grade === 'S' ? 42 : grade === 'A' ? 28 : 18) * difficultyFactor + synergyGoldBonus
+    ? (grade === 'S' ? 42 : grade === 'A' ? 28 : 18) * difficultyFactor +
+      synergyGoldBonus +
+      contradictionGoldBonus +
+      apSavedBonusGold
     : 4;
 
   const baseTrackExp: Partial<Record<TrackId, number>> = {
@@ -167,7 +213,7 @@ export function evaluateConsultationSession(
     maxCombo: triggeredSynergies.length + 1,
   });
 
-  const repDelta = hasContraindication
+  const baseRepDelta = hasContraindication
     ? -25
     : grade === 'C'
       ? -12
@@ -176,6 +222,7 @@ export function evaluateConsultationSession(
         : grade === 'A'
           ? 5
           : 2;
+  const repDelta = rushedWrongPenalty ? baseRepDelta - 5 : baseRepDelta;
   const goldFine = hasContraindication
     ? 20 + save.player.globalRank * 10
     : grade === 'C'
@@ -202,6 +249,10 @@ export function evaluateConsultationSession(
       syndromeCorrect,
       syndromeFeedback:
         chosenSyndrome?.analysis ?? '未选定明确证型，临证须先议病机再议方药。',
+      contradictionResult,
+      apSavedBonusScore,
+      apSavedBonusGold,
+      rushedWrongPenalty,
       modalityFeedbacks,
       triggeredSynergies,
       rewards: summary,

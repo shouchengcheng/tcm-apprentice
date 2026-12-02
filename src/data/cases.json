@@ -18,25 +18,38 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "神清形寒缩颈，鼻流清涕；舌质淡红，舌苔薄白润。",
-          "keyClues": ["苔薄白润（寒邪在表未化热）", "转颈俯仰略受限"]
+          "keyClues": [
+            "苔薄白润",
+            "转颈俯仰略受限"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "语声稍重浊鼻塞，偶作喷嚏干呕，呼吸平顺无喘促痰鸣。",
-          "keyClues": ["鼻鸣干呕", "无喘促痰热声"]
+          "keyClues": [
+            "鼻鸣干呕",
+            "无喘促痰热声"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问寒热汗出",
           "summary": "自觉恶风明显，额背微有虚汗出而热不退，项背筋脉发紧牵扯不适，口中和不渴，二便调。",
-          "keyClues": ["汗出恶风（表虚营卫不和）", "项背强几几（太阳经气不舒）", "口不渴"]
+          "keyClues": [
+            "汗出恶风",
+            "项背强几几",
+            "口不渴"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切寸口脉象",
           "summary": "寸口脉浮而缓，按颈后风池及斜方肌上缘微有紧张压痛。",
-          "keyClues": ["脉浮缓（太阳中风表虚）", "项部太阳经筋拘急"]
+          "keyClues": [
+            "脉浮缓",
+            "项部太阳经筋拘急"
+          ]
         }
       },
       "syndromeOptions": [
@@ -145,8 +158,14 @@
         {
           "id": "syn_herb_acu_1",
           "name": "针药并用 · 解肌柔筋",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h1_good", "rx_a1_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h1_good",
+            "rx_a1_good"
+          ],
           "bonusScore": 22,
           "bonusGold": 25,
           "rationale": "桂枝加葛根汤内调营卫升津，风池列缺外疏太阳经气，内外呼应汗微出而项强立解！"
@@ -154,8 +173,14 @@
         {
           "id": "syn_herb_ys_1",
           "name": "汤粥相资 · 仲景将息古法",
-          "requiredTracks": ["herbal", "yangsheng"],
-          "requiredOptionIds": ["rx_h1_good", "rx_y1_good"],
+          "requiredTracks": [
+            "herbal",
+            "yangsheng"
+          ],
+          "requiredOptionIds": [
+            "rx_h1_good",
+            "rx_y1_good"
+          ],
           "bonusScore": 18,
           "bonusGold": 20,
           "rationale": "桂枝汤得热稀粥谷气相助，微火温覆令遍身漐漐微似有汗，尽显《伤寒论》服药调护精髓！"
@@ -163,15 +188,27 @@
         {
           "id": "syn_acu_tuina_1",
           "name": "针推协同 · 经筋速舒",
-          "requiredTracks": ["acupuncture", "tuina"],
-          "requiredOptionIds": ["rx_a1_good", "rx_t1_good"],
+          "requiredTracks": [
+            "acupuncture",
+            "tuina"
+          ],
+          "requiredOptionIds": [
+            "rx_a1_good",
+            "rx_t1_good"
+          ],
           "bonusScore": 18,
           "bonusGold": 20,
           "rationale": "先针风池列缺通经气，继施㨰拿擦透太阳经筋，外治双绝顷刻松快。"
         }
       ],
       "masterComment": "本案乃《伤寒论》太阳中风兼太阳经脉不利之范例。单施桂枝加葛根汤或风池列缺针法皆可获愈；若能兼顾仲景「啜热稀粥温覆取微汗」医嘱及项背推拿舒筋，则内外同调、效如桴鼓。",
-      "relatedKnowledgeIds": ["herb_guizhi", "herb_gegen", "form_guizhitang", "acu_gb20", "acu_lu7"]
+      "relatedKnowledgeIds": [
+        "herb_guizhi",
+        "herb_gegen",
+        "form_guizhitang",
+        "acu_gb20",
+        "acu_lu7"
+      ]
     },
     {
       "id": "case_piwei_xuhan",
@@ -191,25 +228,36 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "面色萎白少华，喜以热水袋抱腹蜷坐；舌质淡胖嫩，边有齿痕，苔白滑。",
-          "keyClues": ["抱腹喜温", "舌淡胖齿痕苔白滑（脾阳虚水湿不化）"]
+          "keyClues": [
+            "抱腹喜温",
+            "舌淡胖齿痕苔白滑"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "语声低怯气短，偶泛吐清稀涎水而无酸臭腐味。",
-          "keyClues": ["吐清涎无酸腐（虚寒非实滞）"]
+          "keyClues": [
+            "吐清涎无酸腐"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问痛势饮食",
           "summary": "空腹及受凉痛甚，得温热粥饮或手按则痛减，口淡不渴，小便清长。",
-          "keyClues": ["喜温喜按（里虚寒铁证）", "自利不渴"]
+          "keyClues": [
+            "喜温喜按",
+            "自利不渴"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切寸口脉象",
           "summary": "寸口脉沉迟无力，右关尤弱；胃脘部触之发凉、喜按无硬块。",
-          "keyClues": ["脉沉迟无力（里虚寒）", "腹软喜按"]
+          "keyClues": [
+            "脉沉迟无力",
+            "腹软喜按"
+          ]
         }
       },
       "syndromeOptions": [
@@ -295,8 +343,14 @@
         {
           "id": "syn_2_triple",
           "name": "温中针药灸并施",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h2_good", "rx_a2_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h2_good",
+            "rx_a2_good"
+          ],
           "bonusScore": 24,
           "bonusGold": 30,
           "rationale": "内投理中干姜温脾阳，外施足三里温针灸与神阙隔姜灸，表里阳气交融，寒散痛止！"
@@ -304,15 +358,29 @@
         {
           "id": "syn_2_diet",
           "name": "药食培土 · 瘥后防复",
-          "requiredTracks": ["herbal", "yangsheng"],
-          "requiredOptionIds": ["rx_h2_good", "rx_y2_good"],
+          "requiredTracks": [
+            "herbal",
+            "yangsheng"
+          ],
+          "requiredOptionIds": [
+            "rx_h2_good",
+            "rx_y2_good"
+          ],
           "bonusScore": 18,
           "bonusGold": 22,
           "rationale": "药治其急，粥养其常，戒除贪凉病根，深合脾胃「三分治七分养」古训。"
         }
       ],
       "masterComment": "「太阴之为病，腹满而吐，食不下，自利益甚，时腹自痛。」中焦虚寒切忌寒凉苦泄，尤须警惕甘草与甘遂十八反红线及神阙禁针法度。",
-      "relatedKnowledgeIds": ["found_sz_01", "herb_ganjiang", "herb_baizhu", "form_lizhongwan", "acu_st36", "acu_cv8", "ys_yangxu"]
+      "relatedKnowledgeIds": [
+        "found_sz_01",
+        "herb_ganjiang",
+        "herb_baizhu",
+        "form_lizhongwan",
+        "acu_st36",
+        "acu_cv8",
+        "ys_yangxu"
+      ]
     },
     {
       "id": "case_ganpi_buhe",
@@ -332,25 +400,36 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "眉头紧锁神情抑郁，面色略青黄；舌质淡红，舌边稍红，苔薄白微腻。",
-          "keyClues": ["眉锁抑郁", "舌边微红（肝经气郁）"]
+          "keyClues": [
+            "眉锁抑郁",
+            "舌边微红"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "问诊间频频长叹气（善太息），腹中偶闻肠鸣漉漉声。",
-          "keyClues": ["频作太息（肝气郁结特征）", "肠鸣"]
+          "keyClues": [
+            "频作太息",
+            "肠鸣"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问二便情志",
           "summary": "必先脐周作痛继即如厕泄泻，泻后痛缓，随恼怒反复发作；纳差嗳气，入睡难多梦。",
-          "keyClues": ["痛而即泻、泻后痛减（痛泻要方证眼）", "随情志诱发"]
+          "keyClues": [
+            "痛而即泻、泻后痛减",
+            "随情志诱发"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切寸口脉象",
           "summary": "左关脉弦有力，右关脉弦而偏缓弱；两胁下轻度胀满不适。",
-          "keyClues": ["左弦右缓（肝旺脾弱 · 木乘土之脉）"]
+          "keyClues": [
+            "左弦右缓"
+          ]
         }
       },
       "syndromeOptions": [
@@ -423,8 +502,14 @@
         {
           "id": "syn_3_acupharm",
           "name": "抑木扶土 · 针药同调",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h3_good", "rx_a3_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h3_good",
+            "rx_a3_good"
+          ],
           "bonusScore": 24,
           "bonusGold": 32,
           "rationale": "逍遥痛泻方内调肝脾气血，太冲足三里神门外畅气机安魂，痛泻与失眠一举双平！"
@@ -432,15 +517,31 @@
         {
           "id": "syn_3_ys",
           "name": "形神共养 · 春分实脾",
-          "requiredTracks": ["herbal", "yangsheng"],
-          "requiredOptionIds": ["rx_h3_good", "rx_y3_good"],
+          "requiredTracks": [
+            "herbal",
+            "yangsheng"
+          ],
+          "requiredOptionIds": [
+            "rx_h3_good",
+            "rx_y3_good"
+          ],
           "bonusScore": 20,
           "bonusGold": 26,
           "rationale": "情志病「心病还须心药医」，方药配春分踏青、省酸增甘玫瑰茶，断绝复发之根。"
         }
       ],
       "masterComment": "五行木乘土、仲景「先实脾」与孙思邈「春日省酸增甘」在此案融会贯通。疏肝不忘柔肝白芍，止泻必赖健脾白术。",
-      "relatedKnowledgeIds": ["found_wx_01", "cls_jg_01", "herb_chaihu", "herb_baishao", "herb_baizhu", "acu_lr3", "acu_ht7", "ys_qiyu", "ys_jieqi_chunfen"]
+      "relatedKnowledgeIds": [
+        "found_wx_01",
+        "cls_jg_01",
+        "herb_chaihu",
+        "herb_baishao",
+        "herb_baizhu",
+        "acu_lr3",
+        "acu_ht7",
+        "ys_qiyu",
+        "ys_jieqi_chunfen"
+      ]
     },
     {
       "id": "case_renshen_ezu",
@@ -461,25 +562,35 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "面色微黄倦怠，唇舌淡红，舌苔白腻微滑。",
-          "keyClues": ["倦怠神疲", "苔白腻（脾虚痰饮中阻）"]
+          "keyClues": [
+            "倦怠神疲",
+            "苔白腻"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "频作干呕声，呼吸平稳，口气平淡无酸臭热臭。",
-          "keyClues": ["闻食臭即干呕"]
+          "keyClues": [
+            "闻食臭即干呕"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问胎产寒热",
           "summary": "已确诊受孕三月，无腰酸腹痛及阴道漏红，唯胃脘痞闷不思饮食、吐多恐伤胎元。",
-          "keyClues": ["妊娠三月胎元尚稳", "脾胃虚弱兼冲气挟痰饮上逆"]
+          "keyClues": [
+            "妊娠三月胎元尚稳",
+            "脾胃虚弱兼冲气挟痰饮上逆"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切寸口脉象",
           "summary": "双寸口脉往来流利如珠走盘（滑脉），尺脉按之不绝而稍缓弱。",
-          "keyClues": ["尺脉不绝、寸关脉滑缓（典型妊娠脾虚挟饮脉象）"]
+          "keyClues": [
+            "尺脉不绝、寸关脉滑缓"
+          ]
         }
       },
       "syndromeOptions": [
@@ -568,15 +679,58 @@
         {
           "id": "syn_4_safe_combo",
           "name": "安胎止呕 · 针药双璧",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h4_good", "rx_a4_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h4_good",
+            "rx_a4_good"
+          ],
           "bonusScore": 28,
           "bonusGold": 45,
           "rationale": "汤药难下之时，先轻刺内关足三里立缓呕逆，继以香砂六君炒白术健脾安胎，既遵《内经》法度又固护母子平安！"
         }
       ],
       "masterComment": "妇人怀妊治病，首重安全红线：针灸必禁合谷、三阴交、昆仑、肩井及小腹诸穴；方药必避乌附巴豆峻烈破血及十八反。内关配足三里、六君炒白术配生姜，诚保胎止呕之圭臬。",
-      "relatedKnowledgeIds": ["herb_baizhu", "herb_banxia", "acu_pc6", "acu_st36", "acu_li4", "acu_sp6", "acu_gb21", "acurx_outu_preg"]
+      "relatedKnowledgeIds": [
+        "herb_baizhu",
+        "herb_banxia",
+        "acu_pc6",
+        "acu_st36",
+        "acu_li4",
+        "acu_sp6",
+        "acu_gb21",
+        "acurx_outu_preg"
+      ],
+      "contradictionChallenge": {
+        "surfaceClaim": "妇人妊娠三月呕吐不止、食入即吐，常易套用常规止呕强穴或活血破滞药。",
+        "prompt": "请指证本案施治必须优先恪守的最高安全红线依据！",
+        "requiredExam": "palpation",
+        "evidenceOptions": [
+          {
+            "id": "cc_ez_1",
+            "label": "呕吐酸苦水、两胁胀痛",
+            "isCorrect": false,
+            "feedback": "此为肝胃不和病机线索，但未直接点出妊娠安全禁忌核心。"
+          },
+          {
+            "id": "cc_ez_2",
+            "label": "停经三月且脉滑如珠（妊娠胎元初成），严禁合谷/三阴交及破血堕胎药",
+            "isCorrect": true,
+            "feedback": "谨守医德红线！妊娠三月胎元未固，必须先护胎元再和胃止呕，严避一切堕胎禁穴禁药！"
+          },
+          {
+            "id": "cc_ez_3",
+            "label": "舌质淡红、苔薄黄",
+            "isCorrect": false,
+            "feedback": "舌象反映轻度郁热，无法替代妊娠禁忌的最高安全判定。"
+          }
+        ],
+        "bonusScore": 14,
+        "bonusGold": 16,
+        "ahaReveal": "顿悟护胎！孕期止呕首要原则「治病与安胎并举」，避开合谷三阴交与半夏峻破之险方为正道！"
+      }
     },
     {
       "id": "case_shaoyang_ganhuo",
@@ -596,25 +750,35 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "面赤烦躁，双目略眩；舌质偏红，舌苔薄白带微黄。",
-          "keyClues": ["苔白微黄（邪涉半表半里微化热）"]
+          "keyClues": [
+            "苔白微黄"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "频作干呕呃逆声，语声尚洪。",
-          "keyClues": ["喜呕胃逆"]
+          "keyClues": [
+            "喜呕胃逆"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问寒热胸胁",
           "summary": "寒热定时往来如疟状，胸胁胀满苦闷，默默不欲饮食，口中极苦，大便尚通。",
-          "keyClues": ["往来寒热", "胸胁苦满、默默不欲饮食、心烦喜呕（柴胡四大证俱全）"]
+          "keyClues": [
+            "往来寒热",
+            "胸胁苦满、默默不欲饮食、心烦喜呕"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切寸口脉象",
           "summary": "双关尺脉端直以长如按琴弦（弦脉）而略数；右季肋下按之饱满微抵抗。",
-          "keyClues": ["脉弦（少阳肝胆主脉）", "胁下苦满"]
+          "keyClues": [
+            "脉弦",
+            "胁下苦满"
+          ]
         }
       },
       "syndromeOptions": [
@@ -687,8 +851,16 @@
         {
           "id": "syn_5_master",
           "name": "和解枢机 · 针药推三法合参",
-          "requiredTracks": ["herbal", "acupuncture", "tuina"],
-          "requiredOptionIds": ["rx_h5_good", "rx_a5_good", "rx_t5_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture",
+            "tuina"
+          ],
+          "requiredOptionIds": [
+            "rx_h5_good",
+            "rx_a5_good",
+            "rx_t5_good"
+          ],
           "bonusScore": 32,
           "bonusGold": 55,
           "rationale": "小柴胡汤斡旋少阳枢机于内，针刺内关太冲与推搓两胁疏通少阳经络于外，三法合参如拨云见日，「上焦得通，津液得下，胃气因和，身濈然汗出而解」！"
@@ -696,15 +868,29 @@
         {
           "id": "syn_5_dual",
           "name": "少阳针药和解法",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h5_good", "rx_a5_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h5_good",
+            "rx_a5_good"
+          ],
           "bonusScore": 24,
           "bonusGold": 38,
           "rationale": "柴芩半夏配内关太冲，共奏和解表里、降逆清胆之全功。"
         }
       ],
       "masterComment": "《伤寒论》云：「伤寒中风，有柴胡证，但见一证便是，不必悉具。」少阳在半表半里，汗吐下三法皆禁，唯小柴胡和解一途，更须谨记方中有半夏，绝不可混入乌附犯十八反。",
-      "relatedKnowledgeIds": ["found_bg_01", "cls_sh_01", "herb_chaihu", "herb_banxia", "form_xiaochaihutang", "acu_pc6", "acu_lr3"]
+      "relatedKnowledgeIds": [
+        "found_bg_01",
+        "cls_sh_01",
+        "herb_chaihu",
+        "herb_banxia",
+        "form_xiaochaihutang",
+        "acu_pc6",
+        "acu_lr3"
+      ]
     },
     {
       "id": "case_yangming_baihu",
@@ -724,25 +910,37 @@
           "cost": 1,
           "label": "望诊（面色舌象）",
           "summary": "满面红赤，烦躁扬手掷足，大汗浸衣；舌质红、苔黄燥而干。",
-          "keyClues": ["面赤大汗", "舌红苔黄燥"]
+          "keyClues": [
+            "面赤大汗",
+            "舌红苔黄燥"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻诊（声息气味）",
           "summary": "呼吸气粗，声高有力，口中热臭。",
-          "keyClues": ["呼吸气粗声高"]
+          "keyClues": [
+            "呼吸气粗声高"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问诊（寒热二便）",
           "summary": "但热不寒、反恶热喜凉，大渴频饮冷水，小便短黄，大便尚通无腹满硬痛拒按。",
-          "keyClues": ["不恶寒反恶热", "大渴喜冷饮", "大便尚通无腑实"]
+          "keyClues": [
+            "不恶寒反恶热",
+            "大渴喜冷饮",
+            "大便尚通无腑实"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切诊（脉象按腹）",
           "summary": "寸口脉洪大滑数、重按有力；腹部按之柔软无痞满硬痛。",
-          "keyClues": ["脉洪大有力", "腹软无燥屎"]
+          "keyClues": [
+            "脉洪大有力",
+            "腹软无燥屎"
+          ]
         }
       },
       "syndromeOptions": [
@@ -815,8 +1013,14 @@
         {
           "id": "syn_6_dual",
           "name": "清气透热 · 针药同施",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h6_good", "rx_a6_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h6_good",
+            "rx_a6_good"
+          ],
           "bonusScore": 26,
           "bonusGold": 38,
           "rationale": "白虎汤内撤肺胃气分大热，大椎曲池合谷外泄诸阳郁火，壮热烦渴豁然而解！"
@@ -824,15 +1028,28 @@
         {
           "id": "syn_6_ys",
           "name": "甘寒保津 · 药食相济",
-          "requiredTracks": ["herbal", "yangsheng"],
-          "requiredOptionIds": ["rx_h6_good", "rx_y6_good"],
+          "requiredTracks": [
+            "herbal",
+            "yangsheng"
+          ],
+          "requiredOptionIds": [
+            "rx_h6_good",
+            "rx_y6_good"
+          ],
           "bonusScore": 18,
           "bonusGold": 26,
           "rationale": "绿豆粳米翠衣汤频频生津，助白虎汤保胃气存津液，防暑热耗气伤阴。"
         }
       ],
       "masterComment": "《伤寒论》白虎汤专清阳明气分无形大热，临证必严辨「脉洪大有力」（白虎汤）与「脉洪大而虚、重按无力」（当归补血汤）之真假虚实！",
-      "relatedKnowledgeIds": ["herb_shigao", "herb_zhimu", "herb_jingmi", "form_baihutang", "acu_gv14", "acu_li4"]
+      "relatedKnowledgeIds": [
+        "herb_shigao",
+        "herb_zhimu",
+        "herb_jingmi",
+        "form_baihutang",
+        "acu_gv14",
+        "acu_li4"
+      ]
     },
     {
       "id": "case_ganyu_sinisan",
@@ -852,25 +1069,36 @@
           "cost": 1,
           "label": "望诊（神态舌象）",
           "summary": "眉宇紧锁、神情抑郁，面色如常不苍白；舌质红润、苔薄白微黄。",
-          "keyClues": ["神情抑郁", "舌红润苔薄白"]
+          "keyClues": [
+            "神情抑郁",
+            "舌红润苔薄白"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻诊（声息语态）",
           "summary": "频频长吁太息，语声低闷不扬。",
-          "keyClues": ["善太息"]
+          "keyClues": [
+            "善太息"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问诊（寒热胸腹）",
           "summary": "虽手指脚趾发凉（不过腕踝），但胸腹温暖、毫不恶寒，小便微黄，大便偏黏不爽，生气后胁痛加重。",
-          "keyClues": ["四末不温但胸腹温暖不恶寒", "胁痛随怒加重"]
+          "keyClues": [
+            "四末不温但胸腹温暖不恶寒",
+            "胁痛随怒加重"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切诊（脉象按胁）",
           "summary": "两关脉弦紧有力；按压两胁肋部胀满微痛。",
-          "keyClues": ["脉弦有力", "胁下胀满"]
+          "keyClues": [
+            "脉弦有力",
+            "胁下胀满"
+          ]
         }
       },
       "syndromeOptions": [
@@ -943,15 +1171,57 @@
         {
           "id": "syn_7_master",
           "name": "透郁开四关 · 针药同调",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h7_good", "rx_a7_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h7_good",
+            "rx_a7_good"
+          ],
           "bonusScore": 28,
           "bonusGold": 42,
           "rationale": "四逆散内宣肝脾郁阳，合谷太冲外开四关通达四末，气机一畅则手足回温、胁痛霍然！"
         }
       ],
       "masterComment": "四逆汤与四逆散仅一字之差，前者治少阴阴寒内盛之「寒厥」（脉微细、下利清谷），后者治肝脾阳气内郁之「郁厥」（脉弦、胸腹温），学医者不可不察！",
-      "relatedKnowledgeIds": ["herb_chaihu", "herb_baishao", "herb_zhishi", "form_sinisan", "acu_li4", "acu_lr3", "ys_qiyu"]
+      "relatedKnowledgeIds": [
+        "herb_chaihu",
+        "herb_baishao",
+        "herb_zhishi",
+        "form_sinisan",
+        "acu_li4",
+        "acu_lr3",
+        "ys_qiyu"
+      ],
+      "contradictionChallenge": {
+        "surfaceClaim": "患者手足指端发凉不温，易被误判为「少阴阳衰寒厥（四逆汤证）」。",
+        "prompt": "请指证能够区分「阳郁致厥（四逆散）」与「少阴寒厥（四逆汤）」的决定性证据！",
+        "requiredExam": "palpation",
+        "evidenceOptions": [
+          {
+            "id": "cc_sn_1",
+            "label": "手足指端发凉不温",
+            "isCorrect": false,
+            "feedback": "四逆汤与四逆散俱见四末不温，单凭肢冷极易方名混淆。"
+          },
+          {
+            "id": "cc_sn_2",
+            "label": "寸口脉弦而有力，且胸腹温热、无下利清谷",
+            "isCorrect": true,
+            "feedback": "慧眼识真！少阴寒厥脉必沉微细伴下利清谷；脉弦胸腹温乃气机郁闭、阳气不达四末！"
+          },
+          {
+            "id": "cc_sn_3",
+            "label": "久坐案牍、情志繁忙",
+            "isCorrect": false,
+            "feedback": "职业诱因可供参考，临床定性仍须以脉象与胸腹寒热为铁据。"
+          }
+        ],
+        "bonusScore": 15,
+        "bonusGold": 18,
+        "ahaReveal": "顿悟反转！一字之差谬以千里：脉弦胸腹温属肝脾阳郁之四逆散证，绝非姜附峻温之四逆汤证！"
+      }
     },
     {
       "id": "case_zhenhan_jiare",
@@ -971,25 +1241,37 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "虽两颧泛红如涂脂妆（戴阳），但神情萎靡蜷卧；舌质淡胖水滑，苔白润而不燥。",
-          "keyClues": ["颧红如妆却神萎蜷卧（戴阳假热）", "舌淡胖苔白滑（内无真热）"]
+          "keyClues": [
+            "颧红如妆却神萎蜷卧",
+            "舌淡胖苔白滑"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "语声低微无力，偶有微喘，口中无秽臭气味。",
-          "keyClues": ["声低气息微弱（阳气衰微）", "无实热口臭"]
+          "keyClues": [
+            "声低气息微弱",
+            "无实热口臭"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问寒热二便",
           "summary": "虽自觉身热躁扰，却反欲厚盖衣被；口渴却只喜热饮且每次仅呷一两口；下利清谷、小便清长。",
-          "keyClues": ["身热反欲盖衣被、渴喜热饮不多饮", "下利清谷、小便清长（真寒铁证）"]
+          "keyClues": [
+            "身热反欲盖衣被、渴喜热饮不多饮",
+            "下利清谷、小便清长"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切寸口脉象",
           "summary": "寸口脉初按似浮大，重按豁然空虚无根（浮大无根）；触其四肢厥冷、腹凉喜温。",
-          "keyClues": ["脉浮大而重按无根（虚阳浮越）", "四肢厥冷"]
+          "keyClues": [
+            "脉浮大而重按无根",
+            "四肢厥冷"
+          ]
         }
       },
       "syndromeOptions": [
@@ -1076,15 +1358,57 @@
         {
           "id": "syn_8_master",
           "name": "热因热用 · 姜附灸关回阳",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h8_good", "rx_a8_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h8_good",
+            "rx_a8_good"
+          ],
           "bonusScore": 30,
           "bonusGold": 45,
           "rationale": "通脉四逆内破沉阴，重灸关元神阙外固元阳，内外合攻引火归元，化险为夷！"
         }
       ],
       "masterComment": "真寒假热乃临床最凶险的「白虎汤陷阱」：宁凭舌淡苔白滑、尿清长、渴喜热饮、脉浮大无根之真寒，绝不被颧红身热之假象迷惑！",
-      "relatedKnowledgeIds": ["found_sj_th_05", "found_pit_04", "herb_fuzi", "herb_ganjiang", "acu_cv8", "acu_cv4", "ys_yangxu"]
+      "relatedKnowledgeIds": [
+        "found_sj_th_05",
+        "found_pit_04",
+        "herb_fuzi",
+        "herb_ganjiang",
+        "acu_cv8",
+        "acu_cv4",
+        "ys_yangxu"
+      ],
+      "contradictionChallenge": {
+        "surfaceClaim": "患者自觉身热躁扰、两颧潮红、口渴欲饮，家人疑为「高热上火」急请清热。",
+        "prompt": "请从已探查的四诊客观体征中，指证击穿「高热上火」假象的最核心反证！",
+        "requiredExam": "inquiry",
+        "evidenceOptions": [
+          {
+            "id": "cc_zh_1",
+            "label": "两颧潮红如妆、口渴欲饮",
+            "isCorrect": false,
+            "feedback": "这两项正是迷惑常人的「假热」表象，未能拆穿内寒本质。"
+          },
+          {
+            "id": "cc_zh_2",
+            "label": "身热反欲厚盖衣被、渴喜热饮不多饮、下利清谷、小便清长",
+            "isCorrect": true,
+            "feedback": "一语破的！阳明实热必恶热喜冷饮、尿短赤；欲盖衣被、喜热饮且尿清长乃真寒铁证！"
+          },
+          {
+            "id": "cc_zh_3",
+            "label": "大寒节气冬日劳作",
+            "isCorrect": false,
+            "feedback": "节气可作参考，但绝非辨别真寒假热的客观临床铁证。"
+          }
+        ],
+        "bonusScore": 15,
+        "bonusGold": 18,
+        "ahaReveal": "顿悟反转！所谓「高热上火」实乃阴寒内盛格拒虚阳于外（戴阳证），若顺从主诉投白虎汤必致亡阳！"
+      }
     },
     {
       "id": "case_xuxue_xushui",
@@ -1104,25 +1428,36 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "神情烦躁不安、坐卧不宁、目光躁动；舌质紫黯、边尖可见明显瘀点，苔薄黄。",
-          "keyClues": ["神躁如狂", "舌质紫黯有瘀点（瘀热内结血分）"]
+          "keyClues": [
+            "神躁如狂",
+            "舌质紫黯有瘀点"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "语声高亢急促、偶发谵语烦骂，无咳嗽痰鸣。",
-          "keyClues": ["烦躁语亢偶谵（瘀热上扰心神）"]
+          "keyClues": [
+            "烦躁语亢偶谵"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问二便寒热",
           "summary": "入夜发热更甚，少腹拘急疼痛拒按；**细问小便却清长通利无阻**，大便色黑如漆。",
-          "keyClues": ["小便自利清长（排除蓄水证铁证！）", "少腹急结、大便色黑、入夜热甚"]
+          "keyClues": [
+            "小便自利清长",
+            "少腹急结、大便色黑、入夜热甚"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切脉按腹",
           "summary": "按其少腹部拘急硬满拒按；寸口脉沉涩而数。",
-          "keyClues": ["脉沉涩数（瘀热互结）", "少腹急结拒按"]
+          "keyClues": [
+            "脉沉涩数",
+            "少腹急结拒按"
+          ]
         }
       },
       "syndromeOptions": [
@@ -1208,15 +1543,57 @@
         {
           "id": "syn_9_master",
           "name": "逐瘀定狂 · 针药清下焦",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h9_good", "rx_a9_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h9_good",
+            "rx_a9_good"
+          ],
           "bonusScore": 28,
           "bonusGold": 42,
           "rationale": "桃核承气汤破血逐瘀于内，太冲三阴交内关活血定志于外，瘀热既下则狂躁立平！"
         }
       ],
       "masterComment": "《伤寒论》太阳蓄水与蓄血仅一问之差：问小便——小便不利为蓄水（五苓散），小便自利为蓄血（桃核承气汤）！",
-      "relatedKnowledgeIds": ["found_pit_05", "herb_dahuang", "herb_guizhi", "acu_sp6", "acu_lr3", "acu_pc6", "ys_xueyu"]
+      "relatedKnowledgeIds": [
+        "found_pit_05",
+        "herb_dahuang",
+        "herb_guizhi",
+        "acu_sp6",
+        "acu_lr3",
+        "acu_pc6",
+        "ys_xueyu"
+      ],
+      "contradictionChallenge": {
+        "surfaceClaim": "患者外感发热后突发少腹急结、烦躁如狂，自疑「小便不通、水停下焦」。",
+        "prompt": "请指证能够彻底排除「太阳膀胱蓄水证（五苓散）」、直指下焦蓄血的关键反证！",
+        "requiredExam": "inquiry",
+        "evidenceOptions": [
+          {
+            "id": "cc_xx_1",
+            "label": "外感发热五日未愈",
+            "isCorrect": false,
+            "feedback": "蓄水与蓄血均可继发于太阳表证不解，无法借此区分。"
+          },
+          {
+            "id": "cc_xx_2",
+            "label": "少腹急结拘急拒按",
+            "isCorrect": false,
+            "feedback": "蓄水与蓄血均可伴少腹满闷，尚不足以一锤定音。"
+          },
+          {
+            "id": "cc_xx_3",
+            "label": "小便清长通利无阻，伴大便色黑、其人如狂",
+            "isCorrect": true,
+            "feedback": "拍案叫绝！《伤寒论》铁律：小便不利为蓄水（五苓散），小便自利为蓄血（桃核承气汤）！"
+          }
+        ],
+        "bonusScore": 15,
+        "bonusGold": 18,
+        "ahaReveal": "顿悟反转！小便自利一举推翻「水停膀胱」假说，锁定瘀热互结下焦之桃核承气汤证！"
+      }
     },
     {
       "id": "case_qixu_bianmi",
@@ -1236,25 +1613,35 @@
           "cost": 1,
           "label": "望神色舌象",
           "summary": "面色白光白少华、神疲乏力；舌质淡嫩胖大、边有齿痕，苔薄白。",
-          "keyClues": ["舌淡胖嫩有齿痕（气虚典型舌象）", "无舌红苔黄燥热象"]
+          "keyClues": [
+            "舌淡胖嫩有齿痕",
+            "无舌红苔黄燥热象"
+          ]
         },
         "auscultation": {
           "cost": 1,
           "label": "闻声息气味",
           "summary": "语声低怯、少气懒言，动则微喘，无口臭酸腐气味。",
-          "keyClues": ["少气懒言声低（肺脾气虚）"]
+          "keyClues": [
+            "少气懒言声低"
+          ]
         },
         "inquiry": {
           "cost": 1,
           "label": "问大便与兼症",
           "summary": "虽有便意，但临厕努挣乏力、**稍用力即大汗淋漓、气短心慌**，便后疲惫不堪；偶解出粪便**质地并不干硬**。",
-          "keyClues": ["临厕努挣汗出短气", "便质并不干硬（排除热秘铁证！）"]
+          "keyClues": [
+            "临厕努挣汗出短气",
+            "便质并不干硬"
+          ]
         },
         "palpation": {
           "cost": 1,
           "label": "切脉按腹",
           "summary": "腹部柔软不硬、无拒按压痛；寸口脉虚弱无力。",
-          "keyClues": ["脉虚弱、腹软不拒按（属虚非实）"]
+          "keyClues": [
+            "脉虚弱、腹软不拒按"
+          ]
         }
       },
       "syndromeOptions": [
@@ -1333,15 +1720,57 @@
         {
           "id": "syn_10_master",
           "name": "以补开塞 · 益气通腑协同",
-          "requiredTracks": ["herbal", "acupuncture"],
-          "requiredOptionIds": ["rx_h10_good", "rx_a10_good"],
+          "requiredTracks": [
+            "herbal",
+            "acupuncture"
+          ],
+          "requiredOptionIds": [
+            "rx_h10_good",
+            "rx_a10_good"
+          ],
           "bonusScore": 26,
           "bonusGold": 36,
           "rationale": "黄芪汤内益脾肺之气，足三里天枢外鼓大肠腑气，完美践行「塞因塞用」治法！"
         }
       ],
       "masterComment": "临床见便秘切莫反射性开大黄！凡「虽有便意、努挣汗出短气、便质不干」者属气虚秘，当用黄芪汤「塞因塞用」益气行舟。",
-      "relatedKnowledgeIds": ["found_pit_11", "found_sj_th_08", "herb_huangqi", "herb_baizhu", "acu_st36", "acu_st25", "ys_qixu"]
+      "relatedKnowledgeIds": [
+        "found_pit_11",
+        "found_sj_th_08",
+        "herb_huangqi",
+        "herb_baizhu",
+        "acu_st36",
+        "acu_st25",
+        "ys_qixu"
+      ],
+      "contradictionChallenge": {
+        "surfaceClaim": "高龄患者大便五日未解，恳请医师速开「大黄峻下通便」。",
+        "prompt": "请指证能够否决「阳明实热便秘」、防止苦寒误下伤正的关键体征！",
+        "requiredExam": "inquiry",
+        "evidenceOptions": [
+          {
+            "id": "cc_qx_1",
+            "label": "大便五日未行、自觉有便意",
+            "isCorrect": false,
+            "feedback": "数日未便只是表面现象，实秘与虚秘皆可见之。"
+          },
+          {
+            "id": "cc_qx_2",
+            "label": "临厕努挣汗出短气，且解出粪便质地并不干硬",
+            "isCorrect": true,
+            "feedback": "切中肯綮！实热秘必燥结如羊屎；便质不干却努挣大汗气短，乃气虚推动无力铁证！"
+          },
+          {
+            "id": "cc_qx_3",
+            "label": "患者年过七旬、寒露节气就诊",
+            "isCorrect": false,
+            "feedback": "高龄与节气仅提示体质倾向，并非鉴别虚实秘的直接临床反证。"
+          }
+        ],
+        "bonusScore": 14,
+        "bonusGold": 16,
+        "ahaReveal": "顿悟反转！并非燥屎内结而是气虚无力行舟，当以黄芪汤「塞因塞用」益气润肠，严禁误投承气！"
+      }
     }
   ]
 }

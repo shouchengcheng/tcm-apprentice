@@ -279,6 +279,106 @@ export function ClinicView() {
         </div>
       </section>
 
+      {/* Optional Aha-Loop: Contradiction Present Card */}
+      {activeCase.contradictionChallenge &&
+        session.revealedExams.includes(activeCase.contradictionChallenge.requiredExam) && (
+          <section
+            className="folio-panel"
+            style={{ borderColor: 'var(--cinnabar)' }}
+            aria-labelledby="contradiction-heading"
+          >
+            <div className="section-header">
+              <div>
+                <h2 id="contradiction-heading" className="section-title">
+                  辨假存真 · 拍板指证核心矛盾（选做加分）
+                </h2>
+                <p className="section-subtitle">
+                  {activeCase.contradictionChallenge.prompt}（命中额外 +{activeCase.contradictionChallenge.bonusScore} 洞察分、+{activeCase.contradictionChallenge.bonusGold} 铜钱）
+                </p>
+              </div>
+              {session.contradictionResolved && (
+                <span
+                  className={`tag ${
+                    activeCase.contradictionChallenge.evidenceOptions.find(
+                      (e) => e.id === session.contradictionChoiceId
+                    )?.isCorrect
+                      ? 'tag-sage'
+                      : 'tag-danger'
+                  }`}
+                >
+                  {activeCase.contradictionChallenge.evidenceOptions.find(
+                    (e) => e.id === session.contradictionChoiceId
+                  )?.isCorrect
+                    ? '指证命中'
+                    : '指证偏离'}
+                </span>
+              )}
+            </div>
+
+            <div className="callout-box callout-amber" style={{ marginBottom: '0.75rem' }}>
+              <strong>表面假象 / 迷惑点：</strong>
+              {activeCase.contradictionChallenge.surfaceClaim}
+            </div>
+
+            <div className="option-list">
+              {activeCase.contradictionChallenge.evidenceOptions.map((ev) => {
+                const picked = session.contradictionChoiceId === ev.id;
+                let cls = picked ? 'selected' : '';
+                if (session.contradictionResolved) {
+                  if (ev.isCorrect) cls = 'correct';
+                  else if (picked) cls = 'wrong';
+                }
+                return (
+                  <button
+                    key={ev.id}
+                    type="button"
+                    className={`option-btn ${cls}`}
+                    disabled={session.contradictionResolved || session.submitted}
+                    onClick={() =>
+                      setSession({
+                        ...session,
+                        contradictionChoiceId: ev.id,
+                        contradictionResolved: true,
+                      })
+                    }
+                  >
+                    <span className="tag">{picked ? '●' : '○'}</span>
+                    <span>{ev.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {session.contradictionResolved && (
+              <div
+                className={`callout-box ${
+                  activeCase.contradictionChallenge.evidenceOptions.find(
+                    (e) => e.id === session.contradictionChoiceId
+                  )?.isCorrect
+                    ? 'callout-success'
+                    : 'callout-danger'
+                }`}
+                style={{ marginTop: '0.75rem' }}
+              >
+                <p style={{ fontSize: '0.9rem' }}>
+                  {
+                    activeCase.contradictionChallenge.evidenceOptions.find(
+                      (e) => e.id === session.contradictionChoiceId
+                    )?.feedback
+                  }
+                </p>
+                {activeCase.contradictionChallenge.evidenceOptions.find(
+                  (e) => e.id === session.contradictionChoiceId
+                )?.isCorrect && (
+                  <p style={{ marginTop: '0.35rem', fontWeight: 600, fontSize: '0.9rem' }}>
+                    ★ {activeCase.contradictionChallenge.ahaReveal}
+                  </p>
+                )}
+              </div>
+            )}
+          </section>
+        )}
+
       {/* Step 2: Syndrome Differentiation */}
       <section className="folio-panel" aria-labelledby="syndrome-diff-heading">
         <div className="section-header">
@@ -287,7 +387,7 @@ export function ClinicView() {
               第二步 · 审证求机（先议病机，后议方药）
             </h2>
             <p className="section-subtitle">
-              请综合四诊线索锁定核心证型，定证后展开多模态施治处方笺
+              省下未用 AP 且准确定证可获「见微知著」洞察加分；但少于 2 诊仓促妄断致误将加重声誉惩戒
             </p>
           </div>
           {session.syndromeConfirmed && <span className="tag tag-sage">证型已立</span>}
@@ -453,6 +553,22 @@ export function ClinicView() {
               <strong>辨证评议：</strong>
               {evaluation.syndromeFeedback}
             </p>
+            {evaluation.apSavedBonusScore > 0 && (
+              <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--jade-green)', fontWeight: 600 }}>
+                ★ 见微知著 · 省 AP 速断加成：+{evaluation.apSavedBonusScore} 洞察分、+{evaluation.apSavedBonusGold} 铜钱
+              </p>
+            )}
+            {evaluation.rushedWrongPenalty && (
+              <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--danger)', fontWeight: 600 }}>
+                ⚠ 未尽四诊（不足 2 诊）仓促妄断致误，额外加扣 5 点悬壶声誉！
+              </p>
+            )}
+            {evaluation.contradictionResult?.hit && (
+              <p style={{ marginTop: '0.35rem', fontSize: '0.88rem', color: 'var(--cinnabar)', fontWeight: 600 }}>
+                ★ 拍板指证核心矛盾命中（+{evaluation.contradictionResult.bonusScore} 分 / +{evaluation.contradictionResult.bonusGold} 铜钱）：
+                {evaluation.contradictionResult.ahaReveal}
+              </p>
+            )}
           </div>
 
           {evaluation.triggeredSynergies.length > 0 && (

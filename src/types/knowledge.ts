@@ -309,6 +309,23 @@ export interface CaseSynergyRule {
   rationale: string;
 }
 
+export interface ContradictionEvidenceOption {
+  id: string;
+  label: string;
+  isCorrect: boolean;
+  feedback: string;
+}
+
+export interface ContradictionChallenge {
+  surfaceClaim: string;
+  prompt: string;
+  requiredExam: FourExamKey;
+  evidenceOptions: ContradictionEvidenceOption[];
+  bonusScore: number;
+  bonusGold: number;
+  ahaReveal: string;
+}
+
 export interface ClinicalCaseItem {
   id: string;
   title: string;
@@ -324,6 +341,7 @@ export interface ClinicalCaseItem {
   };
   chiefComplaint: string;
   fourExams: Record<FourExamKey, ExamDetail>;
+  contradictionChallenge?: ContradictionChallenge;
   syndromeOptions: CaseSyndromeOption[];
   modalities: Partial<Record<'herbal' | 'acupuncture' | 'tuina' | 'yangsheng', CaseTreatmentOption[]>>;
   synergyRules: CaseSynergyRule[];

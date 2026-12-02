@@ -114,6 +114,8 @@ export interface ConsultationSessionState {
   apRemaining: number;
   apMax: number;
   revealedExams: FourExamKey[];
+  contradictionChoiceId: string | null;
+  contradictionResolved: boolean;
   selectedSyndromeId: string | null;
   syndromeConfirmed: boolean;
   selectedTreatments: Partial<Record<'herbal' | 'acupuncture' | 'tuina' | 'yangsheng', string>>;
@@ -127,6 +129,16 @@ export interface ConsultationEvaluation {
   totalScore: number;
   syndromeCorrect: boolean;
   syndromeFeedback: string;
+  contradictionResult?: {
+    hit: boolean;
+    bonusScore: number;
+    bonusGold: number;
+    feedback: string;
+    ahaReveal?: string;
+  };
+  apSavedBonusScore: number;
+  apSavedBonusGold: number;
+  rushedWrongPenalty: boolean;
   modalityFeedbacks: {
     track: TrackId;
     optionLabel: string;

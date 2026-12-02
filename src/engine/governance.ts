@@ -1,8 +1,6 @@
 import { acupointsData, curriculumData, foundationData, herbsData, tracksById } from '../data';
-import { diffDaysBetween } from '../storage/dateUtils';
 import type { QuizBlock } from '../types/knowledge';
 import { ALL_TRACK_IDS, type ConsumablesState, type SaveDataV3, type TrackId } from '../types/save';
-import { computeTrackProficiency } from './srs';
 
 export const GOLD_SOFT_CAP = 2000;
 export const ROGUELIKE_DEPOSIT_GOLD = 20;
@@ -413,79 +411,16 @@ export function applyClinicalConsequence(
 }
 
 /**
- * Time-based academic neglect evaluation (runs on load / daily check):
- * If a Lv.2+ player hasn't checked in for > 3 days and unlocked track proficiency < 45,
- * first issues Probation Warning; if still neglected for >= 2 more days, demotes 1 track level (min Lv.1).
+ * Intrinsic-motivation policy (per play-loop-dissect anti-dark-pattern audit):
+ * Real-world absence from the app NEVER triggers probation warnings or rank/track demotions.
+ * Demotion is strictly attributable to repeated clinical malpractice errors in active play.
+ * Kept as a stable no-op entry point for backward compatibility.
  */
 export function evaluateAcademicNeglectDemotion(
   save: SaveDataV3,
-  todayStr: string
+  _todayStr: string
 ): { nextSave: SaveDataV3; notice?: string } {
-  if (save.governance.isSuspended) return { nextSave: save };
-  if (!save.player.lastCheckIn) return { nextSave: save };
-
-  const daysSinceCheckIn = diffDaysBetween(save.player.lastCheckIn, todayStr);
-  if (daysSinceCheckIn <= 3) return { nextSave: save };
-
-  const neglectedTracks: TrackId[] = [];
-  for (const tid of ALL_TRACK_IDS) {
-    const t = save.tracks[tid];
-    if (!t.unlocked || t.level <= 1) continue;
-    const prof = computeTrackProficiency(save, tid, todayStr);
-    if (prof.practicedCount >= 2 && prof.averageScore < 45) {
-      neglectedTracks.push(tid);
-    }
-  }
-
-  if (neglectedTracks.length === 0) return { nextSave: save };
-
-  if (!save.governance.probationWarning) {
-    return {
-      nextSave: {
-        ...save,
-        governance: {
-          ...save.governance,
-          probationWarning: true,
-          probationStartedDate: todayStr,
-        },
-      },
-      notice: `已逾 ${daysSinceCheckIn} 日未行晨课，部分科目熟练度滑坡，太医署已亮「考绩留察」黄牌，请尽快温习！`,
-    };
-  }
-
-  const daysOnProbation = save.governance.probationStartedDate
-    ? diffDaysBetween(save.governance.probationStartedDate, todayStr)
-    : 0;
-  if (daysOnProbation < 2) {
-    return { nextSave: save };
-  }
-
-  // Demote the most neglected Lv.2+ track by 1 level (min Lv.1; never re-locks track or chapters)
-  const targetTrack = neglectedTracks[0];
-  const curTrack = save.tracks[targetTrack];
-  const newLevel = Math.max(1, curTrack.level - 1);
-  const lowerFloor = curriculumData.trackLevelExpThresholds[newLevel - 1] ?? 0;
-
-  return {
-    nextSave: {
-      ...save,
-      tracks: {
-        ...save.tracks,
-        [targetTrack]: {
-          ...curTrack,
-          level: newLevel,
-          exp: Math.min(curTrack.exp, lowerFloor + 20),
-        },
-      },
-      governance: {
-        ...save.governance,
-        probationWarning: false,
-        probationStartedDate: '',
-        demotionCount: save.governance.demotionCount + 1,
-      },
-    },
-    notice: `留察期满仍疏于温习，《${tracksById[targetTrack].name}》考绩降级至 Lv.${newLevel}（已开卷册永久保留，温习即可复升）！`,
-  };
+  return { nextSave: save };
 }
 
 export interface RevivalExamQuestion {

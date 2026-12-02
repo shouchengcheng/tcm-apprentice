@@ -75,6 +75,8 @@ export function createInitialSaveData(nowMs: number = Date.now()): SaveDataV3 {
     abilities: {
       unlockedSkills: [],
       unlockedChapters: ['foundation_basic_1'],
+      unlockedCases: [],
+      synergySolvedCases: [],
     },
     mastery: {},
     governance: createInitialGovernanceState(),
@@ -208,6 +210,22 @@ export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now())
     : [];
   const unlockedChapters = Array.from(new Set(['foundation_basic_1', ...rawChapters]));
 
+  const unlockedCases = Array.from(
+    new Set(
+      Array.isArray(rawAbilities.unlockedCases)
+        ? rawAbilities.unlockedCases.filter((s): s is string => typeof s === 'string')
+        : []
+    )
+  );
+
+  const synergySolvedCases = Array.from(
+    new Set(
+      Array.isArray(rawAbilities.synergySolvedCases)
+        ? rawAbilities.synergySolvedCases.filter((s): s is string => typeof s === 'string')
+        : []
+    )
+  );
+
   // 6. Mastery (adds score 0~100 in v3.0.0, derived seamlessly from v2 correct/wrong if absent)
   const rawMastery = (obj.mastery && typeof obj.mastery === 'object'
     ? obj.mastery
@@ -276,6 +294,8 @@ export function migrateAndValidateSave(raw: unknown, nowMs: number = Date.now())
     abilities: {
       unlockedSkills,
       unlockedChapters,
+      unlockedCases,
+      synergySolvedCases,
     },
     mastery,
     governance: {

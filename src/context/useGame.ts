@@ -76,6 +76,7 @@ export interface GameContextValue {
   purchaseConsumable: (itemKey: keyof ConsumablesState) => boolean;
   payDeposit: (costGold: number, label: string) => boolean;
   submitRevivalExam: (correctCount: number, totalCount: number) => boolean;
+  unlockCaseViaExam: (caseId: string) => void;
 }
 
 export const GameContext = createContext<GameContextValue | null>(null);

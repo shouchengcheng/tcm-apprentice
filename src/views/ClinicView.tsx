@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { useGame } from '../context/useGame';
 import { casesById, casesData, tracksById } from '../data';
-import { createConsultationSession, getExamEffectiveCost } from '../engine/consultation';
+import {
+  buildCaseBypassQuestions,
+  createConsultationSession,
+  getExamEffectiveCost,
+  getNewSynergyHintForCase,
+  isCaseUnlockedForPlayer,
+  type CaseBypassQuestion,
+} from '../engine/consultation';
 import { getConsultationDepositCost } from '../engine/governance';
 import { SKILL_IDS, getGlobalRankMeta, hasSkill } from '../engine/skills';
 import type { ConsultationEvaluation, ConsultationSessionState } from '../types/engine';
@@ -17,13 +24,58 @@ const MODALITY_META = [
 ] as const;
 
 export function ClinicView() {
-  const { save, submitConsultation, setActiveTab, payDeposit } = useGame();
+  const { save, submitConsultation, setActiveTab, payDeposit, unlockCaseViaExam } = useGame();
 
   const [session, setSession] = useState<ConsultationSessionState | null>(null);
   const [evaluation, setEvaluation] = useState<ConsultationEvaluation | null>(null);
 
+  // Pure knowledge-gated bypass exam state (3/3 correct unlocks case regardless of rank)
+  const [bypassCaseId, setBypassCaseId] = useState<string | null>(null);
+  const [bypassQuestions, setBypassQuestions] = useState<CaseBypassQuestion[]>([]);
+  const [bypassIdx, setBypassIdx] = useState(0);
+  const [bypassPicked, setBypassPicked] = useState<number | null>(null);
+  const [bypassCorrectCount, setBypassCorrectCount] = useState(0);
+  const [bypassFinished, setBypassFinished] = useState(false);
+
   const rankMeta = getGlobalRankMeta(save.player.globalRank);
   const freePulseOwned = hasSkill(save, SKILL_IDS.FREE_PULSE);
+
+  const startBypassExam = (caseId: string) => {
+    setBypassCaseId(caseId);
+    setBypassQuestions(buildCaseBypassQuestions(caseId));
+    setBypassIdx(0);
+    setBypassPicked(null);
+    setBypassCorrectCount(0);
+    setBypassFinished(false);
+  };
+
+  const closeBypassExam = () => {
+    setBypassCaseId(null);
+    setBypassQuestions([]);
+    setBypassPicked(null);
+    setBypassFinished(false);
+  };
+
+  const handleBypassAnswer = (optIdx: number) => {
+    if (bypassPicked !== null || !bypassQuestions[bypassIdx]) return;
+    setBypassPicked(optIdx);
+    if (optIdx === bypassQuestions[bypassIdx].quiz.answerIndex) {
+      setBypassCorrectCount((c) => c + 1);
+    }
+  };
+
+  const handleBypassNext = () => {
+    if (!bypassCaseId) return;
+    if (bypassIdx + 1 < bypassQuestions.length) {
+      setBypassIdx((i) => i + 1);
+      setBypassPicked(null);
+    } else {
+      setBypassFinished(true);
+      if (bypassCorrectCount === bypassQuestions.length && bypassQuestions.length > 0) {
+        unlockCaseViaExam(bypassCaseId);
+      }
+    }
+  };
 
   const startCase = (caseId: string) => {
     const c = casesById[caseId];
@@ -82,6 +134,126 @@ export function ClinicView() {
     setEvaluation(result);
   };
 
+  // Pure Knowledge-Gated Bypass Exam View
+  if (bypassCaseId && !session) {
+    const targetCase = casesById[bypassCaseId];
+    const currentQ = bypassQuestions[bypassIdx];
+    const passedBypass =
+      bypassFinished && bypassCorrectCount === bypassQuestions.length && bypassQuestions.length > 0;
+
+    return (
+      <section className="folio-panel folio-panel-classic" aria-labelledby="bypass-exam-title">
+        <div className="section-header">
+          <div>
+            <h1 id="bypass-exam-title" className="section-title" style={{ fontSize: '1.35rem' }}>
+              悬壶揭榜 · 纯知识直通考核
+            </h1>
+            <p className="section-subtitle">
+              目标医案：{targetCase?.title} ｜ 0 铜钱无损考核，答对全部 {bypassQuestions.length} 道辨证红线题即永久解锁接诊
+            </p>
+          </div>
+          <button type="button" className="btn btn-sm" onClick={closeBypassExam}>
+            返回候诊名册
+          </button>
+        </div>
+
+        {bypassFinished ? (
+          <div className={`callout-box ${passedBypass ? 'callout-success' : 'callout-amber'}`}>
+            <h2 style={{ fontSize: '1.18rem' }}>
+              {passedBypass
+                ? '真知过关 · 揭榜成功！'
+                : `揭榜未竟（答对 ${bypassCorrectCount} / ${bypassQuestions.length} 题，须全对直通）`}
+            </h2>
+            <p style={{ marginTop: '0.35rem', fontSize: '0.9rem' }}>
+              {passedBypass
+                ? '你已凭纯正中医功底突破医阶门槛，永久解锁该疑难医案接诊资格！'
+                : '本次考核零扣声誉、零扣铜钱，欢迎温书后随时再次凭真知揭榜！'}
+            </p>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.85rem' }}>
+              {passedBypass ? (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => {
+                    const cid = bypassCaseId;
+                    closeBypassExam();
+                    startCase(cid);
+                  }}
+                >
+                  立即升堂接诊此案 →
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => startBypassExam(bypassCaseId)}
+                >
+                  重新揭榜作答
+                </button>
+              )}
+              <button type="button" className="btn" onClick={closeBypassExam}>
+                返回候诊名册
+              </button>
+            </div>
+          </div>
+        ) : currentQ ? (
+          <div>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginBottom: '0.65rem' }}>
+              <span className="tag tag-cinnabar">
+                第 {bypassIdx + 1} / {bypassQuestions.length} 题
+              </span>
+              <span className="tag tag-indigo">{currentQ.tag}</span>
+              <span className="tag">当前答对 {bypassCorrectCount} 题</span>
+            </div>
+
+            <div className="prescription-paper" style={{ marginBottom: '0.85rem' }}>
+              <p style={{ fontSize: '1rem', fontWeight: 600, lineHeight: 1.6 }}>{currentQ.quiz.stem}</p>
+            </div>
+
+            <div className="option-list">
+              {currentQ.quiz.options.map((opt, idx) => {
+                const picked = bypassPicked === idx;
+                let cls = picked ? 'selected' : '';
+                if (bypassPicked !== null) {
+                  if (idx === currentQ.quiz.answerIndex) cls = 'correct';
+                  else if (picked) cls = 'wrong';
+                }
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    className={`option-btn ${cls}`}
+                    disabled={bypassPicked !== null}
+                    onClick={() => handleBypassAnswer(idx)}
+                  >
+                    <span className="tag">{String.fromCharCode(65 + idx)}</span>
+                    <span>{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {bypassPicked !== null && (
+              <div
+                className={`callout-box ${
+                  bypassPicked === currentQ.quiz.answerIndex ? 'callout-success' : 'callout-danger'
+                }`}
+                style={{ marginTop: '0.85rem' }}
+              >
+                <p style={{ fontSize: '0.9rem' }}>{currentQ.quiz.explanation}</p>
+                <div style={{ marginTop: '0.65rem' }}>
+                  <button type="button" className="btn btn-primary btn-sm" onClick={handleBypassNext}>
+                    {bypassIdx + 1 < bypassQuestions.length ? '下一题 →' : '查看揭榜结果'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : null}
+      </section>
+    );
+  }
+
   // Case List Selection View
   if (!session) {
     return (
@@ -93,7 +265,7 @@ export function ClinicView() {
                 悬壶坐堂问诊室
               </h1>
               <p className="section-subtitle">
-                四诊合参审病机，单科可愈疾，兼修诸脉更可触发「针药并用 · 内外合治」协同赏金
+                四诊合参审病机，单科可愈疾；兼修诸脉可触发多科协同，高阶疑难案亦支持「凭真知揭榜」零刷级直通
               </p>
             </div>
             <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -104,27 +276,40 @@ export function ClinicView() {
 
           <div className="grid-2" style={{ marginTop: '0.85rem' }}>
             {casesData.cases.map((c) => {
-              const rankLocked = save.player.globalRank < c.requiredRank;
+              const unlocked = isCaseUnlockedForPlayer(save, c);
+              const bypassed =
+                save.player.globalRank < c.requiredRank &&
+                (save.abilities.unlockedCases ?? []).includes(c.id);
               const reqRankTitle = getGlobalRankMeta(c.requiredRank).title;
               const solved = (save.mastery[c.id]?.correct ?? 0) > 0;
+              const newSynergyHint = getNewSynergyHintForCase(save, c);
 
               return (
                 <div
                   key={c.id}
-                  className={`track-card ${rankLocked ? 'locked' : ''}`}
+                  className={`track-card ${!unlocked ? 'locked' : ''}`}
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
                       <span className="tag tag-indigo">
                         难度 {'★'.repeat(c.difficulty)} · {c.patientProfile.solarTerm}
                       </span>
-                      {solved ? (
-                        <span className="tag tag-sage">已治愈立卷</span>
-                      ) : rankLocked ? (
-                        <span className="tag tag-amber">需「{reqRankTitle}」医阶</span>
-                      ) : (
-                        <span className="tag tag-cinnabar">候诊中</span>
-                      )}
+                      <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+                        {newSynergyHint && (
+                          <span className="tag tag-cinnabar" title={`已解锁新脉，重诊可触发「${newSynergyHint}」`}>
+                            ★ 新脉可破 · 再诊悟协同
+                          </span>
+                        )}
+                        {solved ? (
+                          <span className="tag tag-sage">已治愈立卷</span>
+                        ) : bypassed ? (
+                          <span className="tag tag-sage">真知揭榜已通</span>
+                        ) : !unlocked ? (
+                          <span className="tag tag-amber">需「{reqRankTitle}」或揭榜直通</span>
+                        ) : (
+                          <span className="tag tag-cinnabar">候诊中</span>
+                        )}
+                      </div>
                     </div>
 
                     <h2 style={{ fontSize: '1.12rem' }}>{c.title}</h2>
@@ -142,21 +327,31 @@ export function ClinicView() {
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.35rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.35rem' }}>
                     <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                       支持协同：{c.synergyRules.map((s) => s.name).join(' / ')}
                     </span>
-                    <button
-                      id={`btn-start-case-${c.id}`}
-                      type="button"
-                      className="btn btn-primary btn-sm"
-                      disabled={rankLocked}
-                      onClick={() => startCase(c.id)}
-                    >
-                      {getConsultationDepositCost(c.difficulty) > 0
-                        ? `升堂接诊 (${getConsultationDepositCost(c.difficulty)}铜钱药资)`
-                        : '升堂接诊'}
-                    </button>
+                    {unlocked ? (
+                      <button
+                        id={`btn-start-case-${c.id}`}
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => startCase(c.id)}
+                      >
+                        {getConsultationDepositCost(c.difficulty) > 0
+                          ? `升堂接诊 (${getConsultationDepositCost(c.difficulty)}铜钱药资)`
+                          : '升堂接诊'}
+                      </button>
+                    ) : (
+                      <button
+                        id={`btn-bypass-case-${c.id}`}
+                        type="button"
+                        className="btn btn-indigo btn-sm"
+                        onClick={() => startBypassExam(c.id)}
+                      >
+                        凭真知揭榜（3题直通）
+                      </button>
+                    )}
                   </div>
                 </div>
               );

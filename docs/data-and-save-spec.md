@@ -42,7 +42,9 @@
   },
   "abilities": {
     "unlockedSkills": [],
-    "unlockedChapters": ["foundation_basic_1"]
+    "unlockedChapters": ["foundation_basic_1"],
+    "unlockedCases": [],
+    "synergySolvedCases": []
   },
   "governance": {
     "reputation": 100,

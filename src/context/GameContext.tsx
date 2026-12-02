@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { evaluateConsultationSession } from '../engine/consultation';
+import { evaluateConsultationSession, unlockCaseByKnowledge } from '../engine/consultation';
 import {
   buyConsumableItem,
   chargeActivityDeposit,
@@ -548,6 +548,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
     [save, notify]
   );
 
+  const unlockCaseViaExam = useCallback(
+    (caseId: string) => {
+      setSave((prev) => unlockCaseByKnowledge(prev, caseId));
+      notify('凭真知揭榜成功！已永久解锁该疑难医案接诊权限！');
+    },
+    [notify]
+  );
+
   const value = useMemo<GameContextValue>(
     () => ({
       save,
@@ -593,6 +601,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       purchaseConsumable,
       payDeposit,
       submitRevivalExam,
+      unlockCaseViaExam,
     }),
     [
       save,
@@ -635,6 +644,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       purchaseConsumable,
       payDeposit,
       submitRevivalExam,
+      unlockCaseViaExam,
     ]
   );
 

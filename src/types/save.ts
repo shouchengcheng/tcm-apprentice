@@ -51,6 +51,8 @@ export interface ClinicState {
 export interface AbilitiesState {
   unlockedSkills: string[];
   unlockedChapters: string[];
+  unlockedCases?: string[];
+  synergySolvedCases?: string[];
 }
 
 export interface MasteryRecord {

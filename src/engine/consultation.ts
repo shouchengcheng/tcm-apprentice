@@ -1,15 +1,122 @@
-import { casesById } from '../data';
+import {
+  acupointsById,
+  casesById,
+  foundationById,
+  foundationData,
+  herbsById,
+  yangshengById,
+} from '../data';
 import type {
   ConsultationEvaluation,
   ConsultationGrade,
   ConsultationSessionState,
 } from '../types/engine';
-import type { FourExamKey } from '../types/knowledge';
+import type { ClinicalCaseItem, FourExamKey, QuizBlock } from '../types/knowledge';
 import type { SaveDataV2, TrackId } from '../types/save';
 import { applyClinicalConsequence } from './governance';
 import { settleRewards } from './progression';
 import { SKILL_IDS, getMaxConsultationAp, hasSkill } from './skills';
 import { recordMasteryAttempt } from './srs';
+
+export interface CaseBypassQuestion {
+  id: string;
+  tag: string;
+  quiz: QuizBlock;
+}
+
+/**
+ * Pure Knowledge-Gating helper: a case is unlocked either by globalRank OR by passing its 3-question bypass exam.
+ */
+export function isCaseUnlockedForPlayer(save: SaveDataV2, c: ClinicalCaseItem): boolean {
+  if (save.player.globalRank >= c.requiredRank) return true;
+  return (save.abilities.unlockedCases ?? []).includes(c.id);
+}
+
+/**
+ * Spatial/Ability Re-read adapted for TCM:
+ * Returns the synergy name if the player previously cured this case without synergy,
+ * and has now unlocked all tracks required for a higher-tier multi-track synergy!
+ */
+export function getNewSynergyHintForCase(save: SaveDataV2, c: ClinicalCaseItem): string | null {
+  const curedBefore = (save.mastery[c.id]?.correct ?? 0) > 0;
+  if (!curedBefore) return null;
+  if ((save.abilities.synergySolvedCases ?? []).includes(c.id)) return null;
+
+  for (const rule of c.synergyRules) {
+    if (rule.requiredTracks.length >= 2 && rule.requiredTracks.every((t) => save.tracks[t].unlocked)) {
+      return rule.name;
+    }
+  }
+  return null;
+}
+
+/**
+ * Builds 3 authentic no-hint questions for pure knowledge-gated case bypass (3/3 required to unlock).
+ */
+export function buildCaseBypassQuestions(caseId: string): CaseBypassQuestion[] {
+  const c = casesById[caseId];
+  const pool: CaseBypassQuestion[] = [];
+  const seen = new Set<string>();
+
+  const tryPushById = (kid: string) => {
+    if (seen.has(kid)) return;
+    const f = foundationById[kid];
+    if (f) {
+      seen.add(kid);
+      pool.push({ id: f.id, tag: f.category, quiz: f.quiz });
+      return;
+    }
+    const h = herbsById[kid];
+    if (h) {
+      seen.add(kid);
+      pool.push({ id: h.id, tag: `本草 · ${h.name}`, quiz: h.quiz });
+      return;
+    }
+    const a = acupointsById[kid];
+    if (a) {
+      seen.add(kid);
+      pool.push({ id: a.id, tag: `腧穴 · ${a.name}`, quiz: a.quiz });
+      return;
+    }
+    const y = yangshengById[kid];
+    if (y) {
+      seen.add(kid);
+      pool.push({ id: y.id, tag: `养生 · ${y.name}`, quiz: y.quiz });
+    }
+  };
+
+  if (c) {
+    for (const kid of c.relatedKnowledgeIds) {
+      tryPushById(kid);
+      if (pool.length >= 3) break;
+    }
+  }
+
+  // Top up from clinical pitfalls & Sanji items if fewer than 3 quiz-bearing items were linked
+  if (pool.length < 3) {
+    const pitfallItems = foundationData.items.filter(
+      (i) => i.id.startsWith('found_pit_') || i.id.startsWith('found_sj_')
+    );
+    for (const item of pitfallItems) {
+      if (pool.length >= 3) break;
+      tryPushById(item.id);
+    }
+  }
+
+  return pool.slice(0, 3);
+}
+
+export function unlockCaseByKnowledge(save: SaveDataV2, caseId: string): SaveDataV2 {
+  const current = save.abilities.unlockedCases ?? [];
+  if (current.includes(caseId)) return save;
+  return {
+    ...save,
+    abilities: {
+      ...save.abilities,
+      unlockedCases: [...current, caseId],
+    },
+  };
+}
 
 export function createConsultationSession(
   save: SaveDataV2,
@@ -230,7 +337,7 @@ export function evaluateConsultationSession(
       : 0;
   const expPenalty = hasContraindication ? 30 : grade === 'C' ? 15 : 0;
 
-  const { nextSave } = applyClinicalConsequence(rewardedSave, {
+  const { nextSave: postGovSave } = applyClinicalConsequence(rewardedSave, {
     reputationDelta: repDelta,
     goldFine,
     expPenalty,
@@ -238,6 +345,18 @@ export function evaluateConsultationSession(
     todayStr,
     clearProbationOnGoodPerformance: grade === 'S' || grade === 'A',
   });
+
+  const existingSynCases = postGovSave.abilities.synergySolvedCases ?? [];
+  const nextSave: SaveDataV2 =
+    passed && triggeredSynergies.length > 0 && !existingSynCases.includes(clinicalCase.id)
+      ? {
+          ...postGovSave,
+          abilities: {
+            ...postGovSave.abilities,
+            synergySolvedCases: [...existingSynCases, clinicalCase.id],
+          },
+        }
+      : postGovSave;
 
   return {
     nextSave,

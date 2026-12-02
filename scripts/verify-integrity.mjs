@@ -263,6 +263,8 @@ assert.equal(migratedFromV2Json.mastery.herb_guizhi.nextReview, '2026-12-05');
 assert.equal(migratedFromV2Json.governance.reputation, 100, 'legacy v2 save must default reputation to 100');
 assert.equal(migratedFromV2Json.governance.isSuspended, false, 'legacy v2 save must not be suspended');
 assert.equal(migratedFromV2Json.governance.meritPoints, 0);
+assert.deepEqual(migratedFromV2Json.abilities.unlockedCases, []);
+assert.deepEqual(migratedFromV2Json.abilities.synergySolvedCases, []);
 
 // Test B: Legacy TCM_SAVE_V2:<base64> token -> v3.0.0 SaveDataV3 lossless migration
 const v2Base64Token = `TCM_SAVE_V2:${Buffer.from(JSON.stringify(legacyV2Save), 'utf8').toString('base64')}`;
